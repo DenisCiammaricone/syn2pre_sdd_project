@@ -49,13 +49,13 @@
   table.modules-table {
     table-layout: fixed;
     width: 100%;
-    font-size: 6.35pt;
-    line-height: 1.2;
-    margin: 2px 0 6px 0;
+    font-size: 6.1pt;
+    line-height: 1.15;
+    margin: 2px 0 4px 0;
   }
   table.modules-table th,
   table.modules-table td {
-    padding: 3.1px 4px;
+    padding: 2.3px 3.5px;
     overflow-wrap: anywhere;
     word-break: break-word;
     vertical-align: top;
@@ -907,33 +907,103 @@
   </tbody>
 </table>
 
-<div class="grid-2" style="margin-top:8px; gap:8px;">
-  <div class="card soft">
-    <div class="card-title" style="color:var(--primary);">Flusso consigliato per orientarsi nel codice</div>
-    <ol class="small-p" style="margin-left:14px; margin-bottom:0;">
-      <li><strong>Se interessa il ragionamento su traiettorie:</strong> partire da <code>01_trajectory_reasoning</code> (verifica rapida con <code>run_pipeline.py --verify-only</code>).</li>
-      <li><strong>Se interessa la convoluzione nativa senza NN:</strong> vedere <code>02_video_annotator/src/conv_bbox_refiner.py</code> e provarla sulla GUI <code>:8805</code>.</li>
-      <li><strong>Se interessa il confronto pratico end-to-end:</strong> leggere <code>09_option1_vs_option2_pipeline/REPORT_OPTION1_VS_OPTION2.md</code>.</li>
-      <li><strong>Se interessano i kernel appresi e il confronto CNN:</strong> aprire <code>DOCUMENTAZIONE_ESPERIMENTI_10_11_12.md</code> e la GUI live <code>:8808</code>.</li>
+<div class="grid-2" style="margin-top:5px; gap:6px;">
+  <div class="card soft" style="padding:4.5px 7px;">
+    <div class="card-title" style="color:var(--primary); font-size:7.6pt; margin-bottom:2px;">Flusso consigliato per orientarsi nel codice</div>
+    <ol class="small-p" style="margin-left:13px; margin-bottom:0; font-size:6.6pt; line-height:1.22;">
+      <li><strong>Ragionamento su traiettorie:</strong> <code>01_trajectory_reasoning</code> (<code>run_pipeline.py --verify-only</code>).</li>
+      <li><strong>Convoluzione nativa senza NN:</strong> <code>02_video_annotator/src/conv_bbox_refiner.py</code> (GUI <code>:8805</code>).</li>
+      <li><strong>Confronto end-to-end:</strong> <code>09_option1_vs_option2_pipeline/REPORT_OPTION1_VS_OPTION2.md</code>.</li>
+      <li><strong>Kernel appresi &amp; CNN:</strong> <code>DOCUMENTAZIONE_ESPERIMENTI_10_11_12.md</code> (GUI <code>:8808</code>).</li>
     </ol>
   </div>
-  <div class="card soft">
-    <div class="card-title" style="color:var(--accent);">Porte GUI web interattive &amp; documentazione root</div>
-    <ul class="small-p" style="margin-bottom:3px;">
-      <li><code>http://127.0.0.1:8765/</code> — End-to-End <code>01</code> (Auto vs Oracolo GT)</li>
-      <li><code>http://127.0.0.1:8795/</code> — Annotatore <code>02</code> (chunk + spettrale)</li>
-      <li><code>http://127.0.0.1:8805/</code> — Convoluzione &amp; <code>Shadow-Gate</code> (<code>06</code>)</li>
-      <li><code>http://127.0.0.1:8808/</code> — Kernel appresi live GPU (<code>11</code> e <code>12</code>)</li>
+  <div class="card soft" style="padding:4.5px 7px;">
+    <div class="card-title" style="color:var(--accent); font-size:7.6pt; margin-bottom:2px;">Porte GUI web interattive &amp; doc root</div>
+    <ul class="small-p" style="margin-bottom:2px; font-size:6.6pt; line-height:1.22;">
+      <li><code>:8765</code> End-to-End <code>01</code> (Auto vs GT) · <code>:8795</code> Annotatore <code>02</code> (chunk + spettrale)</li>
+      <li><code>:8805</code> Conv &amp; <code>Shadow-Gate</code> (<code>06</code>) · <code>:8808</code> Kernel appresi GPU (<code>11–12</code>)</li>
     </ul>
-    <p class="small-p" style="margin-bottom:0; color:var(--muted);">Guide nella root: <code>README.md</code>, <code>FLUSSO_PIPELINE_SYN2PRE.md</code>, <code>PIPELINE_CONV_BBOX_RESOCONTO.md</code>, <code>SPIEGAZIONE_CONVOLUZIONE_SYN2PRE.md</code>, <code>DOCUMENTAZIONE_ESPERIMENTI_10_11_12.md</code>.</p>
+    <p class="small-p" style="margin-bottom:0; color:var(--muted); font-size:6.2pt;">Root: <code>README.md</code>, <code>FLUSSO_PIPELINE_SYN2PRE.md</code>, <code>PIPELINE_CONV_BBOX_RESOCONTO.md</code>, <code>SPIEGAZIONE_CONVOLUZIONE_SYN2PRE.md</code>, <code>DOCUMENTAZIONE_ESPERIMENTI_10_11_12.md</code>.</p>
   </div>
 </div>
 
-<div class="callout" style="margin-top:8px; margin-bottom:0;">
-  <strong>Verifica metodologica sulla purezza del codice:</strong> i moduli <code>01–08</code> e l’<code>Opzione 2</code> di <code>09</code> sono eseguiti al 100% con <code>Syn²Pre</code> / <code>BipolarOS</code> (controllo automatico <code>verify_no_neural_libraries() == []</code>). I moduli <code>10–11</code> aggiungono solo backpropagation analitica in puro NumPy con verifica alle differenze finite ed export esatto in <code>BipolarOS</code>. Il modulo <code>12</code> utilizza PyTorch su GPU esclusivamente come banco di prova ad alta capacità e baseline equa rispetto a una CNN <code>ReLU</code>.
+<div class="card primary keep-together" style="margin-top:5px; padding:5px 7px; background:#f7faff;">
+  <div class="card-title" style="font-size:7.8pt; margin-bottom:3px;">Pipeline video 100% pura <code>Syn²Pre</code> (<code>FLUSSO_PIPELINE_SYN2PRE</code>): come funziona e quando si usa</div>
+  <svg width="100%" viewBox="0 0 760 44" xmlns="http://www.w3.org/2000/svg" style="display:block; margin-bottom:4px;">
+    <defs>
+      <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+        <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2b6cb0"/>
+      </marker>
+    </defs>
+    <!-- Step 1 -->
+    <rect x="2" y="4" width="90" height="36" rx="4" fill="#ffffff" stroke="#2b6cb0" stroke-width="1"/>
+    <text x="47" y="16" text-anchor="middle" font-family="Segoe UI, Arial" font-size="6.4" font-weight="700" fill="#174a7e">1. Frame nativo</text>
+    <text x="47" y="26" text-anchor="middle" font-family="Segoe UI, Arial" font-size="5.6" fill="#475569">es. 1024×1900</text>
+    <text x="47" y="34" text-anchor="middle" font-family="Segoe UI, Arial" font-size="5.3" fill="#64748b">(tenuto p.to 6)</text>
+    <line x1="92" y1="22" x2="106" y2="22" stroke="#2b6cb0" stroke-width="1.2" marker-end="url(#arr2)"/>
+    <!-- Step 2 -->
+    <rect x="108" y="4" width="84" height="36" rx="4" fill="#ffffff" stroke="#2b6cb0" stroke-width="1"/>
+    <text x="150" y="16" text-anchor="middle" font-family="Segoe UI, Arial" font-size="6.4" font-weight="700" fill="#174a7e">2. Resize</text>
+    <text x="150" y="26" text-anchor="middle" font-family="Segoe UI, Arial" font-size="5.6" fill="#475569">~720–800 px</text>
+    <text x="150" y="34" text-anchor="middle" font-family="Segoe UI, Arial" font-size="5.3" fill="#64748b">velocizza step 3</text>
+    <line x1="192" y1="22" x2="206" y2="22" stroke="#2b6cb0" stroke-width="1.2" marker-end="url(#arr2)"/>
+    <!-- Step 3 -->
+    <rect x="208" y="4" width="90" height="36" rx="4" fill="#ffffff" stroke="#2b6cb0" stroke-width="1"/>
+    <text x="253" y="16" text-anchor="middle" font-family="Segoe UI, Arial" font-size="6.4" font-weight="700" fill="#174a7e">3. Proposte</text>
+    <text x="253" y="26" text-anchor="middle" font-family="Segoe UI, Arial" font-size="5.6" fill="#475569">sharp_diff</text>
+    <text x="253" y="34" text-anchor="middle" font-family="Segoe UI, Arial" font-size="5.3" fill="#64748b">(moto su 3 frame)</text>
+    <line x1="298" y1="22" x2="312" y2="22" stroke="#2b6cb0" stroke-width="1.2" marker-end="url(#arr2)"/>
+    <!-- Step 4 -->
+    <rect x="314" y="4" width="94" height="36" rx="4" fill="#ffffff" stroke="#2b6cb0" stroke-width="1"/>
+    <text x="361" y="16" text-anchor="middle" font-family="Segoe UI, Arial" font-size="6.4" font-weight="700" fill="#174a7e">4. Crop 16×16</text>
+    <text x="361" y="26" text-anchor="middle" font-family="Segoe UI, Arial" font-size="5.6" fill="#475569">solo finestrella</text>
+    <text x="361" y="34" text-anchor="middle" font-family="Segoe UI, Arial" font-size="5.3" fill="#64748b">17–27× più veloce</text>
+    <line x1="408" y1="22" x2="422" y2="22" stroke="#2b6cb0" stroke-width="1.2" marker-end="url(#arr2)"/>
+    <!-- Step 5 -->
+    <rect x="424" y="4" width="94" height="36" rx="4" fill="#ffffff" stroke="#2b6cb0" stroke-width="1"/>
+    <text x="471" y="16" text-anchor="middle" font-family="Segoe UI, Arial" font-size="6.4" font-weight="700" fill="#174a7e">5. Verifica &amp; Cls</text>
+    <text x="471" y="26" text-anchor="middle" font-family="Segoe UI, Arial" font-size="5.6" fill="#475569">Syn²Pre + Gate</text>
+    <text x="471" y="34" text-anchor="middle" font-family="Segoe UI, Arial" font-size="5.3" fill="#64748b">ogg. vs sfondo</text>
+    <line x1="518" y1="22" x2="532" y2="22" stroke="#2b6cb0" stroke-width="1.2" marker-end="url(#arr2)"/>
+    <!-- Step 6 -->
+    <rect x="534" y="4" width="108" height="36" rx="4" fill="#eefaf8" stroke="#0f766e" stroke-width="1.1"/>
+    <text x="588" y="16" text-anchor="middle" font-family="Segoe UI, Arial" font-size="6.4" font-weight="700" fill="#0f766e">6. ConvBBoxRefiner</text>
+    <text x="588" y="26" text-anchor="middle" font-family="Segoe UI, Arial" font-size="5.6" fill="#334155">pixel nativi + 3 conv</text>
+    <text x="588" y="34" text-anchor="middle" font-family="Segoe UI, Arial" font-size="5.3" fill="#0f766e">+ Shadow-Gate</text>
+    <line x1="642" y1="22" x2="656" y2="22" stroke="#0f766e" stroke-width="1.2" marker-end="url(#arr2)"/>
+    <!-- Step 7 -->
+    <rect x="658" y="4" width="100" height="36" rx="4" fill="#edf7f1" stroke="#1e6b45" stroke-width="1.1"/>
+    <text x="708" y="16" text-anchor="middle" font-family="Segoe UI, Arial" font-size="6.4" font-weight="700" fill="#1e6b45">7. NMS → Track</text>
+    <text x="708" y="26" text-anchor="middle" font-family="Segoe UI, Arial" font-size="5.6" fill="#334155">→ Modulo 01</text>
+    <text x="708" y="34" text-anchor="middle" font-family="Segoe UI, Arial" font-size="5.3" fill="#1e6b45">Traiettorie/Occ</text>
+  </svg>
+  <div class="grid-2" style="gap:8px; margin-bottom:0; font-size:6.35pt; line-height:1.22;">
+    <div>
+      <strong style="color:var(--good);">✓ Quando è usata (zero reti neurali / no GPU):</strong>
+      <ul style="margin-left:12px; margin-bottom:0;">
+        <li><strong><code>02_video_annotator</code></strong>: annotazione video <code>--mode sharp_diff --strict</code>.</li>
+        <li><strong><code>06_conv_bbox_refinement</code></strong>: con raffinatore <code>shadow_gated_consensus</code> (GUI <code>:8805</code>).</li>
+        <li><strong>Ponte End-to-End di <code>01</code></strong>: genera <code>annotations.txt</code> automatici al posto dell’oracolo GT (GUI <code>:8765</code>).</li>
+        <li><strong><code>Opzione 2</code> di <code>09</code></strong>: base per <code>opt2_sharp_only</code> e <code>opt2_pure_syn2pre</code>.</li>
+      </ul>
+    </div>
+    <div>
+      <strong style="color:var(--danger);">✗ Quando NON è usata (e cosa si usa al suo posto):</strong>
+      <ul style="margin-left:12px; margin-bottom:0;">
+        <li><strong><code>01</code> (solo traiettorie)</strong>: parte già da <code>annotations.txt</code> umani (solo passo 7).</li>
+        <li><strong><code>Opzione 1</code> di <code>09</code></strong>: passi 2–6 sostituiti da <code>YOLO11n</code> + <code>ByteKalmanTracker</code> (<code>30,6 FPS</code>).</li>
+        <li><strong><code>08</code>, <code>11</code>, <code>12</code></strong>: eliminano <code>sharp_diff</code> (<code>08</code> statico) o lavorano direttamente sul frame intero (<code>11–12</code>).</li>
+        <li><strong><code>03</code>, <code>04</code>, <code>05</code>, <code>07</code>, <code>10</code></strong>: usano crop già pre-estratti (nessuna pipeline video intera).</li>
+      </ul>
+    </div>
+  </div>
 </div>
 
-<div class="footer-bar" style="margin-top:10px;">
+<div class="callout" style="margin-top:5px; margin-bottom:0; padding:4px 8px; font-size:6.8pt;">
+  <strong>Verifica sulla purezza del codice:</strong> i moduli <code>01–08</code> e l’<code>Opzione 2</code> di <code>09</code> sono 100% <code>Syn²Pre</code> / <code>BipolarOS</code> (<code>verify_no_neural_libraries() == []</code>). I moduli <code>10–11</code> aggiungono backpropagation analitica in puro NumPy con export esatto in <code>BipolarOS</code>; <code>12</code> usa PyTorch su GPU solo per il confronto equo ad alta capacità con una CNN <code>ReLU</code>.
+</div>
+
+<div class="footer-bar" style="margin-top:6px;">
   <span>Guida ai moduli · Syn²Pre × Stanford Drone Dataset</span>
   <span>Pagina 3 di 6 — Seguono i risultati in Appendice</span>
 </div>
