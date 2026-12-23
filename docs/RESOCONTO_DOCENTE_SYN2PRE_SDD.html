@@ -72,6 +72,36 @@
     text-align: center;
   }
 
+  pre.cmd {
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 6.2pt;
+    line-height: 1.28;
+    background: #142233;
+    color: #e6eef8;
+    padding: 5px 8px;
+    border-radius: 4px;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+    margin: 2px 0 5px 0;
+  }
+  table.cmd-table {
+    table-layout: fixed;
+    width: 100%;
+    font-size: 6.25pt;
+    line-height: 1.2;
+    margin: 2px 0 6px 0;
+  }
+  table.cmd-table th,
+  table.cmd-table td {
+    padding: 2.8px 4px;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+  }
+  table.cmd-table code {
+    font-size: 5.9pt;
+    padding: 0.3px 2px;
+  }
+
   /* Compact Reference Boxes (Dizionario & Metriche) */
   .ref-grid {
     display: grid;
@@ -790,7 +820,7 @@
   </div>
 </div>
 
-<p class="small-p" style="color:var(--muted); margin-top:4px; margin-bottom:0;"><strong>Come proseguire la lettura:</strong> la <strong>Pagina 3</strong> riassume cosa fa ciascuno dei 12 moduli sviluppati (input, output, regime e file principali); le pagine successive (<strong>Appendice A–E</strong>, Pag. 4–6) raccolgono tutti i risultati numerici verificati.</p>
+<p class="small-p" style="color:var(--muted); margin-top:4px; margin-bottom:0;"><strong>Come proseguire la lettura:</strong> la <strong>Pagina 3</strong> descrive i 12 moduli sviluppati e la pipeline video; le <strong>Pagine 4–6</strong> (<strong>Appendice A–E</strong>) riportano tutti i risultati verificati; la <strong>Pagina 7</strong> (<strong>Appendice F</strong>) spiega come avviare esperimenti e GUI.</p>
 
 <div class="footer-bar">
   <span>Resoconto sperimentale · Syn²Pre × Stanford Drone Dataset</span>
@@ -1005,7 +1035,7 @@
 
 <div class="footer-bar" style="margin-top:6px;">
   <span>Guida ai moduli · Syn²Pre × Stanford Drone Dataset</span>
-  <span>Pagina 3 di 6 — Seguono i risultati in Appendice</span>
+  <span>Pagina 3 di 7 — Seguono risultati e guida avvio</span>
 </div>
 
 <!-- ===================================================================== -->
@@ -1212,7 +1242,7 @@
 
 <div class="footer-bar">
   <span>Appendice risultati · Syn²Pre × Stanford Drone Dataset</span>
-  <span>Appendice — Pagina 4 di 6</span>
+  <span>Appendice — Pagina 4 di 7</span>
 </div>
 
 <!-- ===================================================================== -->
@@ -1369,7 +1399,7 @@
 
 <div class="footer-bar">
   <span>Appendice risultati · Syn²Pre × Stanford Drone Dataset</span>
-  <span>Appendice — Pagina 5 di 6</span>
+  <span>Appendice — Pagina 5 di 7</span>
 </div>
 
 <!-- ===================================================================== -->
@@ -1473,7 +1503,167 @@
 
 <div class="footer-bar">
   <span>Appendice risultati · Syn²Pre × Stanford Drone Dataset</span>
-  <span>Appendice — Pagina 6 di 6</span>
+  <span>Appendice — Pagina 6 di 7</span>
+</div>
+
+<!-- ===================================================================== -->
+<!--                    APPENDICE F — PAGINA 7                             -->
+<!-- ===================================================================== -->
+<div class="page-break"></div>
+
+<div class="app-header">
+  <h2 class="appendix-title" style="margin:0;">Appendice F — Come Avviare gli Esperimenti e le GUI</h2>
+  <span class="sub">Tutti i comandi vanno lanciati dalla root del workspace</span>
+</div>
+
+<div class="callout" style="margin-bottom:5px; padding:4.5px 8px; font-size:7.2pt;">
+  <strong>Prerequisiti rapidi:</strong> impostare la cartella di lavoro sulla root del progetto (<code>Syn2Pre_Core3_LF3\</code>) e usare il proprio interprete Python (es. <code>python</code> o <code>C:\Users\dciam\anaconda3\python.exe</code>). Il dataset <strong>SDD</strong> (<code>videos/</code> e <code>annotations/</code>) è esterno al repository Git e va collocato in <code>progetti/SDD/</code>. La <strong>GPU CUDA</strong> serve solo per il modulo <code>12_</code> e per il fine-tuning di <code>YOLO11n</code> in <code>09_</code>; tutti i moduli <code>01–08</code> e <code>10–11</code> girano su CPU.
+</div>
+
+<h3 style="margin-top:3px;">1. Comandi di avvio per ciascuno dei 12 moduli</h3>
+<table class="cmd-table">
+  <thead>
+    <tr>
+      <th style="width:20%;">Modulo</th>
+      <th style="width:52%;">Comando dalla root (<code>python ...</code>)</th>
+      <th style="width:12%;">Hardware</th>
+      <th style="width:16%;">Output / Verifica</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong><code>01</code></strong> Traiettorie</td>
+      <td><code>python progetti/syn2pre_sdd_project/01_trajectory_reasoning/run_pipeline.py --verify-only</code><br><span style="color:var(--muted);">Senza <code>--verify-only</code> riesegue l'intera pipeline (EDA → Test → Plot).</span></td>
+      <td>CPU</td>
+      <td>Verifica i 27 artefatti / rigenera JSON e figure</td>
+    </tr>
+    <tr>
+      <td><strong><code>02</code></strong> Video Annotator (test)</td>
+      <td><code>python -m unittest discover -s progetti/syn2pre_sdd_project/02_video_annotator/tests -v</code></td>
+      <td>CPU</td>
+      <td>18 test unit/integrazione + check zero NN</td>
+    </tr>
+    <tr>
+      <td><strong><code>03</code></strong> Diagnosi limiti (Exp 1–7)</td>
+      <td><code>python -u progetti/syn2pre_sdd_project/03_vision_limits_diagnostics/run_all_experiments.py</code></td>
+      <td>CPU</td>
+      <td>JSON + <code>fig01–fig07</code></td>
+    </tr>
+    <tr>
+      <td><strong><code>04</code></strong> Immagine + Fisher</td>
+      <td><code>python progetti/syn2pre_sdd_project/04_image_plus_fisher_experiment/run_experiment.py</code></td>
+      <td>CPU</td>
+      <td>JSON, cache <code>.npz</code> e grafico PNG</td>
+    </tr>
+    <tr>
+      <td><strong><code>05</code></strong> BBox &amp; Multi-Sfera</td>
+      <td><code>python progetti/syn2pre_sdd_project/05_bbox_accuracy_experiments/run_bbox_experiments.py</code></td>
+      <td>CPU</td>
+      <td>Risultati Exp A/B/C in <code>results/</code></td>
+    </tr>
+    <tr>
+      <td><strong><code>06</code></strong> Conv BBox + Shadow-Gate</td>
+      <td><code>python progetti/syn2pre_sdd_project/06_conv_bbox_refinement/run_conv_bbox_experiments.py</code><br><code>python progetti/syn2pre_sdd_project/06_conv_bbox_refinement/run_conv_bbox_v2.py</code></td>
+      <td>CPU</td>
+      <td><code>Conv-Sep</code>, <code>Side</code>, cascata + <code>Shadow-Gate</code></td>
+    </tr>
+    <tr>
+      <td><strong><code>07</code></strong> RGB + Spettrale</td>
+      <td><code>python progetti/syn2pre_sdd_project/07_rgb_plus_spectral_video_annotation/run_experiment.py</code></td>
+      <td>CPU</td>
+      <td>Sweep <code>w_RGB</code>, crop e video end-to-end</td>
+    </tr>
+    <tr>
+      <td><strong><code>08</code></strong> Full-Frame Discovery</td>
+      <td><code>python progetti/syn2pre_sdd_project/08_full_frame_object_discovery/run_experiment.py</code></td>
+      <td>CPU</td>
+      <td>Confronto Approccio A vs B + mappe</td>
+    </tr>
+    <tr>
+      <td><strong><code>09</code></strong> Opzione 1 vs Opzione 2</td>
+      <td><code>python progetti/syn2pre_sdd_project/09_option1_vs_option2_pipeline/prepare_yolo_dataset.py</code><br><code>python progetti/syn2pre_sdd_project/09_option1_vs_option2_pipeline/train_yolo.py</code><br><code>python progetti/syn2pre_sdd_project/09_option1_vs_option2_pipeline/run_comparison.py</code></td>
+      <td>GPU (YOLO)<br>CPU (Opt2)</td>
+      <td>Dataset YOLO, fine-tuning, benchmark completo</td>
+    </tr>
+    <tr>
+      <td><strong><code>10</code></strong> Backprop kernel (crop)</td>
+      <td><code>python progetti/syn2pre_sdd_project/10_backprop_kernel_learning/run_experiment.py</code></td>
+      <td>CPU</td>
+      <td>Gradient check, export <code>BipolarOS</code>, JSON</td>
+    </tr>
+    <tr>
+      <td><strong><code>11</code></strong> Raw-Frame FCN</td>
+      <td><code>python progetti/syn2pre_sdd_project/11_raw_frame_backprop_detection/run_experiment.py</code></td>
+      <td>CPU</td>
+      <td>Checkpoint RGB grezzo + risultati <code>VAL_6</code></td>
+    </tr>
+    <tr>
+      <td><strong><code>12a–g</code></strong> Baseline CNN &amp; ablazioni</td>
+      <td><code>python progetti/syn2pre_sdd_project/12_classic_cnn_baseline/run_cnn_baseline.py</code><br><code>python progetti/syn2pre_sdd_project/12_classic_cnn_baseline/run_scaled_syn2pre_cnn.py</code><br><code>python progetti/syn2pre_sdd_project/12_classic_cnn_baseline/run_fp_reduction_ablation.py</code><br><code>python progetti/syn2pre_sdd_project/12_classic_cnn_baseline/run_large_kernel_ablation.py</code><br><code>python progetti/syn2pre_sdd_project/12_classic_cnn_baseline/run_temporal_diff_experiment.py</code><br><code>python progetti/syn2pre_sdd_project/12_classic_cnn_baseline/run_cnn_relu_tempdiff.py</code><br><code>python progetti/syn2pre_sdd_project/12_classic_cnn_baseline/run_shadow_protocol_experiment.py</code></td>
+      <td>GPU CUDA<br>(PyTorch)</td>
+      <td>Checkpoint <code>.pt</code> e metriche <code>VAL_6</code> per ciascuna variante (<code>12a</code> → <code>12g</code>)</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>2. Esempio pratico: annotare un video reale con <code>FLUSSO_PIPELINE_SYN2PRE</code> + <code>ConvBBoxRefiner</code></h3>
+<pre class="cmd">python progetti/syn2pre_sdd_project/02_video_annotator/annotate_video.py ^
+  --video progetti/SDD/videos/little/video0/video.mov ^
+  --model progetti/syn2pre_sdd_project/02_video_annotator/checkpoints/sdd_real_sharp_strict.json ^
+  --output-dir progetti/syn2pre_sdd_project/02_video_annotator/results/run_conv ^
+  --mode sharp_diff --strict ^
+  --conv-refiner progetti/syn2pre_sdd_project/02_video_annotator/checkpoints/conv_bbox_refiner_sdd.json ^
+  --conv-refine-mode shadow_gated_consensus</pre>
+<p class="note">Su PowerShell sostituire il carattere di continuazione riga <code>^</code> con il backtick <code>`</code> (oppure eseguire il comando su una sola riga).</p>
+
+<h3>3. GUI Web interattive pronte all'uso (aprire l'URL nel browser dopo il lancio)</h3>
+<table class="cmd-table">
+  <thead>
+    <tr>
+      <th style="width:16%;">URL locale</th>
+      <th style="width:50%;">Comando di avvio</th>
+      <th style="width:34%;">Cosa permette di vedere / testare</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>127.0.0.1:8765</code></td>
+      <td><code>python progetti/syn2pre_sdd_project/01_trajectory_reasoning/syn2pre_video_gui.py --port 8765</code></td>
+      <td>Confronto live End-to-End: tracce Auto (<code>02</code>) vs Oracolo Human GT sul modulo <code>01</code>.</td>
+    </tr>
+    <tr>
+      <td><code>127.0.0.1:8795</code></td>
+      <td><code>python progetti/syn2pre_sdd_project/02_video_annotator/chunk_web_viewer.py --port 8795</code></td>
+      <td>Visualizzatore annotatore <code>02</code> con scansione a chunk e modalità spettrale.</td>
+    </tr>
+    <tr>
+      <td><code>127.0.0.1:8798</code></td>
+      <td><code>python progetti/syn2pre_sdd_project/04_image_plus_fisher_experiment/web_gui.py --port 8798</code></td>
+      <td>Esplora educazione congiunta Immagine + Onde/Fisher + Doppia Sfera (<code>04</code>).</td>
+    </tr>
+    <tr>
+      <td><code>127.0.0.1:8805</code></td>
+      <td><code>python progetti/syn2pre_sdd_project/02_video_annotator/conv_bbox_web_gui.py --port 8805</code></td>
+      <td>Confronto live dei metodi di raffinamento bbox (<code>06</code>), zoom mappa 7×7 e voti sui 4 lati.</td>
+    </tr>
+    <tr>
+      <td><code>127.0.0.1:8808</code></td>
+      <td><code>python progetti/syn2pre_sdd_project/11_raw_frame_backprop_detection/learned_kernels_web_gui.py</code></td>
+      <td>Inferenza live GPU sui 6 video <code>VAL_6</code>, soglie in tempo reale e kernel appresi (<code>10–12</code>).</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="callout accent" style="margin-top:6px; margin-bottom:0; padding:5px 8px; font-size:7.1pt;">
+  <strong>Checklist veloce per la prima esecuzione (consigliata al docente):</strong>
+  <strong>(1)</strong> verificare i file base con <code>01/run_pipeline.py --verify-only</code>;
+  <strong>(2)</strong> lanciare i 18 test automatici di <code>02_video_annotator</code> (controllano anche l'assenza di librerie neurali);
+  <strong>(3)</strong> aprire <code>:8765</code> (ponte End-to-End), <code>:8805</code> (convoluzione nativa) e <code>:8808</code> (confronto live tra kernel appresi e CNN <code>ReLU</code>).
+</div>
+
+<div class="footer-bar" style="margin-top:8px;">
+  <span>Guida operativa · Syn²Pre × Stanford Drone Dataset</span>
+  <span>Appendice F — Pagina 7 di 7</span>
 </div>
 
 </body>

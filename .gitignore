@@ -1,0 +1,16 @@
+# Output video e animazioni pesanti
+*.mp4
+*.mov
+*.avi
+*.gif
+
+# Cache numeriche e dataset estratti
+*.npz
+*.npy
+*.cache
+*.zip
+
+# Cache Python
+__pycache__/
+*.pyc
+*.pyo
