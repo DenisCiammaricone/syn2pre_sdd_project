@@ -1,0 +1,134 @@
+{
+  "model": "quad_sphere_shadow",
+  "checkpoint": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\syn2pre_sdd_project\\02_video_annotator\\checkpoints\\spectral_quad_sphere_shadow.json",
+  "education": {
+    "spectral_mode": "quad_sphere_shadow",
+    "witnesses": 1383,
+    "shadow_witnesses": 484,
+    "projected_dim": 786,
+    "cls_projected_dim": 783,
+    "class_counts": {
+      "Background": 345,
+      "Pedestrian": 110,
+      "Biker": 110,
+      "Skater": 12,
+      "Cart": 8,
+      "Car": 66,
+      "Bus": 21
+    },
+    "pos_energy_p95": 1.0545,
+    "kinematic": {
+      "witnesses": 769,
+      "dt": 0.2002002002002002
+    }
+  },
+  "train_videos": [
+    "bookstore/video0",
+    "coupa/video2",
+    "deathCircle/video0",
+    "gates/video8"
+  ],
+  "videos": {
+    "little/video0": {
+      "quad_sphere_shadow": {
+        "gt_boxes": 853,
+        "pred_boxes": 1972,
+        "tp": 263,
+        "fp": 1709,
+        "fn": 590,
+        "precision": 0.1334,
+        "recall": 0.3083,
+        "center_hit_recall": 0.6717,
+        "f1": 0.1862,
+        "mean_iou": 0.3933,
+        "class_accuracy_on_matched": 0.384,
+        "mota": -1.6999,
+        "id_switches": 4,
+        "gt_tracks": 13,
+        "tracks_detected": 7,
+        "pred_tracks": 60
+      },
+      "previous_harmonic_fisher": {
+        "f1": 0.0545,
+        "precision": 0.3073,
+        "recall": 0.0299,
+        "class_acc": 0.1017,
+        "mean_iou": 0.3955,
+        "mota": -0.038,
+        "tracks": 7,
+        "annotations_path": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\sdd_video_annotator\\results\\spectral_benchmark_little_video0\\mode_spectral_harmonic_fisher\\annotations.txt"
+      },
+      "run_stats": {
+        "ms_per_processed_frame": 1444.32,
+        "tracks_total": 13,
+        "syn2pre_ticks_run": 3080,
+        "annotations_path": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\syn2pre_sdd_project\\02_video_annotator\\results\\quad_shadow_little_video0\\annotations.txt"
+      }
+    },
+    "nexus/video5": {
+      "quad_sphere_shadow": {
+        "gt_boxes": 77,
+        "pred_boxes": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 77,
+        "precision": 0.0,
+        "recall": 0.0,
+        "center_hit_recall": 0.0,
+        "f1": 0.0,
+        "mean_iou": 0.0,
+        "class_accuracy_on_matched": 0.0,
+        "mota": 0.0,
+        "id_switches": 0,
+        "gt_tracks": 2,
+        "tracks_detected": 0,
+        "pred_tracks": 45
+      },
+      "previous_harmonic_fisher": {
+        "f1": 0.1551,
+        "precision": 0.7962,
+        "recall": 0.0859,
+        "class_acc": 0.3164,
+        "mean_iou": 0.3829,
+        "mota": 0.0639,
+        "tracks": 5,
+        "annotations_path": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\sdd_video_annotator\\results\\spectral_benchmark_nexus_video5\\mode_spectral_harmonic_fisher\\annotations.txt"
+      },
+      "run_stats": {
+        "ms_per_processed_frame": 997.14,
+        "tracks_total": 2,
+        "syn2pre_ticks_run": 1252,
+        "annotations_path": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\syn2pre_sdd_project\\02_video_annotator\\results\\quad_shadow_nexus_video5\\annotations.txt"
+      }
+    },
+    "quad/video2": {
+      "quad_sphere_shadow": {
+        "gt_boxes": 169,
+        "pred_boxes": 2373,
+        "tp": 93,
+        "fp": 2280,
+        "fn": 76,
+        "precision": 0.0392,
+        "recall": 0.5503,
+        "center_hit_recall": 0.7751,
+        "f1": 0.0732,
+        "mean_iou": 0.5136,
+        "class_accuracy_on_matched": 0.0,
+        "mota": -12.9408,
+        "id_switches": 0,
+        "gt_tracks": 4,
+        "tracks_detected": 2,
+        "pred_tracks": 19
+      },
+      "previous_harmonic_fisher": {},
+      "run_stats": {
+        "ms_per_processed_frame": 899.19,
+        "tracks_total": 4,
+        "syn2pre_ticks_run": 1117,
+        "annotations_path": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\syn2pre_sdd_project\\02_video_annotator\\results\\quad_shadow_quad_video2\\annotations.txt"
+      }
+    }
+  },
+  "elapsed_sec": 135.35,
+  "forbidden_neural_modules": []
+}

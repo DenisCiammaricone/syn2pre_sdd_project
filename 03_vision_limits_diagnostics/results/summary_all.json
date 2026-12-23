@@ -1,0 +1,730 @@
+{
+  "exp01_dimensionality": {
+    "experiment": "01_curse_of_dimensionality",
+    "train_crops": 1315,
+    "test_crops": 450,
+    "resolution_sweep": [
+      {
+        "res": 4,
+        "dim": 48,
+        "concentration": {
+          "rel_contrast_max_min": 15.4099,
+          "rel_spread_p90_p10": 1.127,
+          "cv_distance": 0.5301
+        },
+        "n_witnesses": 352,
+        "feature_dim": 48,
+        "obj_auroc": 0.7086,
+        "obj_f1": 0.7675,
+        "obj_prec": 0.6556,
+        "obj_rec": 0.9255,
+        "cls_acc": 0.0902,
+        "cls_macro_f1": 0.118,
+        "mean_energy": 5.628,
+        "syn2pre_ticks": 450
+      },
+      {
+        "res": 8,
+        "dim": 192,
+        "concentration": {
+          "rel_contrast_max_min": 12.2232,
+          "rel_spread_p90_p10": 1.0232,
+          "cv_distance": 0.4769
+        },
+        "n_witnesses": 352,
+        "feature_dim": 192,
+        "obj_auroc": 0.7189,
+        "obj_f1": 0.7815,
+        "obj_prec": 0.6762,
+        "obj_rec": 0.9255,
+        "cls_acc": 0.102,
+        "cls_macro_f1": 0.128,
+        "mean_energy": 33.655,
+        "syn2pre_ticks": 450
+      },
+      {
+        "res": 16,
+        "dim": 768,
+        "concentration": {
+          "rel_contrast_max_min": 10.8052,
+          "rel_spread_p90_p10": 0.9658,
+          "cv_distance": 0.4479
+        },
+        "n_witnesses": 352,
+        "feature_dim": 768,
+        "obj_auroc": 0.7203,
+        "obj_f1": 0.7746,
+        "obj_prec": 0.6744,
+        "obj_rec": 0.9098,
+        "cls_acc": 0.0941,
+        "cls_macro_f1": 0.1264,
+        "mean_energy": 167.735,
+        "syn2pre_ticks": 450
+      },
+      {
+        "res": 32,
+        "dim": 3072,
+        "concentration": {
+          "rel_contrast_max_min": 10.2737,
+          "rel_spread_p90_p10": 0.9373,
+          "cv_distance": 0.4335
+        },
+        "n_witnesses": 352,
+        "feature_dim": 3072,
+        "obj_auroc": 0.7191,
+        "obj_f1": 0.7744,
+        "obj_prec": 0.6785,
+        "obj_rec": 0.902,
+        "cls_acc": 0.102,
+        "cls_macro_f1": 0.1331,
+        "mean_energy": 746.628,
+        "syn2pre_ticks": 450
+      },
+      {
+        "res": 64,
+        "dim": 12288,
+        "concentration": {
+          "rel_contrast_max_min": 9.9178,
+          "rel_spread_p90_p10": 0.9199,
+          "cv_distance": 0.4247
+        },
+        "n_witnesses": 352,
+        "feature_dim": 12288,
+        "obj_auroc": 0.7184,
+        "obj_f1": 0.7708,
+        "obj_prec": 0.6796,
+        "obj_rec": 0.8902,
+        "cls_acc": 0.0941,
+        "cls_macro_f1": 0.1246,
+        "mean_energy": 3204.516,
+        "syn2pre_ticks": 450
+      }
+    ],
+    "witness_sweep_16x16": [
+      {
+        "n_witnesses": 55,
+        "feature_dim": 768,
+        "obj_auroc": 0.6866,
+        "obj_f1": 0.7669,
+        "obj_prec": 0.6629,
+        "obj_rec": 0.9098,
+        "cls_acc": 0.2431,
+        "cls_macro_f1": 0.2589,
+        "mean_energy": 225.589,
+        "syn2pre_ticks": 450
+      },
+      {
+        "n_witnesses": 116,
+        "feature_dim": 768,
+        "obj_auroc": 0.6641,
+        "obj_f1": 0.7525,
+        "obj_prec": 0.6496,
+        "obj_rec": 0.8941,
+        "cls_acc": 0.1961,
+        "cls_macro_f1": 0.2513,
+        "mean_energy": 199.985,
+        "syn2pre_ticks": 450
+      },
+      {
+        "n_witnesses": 260,
+        "feature_dim": 768,
+        "obj_auroc": 0.7066,
+        "obj_f1": 0.7746,
+        "obj_prec": 0.6744,
+        "obj_rec": 0.9098,
+        "cls_acc": 0.0745,
+        "cls_macro_f1": 0.1018,
+        "mean_energy": 169.151,
+        "syn2pre_ticks": 450
+      },
+      {
+        "n_witnesses": 439,
+        "feature_dim": 768,
+        "obj_auroc": 0.7106,
+        "obj_f1": 0.7861,
+        "obj_prec": 0.681,
+        "obj_rec": 0.9294,
+        "cls_acc": 0.102,
+        "cls_macro_f1": 0.1225,
+        "mean_energy": 160.718,
+        "syn2pre_ticks": 450
+      },
+      {
+        "n_witnesses": 687,
+        "feature_dim": 768,
+        "obj_auroc": 0.7105,
+        "obj_f1": 0.7743,
+        "obj_prec": 0.6676,
+        "obj_rec": 0.9216,
+        "cls_acc": 0.1333,
+        "cls_macro_f1": 0.1584,
+        "mean_energy": 154.009,
+        "syn2pre_ticks": 450
+      }
+    ],
+    "figure": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\syn2pre_vision_limits\\figures\\fig01_curse_of_dimensionality.png",
+    "elapsed_sec": 68.51
+  },
+  "exp02_invariance": {
+    "experiment": "02_invariance_stress_test",
+    "translation_sweep": [
+      {
+        "raw_acc": 0.9833,
+        "vb_acc": 1.0,
+        "raw_energy": 2297.865,
+        "vb_energy": 0.004,
+        "shift_px": 0,
+        "raw_energy_ratio": 1.0,
+        "vb_energy_ratio": 1.0
+      },
+      {
+        "raw_acc": 0.95,
+        "vb_acc": 1.0,
+        "raw_energy": 2406.98,
+        "vb_energy": 1.714,
+        "shift_px": 1,
+        "raw_energy_ratio": 1.05,
+        "vb_energy_ratio": 428.5
+      },
+      {
+        "raw_acc": 0.9167,
+        "vb_acc": 1.0,
+        "raw_energy": 3586.23,
+        "vb_energy": 6.554,
+        "shift_px": 2,
+        "raw_energy_ratio": 1.56,
+        "vb_energy_ratio": 1638.5
+      },
+      {
+        "raw_acc": 0.5333,
+        "vb_acc": 0.75,
+        "raw_energy": 28504.375,
+        "vb_energy": 13.828,
+        "shift_px": 4,
+        "raw_energy_ratio": 12.4,
+        "vb_energy_ratio": 3457.0
+      },
+      {
+        "raw_acc": 0.2167,
+        "vb_acc": 0.75,
+        "raw_energy": 80938.894,
+        "vb_energy": 17.934,
+        "shift_px": 6,
+        "raw_energy_ratio": 35.22,
+        "vb_energy_ratio": 4483.5
+      },
+      {
+        "raw_acc": 0.35,
+        "vb_acc": 0.4167,
+        "raw_energy": 143863.578,
+        "vb_energy": 17.959,
+        "shift_px": 8,
+        "raw_energy_ratio": 62.61,
+        "vb_energy_ratio": 4489.75
+      }
+    ],
+    "perturbation_stress": [
+      {
+        "raw_acc": 0.9833,
+        "vb_acc": 1.0,
+        "raw_energy": 2297.865,
+        "vb_energy": 0.004,
+        "label": "Originale\n(0 shift)",
+        "name": "Originale (0 shift)",
+        "raw_energy_ratio": 1.0,
+        "vb_energy_ratio": 1.0
+      },
+      {
+        "raw_acc": 0.2167,
+        "vb_acc": 0.5833,
+        "raw_energy": 117035.104,
+        "vb_energy": 16.168,
+        "label": "Trasl.\n+6 px",
+        "name": "Trasl. +6 px",
+        "raw_energy_ratio": 50.93,
+        "vb_energy_ratio": 4042.0
+      },
+      {
+        "raw_acc": 0.6167,
+        "vb_acc": 1.0,
+        "raw_energy": 119281.91,
+        "vb_energy": 7.738,
+        "label": "Rotaz.\n45\u00b0",
+        "name": "Rotaz. 45\u00b0",
+        "raw_energy_ratio": 51.91,
+        "vb_energy_ratio": 1934.5
+      },
+      {
+        "raw_acc": 0.4833,
+        "vb_acc": 0.9167,
+        "raw_energy": 229780.127,
+        "vb_energy": 14.521,
+        "label": "Rotaz.\n90\u00b0",
+        "name": "Rotaz. 90\u00b0",
+        "raw_energy_ratio": 100.0,
+        "vb_energy_ratio": 3630.25
+      },
+      {
+        "raw_acc": 0.3333,
+        "vb_acc": 0.4833,
+        "raw_energy": 2398.357,
+        "vb_energy": 7.186,
+        "label": "Scala\n0.75\u00d7",
+        "name": "Scala 0.75\u00d7",
+        "raw_energy_ratio": 1.04,
+        "vb_energy_ratio": 1796.5
+      },
+      {
+        "raw_acc": 0.25,
+        "vb_acc": 0.3833,
+        "raw_energy": 5259353.956,
+        "vb_energy": 247.23,
+        "label": "Sfondo\nErba",
+        "name": "Sfondo Erba",
+        "raw_energy_ratio": 2288.8,
+        "vb_energy_ratio": 61807.5
+      },
+      {
+        "raw_acc": 0.1667,
+        "vb_acc": 0.25,
+        "raw_energy": 7558484.138,
+        "vb_energy": 304.752,
+        "label": "Sfondo\nOmbra",
+        "name": "Sfondo Ombra",
+        "raw_energy_ratio": 3289.35,
+        "vb_energy_ratio": 76188.0
+      },
+      {
+        "raw_acc": 0.7167,
+        "vb_acc": 1.0,
+        "raw_energy": 26555.391,
+        "vb_energy": 3.799,
+        "label": "Colore\nHue+120\u00b0",
+        "name": "Colore Hue+120\u00b0",
+        "raw_energy_ratio": 11.56,
+        "vb_energy_ratio": 949.75
+      },
+      {
+        "raw_acc": 0.2833,
+        "vb_acc": 0.8333,
+        "raw_energy": 2612496.295,
+        "vb_energy": 226.238,
+        "label": "Tinta\nFredda",
+        "name": "Tinta Fredda",
+        "raw_energy_ratio": 1136.92,
+        "vb_energy_ratio": 56559.5
+      }
+    ],
+    "figure": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\syn2pre_vision_limits\\figures\\fig02_invariance_stress_test.png",
+    "elapsed_sec": 9.83
+  },
+  "exp03_ablation_shortcuts": {
+    "experiment": "03_ablation_and_shortcuts",
+    "train_crops": 1315,
+    "test_crops": 863,
+    "ablations": [
+      {
+        "name": "raw_pixels_16x16",
+        "short_label": "1. Solo Pixel Grezzi\n(16\u00d716 RGB, D=768)",
+        "n_witnesses": 439,
+        "feature_dim": 768,
+        "obj_auroc": 0.6855,
+        "obj_f1": 0.7556,
+        "obj_prec": 0.6428,
+        "obj_rec": 0.9165,
+        "cls_acc": 0.1106,
+        "cls_macro_f1": 0.1021,
+        "mean_energy": 163.465,
+        "syn2pre_ticks": 863
+      },
+      {
+        "name": "appearance_only_no_geom",
+        "short_label": "2. Solo Aspetto Visivo\n(Filtri, NO taglia box)",
+        "n_witnesses": 439,
+        "feature_dim": 33,
+        "obj_auroc": 0.7256,
+        "obj_f1": 0.7237,
+        "obj_prec": 0.6269,
+        "obj_rec": 0.8559,
+        "cls_acc": 0.1921,
+        "cls_macro_f1": 0.1953,
+        "mean_energy": 7.384,
+        "syn2pre_ticks": 863
+      },
+      {
+        "name": "geometry_only_zero_pixels",
+        "short_label": "3. SOLO Taglia Box\n(4 numeri, ZERO PIXEL!)",
+        "n_witnesses": 439,
+        "feature_dim": 4,
+        "obj_auroc": 0.7282,
+        "obj_f1": 0.6907,
+        "obj_prec": 0.6484,
+        "obj_rec": 0.739,
+        "cls_acc": 0.382,
+        "cls_macro_f1": 0.2616,
+        "mean_energy": 0.133,
+        "syn2pre_ticks": 863
+      },
+      {
+        "name": "visual_plus_geometry",
+        "short_label": "4. Aspetto RGB +\nTaglia Box (37 dim)",
+        "n_witnesses": 439,
+        "feature_dim": 37,
+        "obj_auroc": 0.6977,
+        "obj_f1": 0.6815,
+        "obj_prec": 0.6338,
+        "obj_rec": 0.737,
+        "cls_acc": 0.2401,
+        "cls_macro_f1": 0.2286,
+        "mean_energy": 10.47,
+        "syn2pre_ticks": 863
+      },
+      {
+        "name": "canonical_plus_geometry",
+        "short_label": "5. Canonical Struct +\nTaglia Box (37 dim)",
+        "n_witnesses": 439,
+        "feature_dim": 37,
+        "obj_auroc": 0.8484,
+        "obj_f1": 0.8008,
+        "obj_prec": 0.8085,
+        "obj_rec": 0.7933,
+        "cls_acc": 0.3987,
+        "cls_macro_f1": 0.3124,
+        "mean_energy": 10.87,
+        "syn2pre_ticks": 863
+      }
+    ],
+    "figure": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\syn2pre_vision_limits\\figures\\fig03_ablation_and_shortcuts.png",
+    "elapsed_sec": 29.03
+  },
+  "exp04_pr_geometry": {
+    "experiment": "04_pr_curves_and_geometry",
+    "raw_pixels": {
+      "average_precision": 0.691,
+      "obj_auroc": 0.6889,
+      "geometry": {
+        "mean_intra_dist": 41.334,
+        "mean_inter_dist": 41.544,
+        "intra_over_inter_ratio": 0.9949,
+        "loo_1nn_acc": 0.746
+      }
+    },
+    "visual_plus_geometry": {
+      "average_precision": 0.7538,
+      "obj_auroc": 0.6977,
+      "ece": 0.2297,
+      "calibration_bins": [
+        {
+          "bin_mid": 0.05,
+          "count": 125,
+          "conf": 0.0334,
+          "acc": 0.336
+        },
+        {
+          "bin_mid": 0.15,
+          "count": 60,
+          "conf": 0.146,
+          "acc": 0.45
+        },
+        {
+          "bin_mid": 0.25,
+          "count": 52,
+          "conf": 0.2443,
+          "acc": 0.4615
+        },
+        {
+          "bin_mid": 0.35,
+          "count": 32,
+          "conf": 0.3496,
+          "acc": 0.5625
+        },
+        {
+          "bin_mid": 0.45,
+          "count": 37,
+          "conf": 0.4408,
+          "acc": 0.4054
+        },
+        {
+          "bin_mid": 0.55,
+          "count": 39,
+          "conf": 0.5428,
+          "acc": 0.3333
+        },
+        {
+          "bin_mid": 0.65,
+          "count": 48,
+          "conf": 0.6537,
+          "acc": 0.4375
+        },
+        {
+          "bin_mid": 0.75,
+          "count": 84,
+          "conf": 0.7567,
+          "acc": 0.381
+        },
+        {
+          "bin_mid": 0.85,
+          "count": 131,
+          "conf": 0.8584,
+          "acc": 0.6641
+        },
+        {
+          "bin_mid": 0.95,
+          "count": 255,
+          "conf": 0.9694,
+          "acc": 0.7843
+        }
+      ],
+      "ood_energy_auroc": 0.3017,
+      "geometry": {
+        "mean_intra_dist": 8.256,
+        "mean_inter_dist": 9.058,
+        "intra_over_inter_ratio": 0.9115,
+        "loo_1nn_acc": 0.756
+      }
+    },
+    "figure": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\syn2pre_vision_limits\\figures\\fig04_pr_curves_and_geometry.png",
+    "elapsed_sec": 16.66
+  },
+  "exp05_error_anatomy": {
+    "experiment": "05_error_anatomy_tide",
+    "runs": [
+      {
+        "n_pred": 3692,
+        "tp_exact": 4,
+        "tp_wrong_cls": 14,
+        "fp_loc_shadow": 174,
+        "fp_pure_bg": 3500,
+        "pct_tp_exact": 0.1,
+        "pct_wrong_cls": 0.4,
+        "pct_fp_loc": 4.7,
+        "pct_fp_bg": 94.8,
+        "gt_moving": 2872,
+        "gt_moving_hit": 18,
+        "moving_recall_pct": 0.6,
+        "gt_stationary": 0,
+        "gt_stationary_hit": 0,
+        "stationary_recall_pct": 0.0,
+        "label": "little/video0\n(Single-Frame)",
+        "name": "little/video0 (Single-Frame)"
+      },
+      {
+        "n_pred": 1261,
+        "tp_exact": 285,
+        "tp_wrong_cls": 212,
+        "fp_loc_shadow": 682,
+        "fp_pure_bg": 82,
+        "pct_tp_exact": 22.6,
+        "pct_wrong_cls": 16.8,
+        "pct_fp_loc": 54.1,
+        "pct_fp_bg": 6.5,
+        "gt_moving": 1402,
+        "gt_moving_hit": 497,
+        "moving_recall_pct": 35.4,
+        "gt_stationary": 0,
+        "gt_stationary_hit": 0,
+        "stationary_recall_pct": 0.0,
+        "label": "little/video0\n(Whole Strict)",
+        "name": "little/video0 (Whole Strict)"
+      },
+      {
+        "n_pred": 1859,
+        "tp_exact": 286,
+        "tp_wrong_cls": 356,
+        "fp_loc_shadow": 463,
+        "fp_pure_bg": 754,
+        "pct_tp_exact": 15.4,
+        "pct_wrong_cls": 19.2,
+        "pct_fp_loc": 24.9,
+        "pct_fp_bg": 40.6,
+        "gt_moving": 1402,
+        "gt_moving_hit": 642,
+        "moving_recall_pct": 45.8,
+        "gt_stationary": 0,
+        "gt_stationary_hit": 0,
+        "stationary_recall_pct": 0.0,
+        "label": "little/video0\n(Chunk 256)",
+        "name": "little/video0 (Chunk 256)"
+      },
+      {
+        "n_pred": 798,
+        "tp_exact": 746,
+        "tp_wrong_cls": 52,
+        "fp_loc_shadow": 0,
+        "fp_pure_bg": 0,
+        "pct_tp_exact": 93.5,
+        "pct_wrong_cls": 6.5,
+        "pct_fp_loc": 0.0,
+        "pct_fp_bg": 0.0,
+        "gt_moving": 4472,
+        "gt_moving_hit": 798,
+        "moving_recall_pct": 17.8,
+        "gt_stationary": 201,
+        "gt_stationary_hit": 0,
+        "stationary_recall_pct": 0.0,
+        "label": "nexus/video5\n(Strict v2)",
+        "name": "nexus/video5 (Strict v2)"
+      },
+      {
+        "n_pred": 440,
+        "tp_exact": 152,
+        "tp_wrong_cls": 52,
+        "fp_loc_shadow": 90,
+        "fp_pure_bg": 146,
+        "pct_tp_exact": 34.5,
+        "pct_wrong_cls": 11.8,
+        "pct_fp_loc": 20.5,
+        "pct_fp_bg": 33.2,
+        "gt_moving": 996,
+        "gt_moving_hit": 204,
+        "moving_recall_pct": 20.5,
+        "gt_stationary": 1052,
+        "gt_stationary_hit": 0,
+        "stationary_recall_pct": 0.0,
+        "label": "quad/video2\n(Chunk 128)",
+        "name": "quad/video2 (Chunk 128)"
+      },
+      {
+        "n_pred": 1449,
+        "tp_exact": 330,
+        "tp_wrong_cls": 199,
+        "fp_loc_shadow": 722,
+        "fp_pure_bg": 198,
+        "pct_tp_exact": 22.8,
+        "pct_wrong_cls": 13.7,
+        "pct_fp_loc": 49.8,
+        "pct_fp_bg": 13.7,
+        "gt_moving": 1972,
+        "gt_moving_hit": 529,
+        "moving_recall_pct": 26.8,
+        "gt_stationary": 0,
+        "gt_stationary_hit": 0,
+        "stationary_recall_pct": 0.0,
+        "label": "little/video0\n(75% 1FPS M4)",
+        "name": "little/video0 (75% 1FPS M4)"
+      }
+    ],
+    "figure": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\syn2pre_vision_limits\\figures\\fig05_error_anatomy_tide.png",
+    "elapsed_sec": 1.7
+  },
+  "exp06_scaling_pareto": {
+    "experiment": "06_scaling_and_pareto",
+    "pareto_comparison": [
+      {
+        "name": "syn2pre_raw16",
+        "label": "Syn\u00b2Pre Pixel 16\u00d716",
+        "obj_auroc": 0.6889,
+        "cls_acc": 0.119,
+        "ms_per_crop": 5.578
+      },
+      {
+        "name": "syn2pre_vb",
+        "label": "Syn\u00b2Pre Filtri+Box",
+        "obj_auroc": 0.6977,
+        "cls_acc": 0.2401,
+        "ms_per_crop": 5.454
+      },
+      {
+        "name": "ridge_raw16",
+        "label": "Lineare Pixel 16\u00d716",
+        "obj_auroc": 0.6794,
+        "cls_acc": 0.3486,
+        "ms_per_crop": 0.0018,
+        "feature_dim": 768
+      },
+      {
+        "name": "ridge_vb",
+        "label": "Lineare Filtri+Box",
+        "obj_auroc": 0.8908,
+        "cls_acc": 0.4134,
+        "ms_per_crop": 0.0001,
+        "feature_dim": 37
+      },
+      {
+        "name": "ridge_hog_geom",
+        "label": "Lineare HOG+Box",
+        "obj_auroc": 0.8099,
+        "cls_acc": 0.3132,
+        "ms_per_crop": 0.18,
+        "feature_dim": 132
+      }
+    ],
+    "latency_scaling": [
+      {
+        "dim": 40,
+        "witnesses": 100,
+        "ms_per_query": 0.253,
+        "ram_mb": 0.04
+      },
+      {
+        "dim": 40,
+        "witnesses": 500,
+        "ms_per_query": 0.518,
+        "ram_mb": 0.18
+      },
+      {
+        "dim": 40,
+        "witnesses": 1000,
+        "ms_per_query": 1.069,
+        "ram_mb": 0.36
+      },
+      {
+        "dim": 40,
+        "witnesses": 2000,
+        "ms_per_query": 1.847,
+        "ram_mb": 0.72
+      },
+      {
+        "dim": 40,
+        "witnesses": 5000,
+        "ms_per_query": 4.849,
+        "ram_mb": 1.79
+      },
+      {
+        "dim": 40,
+        "witnesses": 10000,
+        "ms_per_query": 8.3,
+        "ram_mb": 3.59
+      },
+      {
+        "dim": 768,
+        "witnesses": 100,
+        "ms_per_query": 1.308,
+        "ram_mb": 0.59
+      },
+      {
+        "dim": 768,
+        "witnesses": 500,
+        "ms_per_query": 6.154,
+        "ram_mb": 2.96
+      },
+      {
+        "dim": 768,
+        "witnesses": 1000,
+        "ms_per_query": 12.345,
+        "ram_mb": 5.91
+      },
+      {
+        "dim": 768,
+        "witnesses": 2000,
+        "ms_per_query": 29.105,
+        "ram_mb": 11.83
+      },
+      {
+        "dim": 768,
+        "witnesses": 5000,
+        "ms_per_query": 92.297,
+        "ram_mb": 29.56
+      },
+      {
+        "dim": 768,
+        "witnesses": 10000,
+        "ms_per_query": 166.073,
+        "ram_mb": 59.13
+      }
+    ],
+    "has_75pct_scaling_data": true,
+    "figure": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\syn2pre_vision_limits\\figures\\fig06_scaling_and_pareto.png",
+    "elapsed_sec": 23.64
+  }
+}

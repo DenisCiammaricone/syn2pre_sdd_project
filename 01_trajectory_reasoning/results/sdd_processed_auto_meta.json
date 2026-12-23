@@ -1,0 +1,27 @@
+{
+  "source": "sdd_video_annotator",
+  "auto_annotations_root": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\esame_video_annotator\\auto_annotations",
+  "test_videos": [
+    "coupa/video0",
+    "gates/video2",
+    "little/video0",
+    "nexus/video5"
+  ],
+  "num_tracks": 38,
+  "num_windows": 45,
+  "class_counts": {
+    "Pedestrian": 21,
+    "Biker": 20,
+    "Skater": 3,
+    "Cart": 1,
+    "Car": 0,
+    "Bus": 0
+  },
+  "maneuver_counts": {
+    "static": 0,
+    "straight": 29,
+    "turn_left": 3,
+    "turn_right": 9,
+    "u_turn": 4
+  }
+}

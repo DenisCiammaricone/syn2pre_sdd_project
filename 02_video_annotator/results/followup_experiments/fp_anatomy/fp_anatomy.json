@@ -1,0 +1,312 @@
+{
+  "little/video0": {
+    "total_pred": 2601,
+    "tp": 765,
+    "fp_near_miss": 1257,
+    "fp_halo": 256,
+    "fp_pure_bg_or_unannotated": 323,
+    "real_object_hit_rate": 0.8758,
+    "top_pure_tracks": [
+      {
+        "track_id": 16,
+        "label": "Pedestrian",
+        "frames": 131,
+        "tp": 0,
+        "near": 0,
+        "halo": 0,
+        "pure": 131,
+        "mean_xy": [
+          290.5,
+          1950.7
+        ],
+        "disp_px": 118.8
+      },
+      {
+        "track_id": 9,
+        "label": "Pedestrian",
+        "frames": 71,
+        "tp": 0,
+        "near": 0,
+        "halo": 7,
+        "pure": 64,
+        "mean_xy": [
+          845.6,
+          946.0
+        ],
+        "disp_px": 101.4
+      },
+      {
+        "track_id": 21,
+        "label": "Pedestrian",
+        "frames": 31,
+        "tp": 0,
+        "near": 0,
+        "halo": 0,
+        "pure": 31,
+        "mean_xy": [
+          492.8,
+          499.9
+        ],
+        "disp_px": 58.5
+      },
+      {
+        "track_id": 6,
+        "label": "Biker",
+        "frames": 136,
+        "tp": 49,
+        "near": 72,
+        "halo": 0,
+        "pure": 15,
+        "mean_xy": [
+          1099.9,
+          907.2
+        ],
+        "disp_px": 545.5
+      },
+      {
+        "track_id": 14,
+        "label": "Pedestrian",
+        "frames": 211,
+        "tp": 137,
+        "near": 59,
+        "halo": 0,
+        "pure": 15,
+        "mean_xy": [
+          792.3,
+          1502.9
+        ],
+        "disp_px": 935.1
+      },
+      {
+        "track_id": 15,
+        "label": "Skater",
+        "frames": 151,
+        "tp": 0,
+        "near": 97,
+        "halo": 39,
+        "pure": 15,
+        "mean_xy": [
+          504.5,
+          1905.4
+        ],
+        "disp_px": 215.2
+      },
+      {
+        "track_id": 19,
+        "label": "Pedestrian",
+        "frames": 96,
+        "tp": 53,
+        "near": 18,
+        "halo": 14,
+        "pure": 11,
+        "mean_xy": [
+          765.5,
+          1028.0
+        ],
+        "disp_px": 145.3
+      },
+      {
+        "track_id": 17,
+        "label": "Pedestrian",
+        "frames": 116,
+        "tp": 30,
+        "near": 40,
+        "halo": 36,
+        "pure": 10,
+        "mean_xy": [
+          451.7,
+          1039.1
+        ],
+        "disp_px": 422.2
+      }
+    ]
+  },
+  "nexus/video5": {
+    "total_pred": 484,
+    "tp": 461,
+    "fp_near_miss": 15,
+    "fp_halo": 4,
+    "fp_pure_bg_or_unannotated": 4,
+    "real_object_hit_rate": 0.9917,
+    "top_pure_tracks": [
+      {
+        "track_id": 1,
+        "label": "Biker",
+        "frames": 156,
+        "tp": 133,
+        "near": 15,
+        "halo": 4,
+        "pure": 4,
+        "mean_xy": [
+          700.2,
+          785.1
+        ],
+        "disp_px": 71.1
+      },
+      {
+        "track_id": 0,
+        "label": "Biker",
+        "frames": 6,
+        "tp": 6,
+        "near": 0,
+        "halo": 0,
+        "pure": 0,
+        "mean_xy": [
+          1160.2,
+          873.3
+        ],
+        "disp_px": 7.6
+      },
+      {
+        "track_id": 2,
+        "label": "Pedestrian",
+        "frames": 161,
+        "tp": 161,
+        "near": 0,
+        "halo": 0,
+        "pure": 0,
+        "mean_xy": [
+          391.7,
+          884.1
+        ],
+        "disp_px": 15.3
+      },
+      {
+        "track_id": 3,
+        "label": "Pedestrian",
+        "frames": 161,
+        "tp": 161,
+        "near": 0,
+        "halo": 0,
+        "pure": 0,
+        "mean_xy": [
+          170.0,
+          929.4
+        ],
+        "disp_px": 18.0
+      }
+    ]
+  },
+  "nexus/video5_E2": {
+    "total_pred": 1312,
+    "tp": 953,
+    "fp_near_miss": 278,
+    "fp_halo": 35,
+    "fp_pure_bg_or_unannotated": 46,
+    "real_object_hit_rate": 0.9649,
+    "top_pure_tracks": [
+      {
+        "track_id": 8,
+        "label": "Pedestrian",
+        "frames": 21,
+        "tp": 0,
+        "near": 0,
+        "halo": 0,
+        "pure": 21,
+        "mean_xy": [
+          103.9,
+          855.7
+        ],
+        "disp_px": 19.5
+      },
+      {
+        "track_id": 9,
+        "label": "Pedestrian",
+        "frames": 16,
+        "tp": 0,
+        "near": 1,
+        "halo": 0,
+        "pure": 15,
+        "mean_xy": [
+          26.5,
+          1504.5
+        ],
+        "disp_px": 60.1
+      },
+      {
+        "track_id": 13,
+        "label": "Pedestrian",
+        "frames": 61,
+        "tp": 28,
+        "near": 20,
+        "halo": 7,
+        "pure": 6,
+        "mean_xy": [
+          99.9,
+          1716.6
+        ],
+        "disp_px": 179.6
+      },
+      {
+        "track_id": 1,
+        "label": "Pedestrian",
+        "frames": 156,
+        "tp": 147,
+        "near": 2,
+        "halo": 4,
+        "pure": 3,
+        "mean_xy": [
+          890.4,
+          917.3
+        ],
+        "disp_px": 178.6
+      },
+      {
+        "track_id": 20,
+        "label": "Pedestrian",
+        "frames": 21,
+        "tp": 0,
+        "near": 16,
+        "halo": 4,
+        "pure": 1,
+        "mean_xy": [
+          315.1,
+          1656.8
+        ],
+        "disp_px": 144.1
+      },
+      {
+        "track_id": 0,
+        "label": "Biker",
+        "frames": 36,
+        "tp": 36,
+        "near": 0,
+        "halo": 0,
+        "pure": 0,
+        "mean_xy": [
+          619.7,
+          760.4
+        ],
+        "disp_px": 34.4
+      },
+      {
+        "track_id": 5,
+        "label": "Pedestrian",
+        "frames": 161,
+        "tp": 161,
+        "near": 0,
+        "halo": 0,
+        "pure": 0,
+        "mean_xy": [
+          168.4,
+          929.4
+        ],
+        "disp_px": 203.5
+      },
+      {
+        "track_id": 6,
+        "label": "Pedestrian",
+        "frames": 161,
+        "tp": 161,
+        "near": 0,
+        "halo": 0,
+        "pure": 0,
+        "mean_xy": [
+          836.8,
+          868.4
+        ],
+        "disp_px": 140.8
+      }
+    ]
+  }
+}

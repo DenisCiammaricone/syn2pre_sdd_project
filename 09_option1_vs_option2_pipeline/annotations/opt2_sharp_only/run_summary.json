@@ -1,0 +1,125 @@
+{
+  "tag": "opt2_sharp_only",
+  "forbidden_neural_modules": [],
+  "b6_model_stats": {
+    "class_counts": {
+      "0": 130,
+      "1": 45,
+      "2": 45,
+      "3": 7,
+      "4": 6,
+      "5": 45,
+      "6": 14
+    },
+    "n_hard_bg_witnesses": 85,
+    "n_easy_bg_witnesses": 45
+  },
+  "total_frames": 480,
+  "total_dets": 4821,
+  "avg_det_ms_per_frame": 2904.31,
+  "avg_trk_ms_per_frame": 1.76,
+  "avg_total_ms_per_frame": 2906.08,
+  "avg_fps": 0.34,
+  "per_video": {
+    "little/video0": {
+      "frames": 160,
+      "total_dets": 2426,
+      "emitted_rows": 2841,
+      "det_ms_per_frame": 4172.1,
+      "trk_ms_per_frame": 2.41,
+      "total_ms_per_frame": 4174.51,
+      "fps": 0.24,
+      "sample_dets_first_frame": [],
+      "ann_path": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\syn2pre_sdd_project\\09_option1_vs_option2_pipeline\\annotations\\opt2_sharp_only\\little\\video0\\annotations.txt"
+    },
+    "nexus/video5": {
+      "frames": 160,
+      "total_dets": 1984,
+      "emitted_rows": 2772,
+      "det_ms_per_frame": 3536.08,
+      "trk_ms_per_frame": 2.37,
+      "total_ms_per_frame": 3538.44,
+      "fps": 0.28,
+      "sample_dets_first_frame": [
+        {
+          "box": [
+            437.9218414778626,
+            868.5198898832339,
+            488.25654114749796,
+            901.0826186718061
+          ],
+          "score": 0.968,
+          "label": "Car",
+          "source": "sharp_conv"
+        },
+        {
+          "box": [
+            777.9707496339859,
+            902.7725756238957,
+            814.584917429994,
+            932.5654738714435
+          ],
+          "score": 0.937,
+          "label": "Biker",
+          "source": "sharp_conv"
+        },
+        {
+          "box": [
+            239.1223885004805,
+            917.542898773942,
+            293.3505430230231,
+            942.7860702806169
+          ],
+          "score": 0.927,
+          "label": "Biker",
+          "source": "sharp_conv"
+        },
+        {
+          "box": [
+            854.9721464982723,
+            792.0165161324239,
+            891.4360119043225,
+            826.3434602340872
+          ],
+          "score": 0.904,
+          "label": "Biker",
+          "source": "sharp_conv"
+        },
+        {
+          "box": [
+            18.713456649218266,
+            898.4587137615856,
+            47.59909424852095,
+            922.677631380921
+          ],
+          "score": 0.759,
+          "label": "Biker",
+          "source": "sharp_conv"
+        },
+        {
+          "box": [
+            571.3490809239603,
+            752.2843194480995,
+            618.238879589792,
+            780.0035010929221
+          ],
+          "score": 0.704,
+          "label": "Pedestrian",
+          "source": "sharp_conv"
+        }
+      ],
+      "ann_path": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\syn2pre_sdd_project\\09_option1_vs_option2_pipeline\\annotations\\opt2_sharp_only\\nexus\\video5\\annotations.txt"
+    },
+    "quad/video2": {
+      "frames": 160,
+      "total_dets": 411,
+      "emitted_rows": 441,
+      "det_ms_per_frame": 1004.76,
+      "trk_ms_per_frame": 0.51,
+      "total_ms_per_frame": 1005.27,
+      "fps": 0.99,
+      "sample_dets_first_frame": [],
+      "ann_path": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\syn2pre_sdd_project\\09_option1_vs_option2_pipeline\\annotations\\opt2_sharp_only\\quad\\video2\\annotations.txt"
+    }
+  }
+}

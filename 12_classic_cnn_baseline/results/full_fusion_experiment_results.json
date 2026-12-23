@@ -1,0 +1,102 @@
+{
+  "device": "cuda",
+  "dt_frames": 6,
+  "shadow_protocol": "Retinex_sigma25_str0.75",
+  "spectral_bands": {
+    "f1": 0.015,
+    "f2": 0.08,
+    "channels": [
+      "S_low",
+      "S_mid",
+      "S_high"
+    ]
+  },
+  "results": [
+    {
+      "name": "F1_Syn2Pre_FullFusion",
+      "in_ch": 7,
+      "act": "sigmoid",
+      "params": 67237,
+      "ms_gpu": 9.39,
+      "train_s": 123.6,
+      "n_hard_neg": 125,
+      "pre_ohem_best": {
+        "th": 0.4,
+        "global_auroc": 0.956,
+        "tp": 48,
+        "fp": 76,
+        "fn": 55,
+        "precision": 0.3871,
+        "recall": 0.466,
+        "f1": 0.4229,
+        "mean_iou": 0.4832
+      },
+      "ohem_th60": {
+        "th": 0.6,
+        "global_auroc": 0.9534,
+        "tp": 49,
+        "fp": 55,
+        "fn": 54,
+        "precision": 0.4712,
+        "recall": 0.4757,
+        "f1": 0.4734,
+        "mean_iou": 0.4748
+      },
+      "ohem_best": {
+        "th": 0.68,
+        "global_auroc": 0.9534,
+        "tp": 43,
+        "fp": 34,
+        "fn": 60,
+        "precision": 0.5584,
+        "recall": 0.4175,
+        "f1": 0.4778,
+        "mean_iou": 0.4752
+      },
+      "checkpoint": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\syn2pre_sdd_project\\12_classic_cnn_baseline\\results\\fusion_F1_syn2pre.pt"
+    },
+    {
+      "name": "F2_ReLU_FullFusion",
+      "in_ch": 7,
+      "act": "relu",
+      "params": 67237,
+      "ms_gpu": 10.48,
+      "train_s": 122.5,
+      "n_hard_neg": 220,
+      "pre_ohem_best": {
+        "th": 0.5,
+        "global_auroc": 0.9149,
+        "tp": 53,
+        "fp": 82,
+        "fn": 50,
+        "precision": 0.3926,
+        "recall": 0.5146,
+        "f1": 0.4454,
+        "mean_iou": 0.428
+      },
+      "ohem_th60": {
+        "th": 0.6,
+        "global_auroc": 0.8994,
+        "tp": 44,
+        "fp": 63,
+        "fn": 59,
+        "precision": 0.4112,
+        "recall": 0.4272,
+        "f1": 0.419,
+        "mean_iou": 0.4201
+      },
+      "ohem_best": {
+        "th": 0.5,
+        "global_auroc": 0.8994,
+        "tp": 54,
+        "fp": 88,
+        "fn": 49,
+        "precision": 0.3803,
+        "recall": 0.5243,
+        "f1": 0.4408,
+        "mean_iou": 0.425
+      },
+      "checkpoint": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\syn2pre_sdd_project\\12_classic_cnn_baseline\\results\\fusion_F2_relu.pt"
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "device": "cuda",
+  "elapsed_sec": 94.3,
+  "results": {
+    "Syn2Pre_CNN_4L_Tanh_32_64": {
+      "n_params": 66085,
+      "tile_val": {
+        "cell_auroc": 0.8757,
+        "best_cell_f1": 0.2493,
+        "best_thresh": 0.6,
+        "cell_precision": 0.1888,
+        "cell_recall": 0.3672,
+        "n_pos_cells": 128,
+        "n_total_cells": 9984
+      },
+      "full_frame_val": {
+        "global_cell_auroc": 0.9048,
+        "tp30": 50,
+        "fp30": 258,
+        "fn30": 53,
+        "p30": 0.1623,
+        "r30": 0.4854,
+        "f1_30": 0.2433,
+        "mean_iou30": 0.4566,
+        "avg_ms_per_frame": 13.2
+      },
+      "per_scene": {
+        "bookstore/video3": {
+          "auroc": 0.9051,
+          "tp": 5,
+          "fp": 13,
+          "fn": 3,
+          "f1": 0.3846,
+          "iou": 0.4632
+        },
+        "coupa/video2": {
+          "auroc": 0.9832,
+          "tp": 3,
+          "fp": 40,
+          "fn": 3,
+          "f1": 0.1224,
+          "iou": 0.4634
+        },
+        "deathCircle/video3": {
+          "auroc": 0.8679,
+          "tp": 17,
+          "fp": 76,
+          "fn": 19,
+          "f1": 0.2636,
+          "iou": 0.431
+        },
+        "gates/video1": {
+          "auroc": 0.8408,
+          "tp": 6,
+          "fp": 71,
+          "fn": 10,
+          "f1": 0.129,
+          "iou": 0.46
+        },
+        "hyang/video5": {
+          "auroc": 0.9285,
+          "tp": 10,
+          "fp": 26,
+          "fn": 7,
+          "f1": 0.3774,
+          "iou": 0.3974
+        },
+        "nexus/video7": {
+          "auroc": 0.9332,
+          "tp": 9,
+          "fp": 32,
+          "fn": 11,
+          "f1": 0.2951,
+          "iou": 0.5624
+        }
+      },
+      "bipolar_os_conv1_max_err": 1.5178356204681442e-06,
+      "bipolar_os_verify_ticks": 288
+    },
+    "Syn2Pre_CNN_4L_Tanh_48_96": {
+      "n_params": 147509,
+      "tile_val": {
+        "cell_auroc": 0.8605,
+        "best_cell_f1": 0.237,
+        "best_thresh": 0.65,
+        "cell_precision": 0.1701,
+        "cell_recall": 0.3906,
+        "n_pos_cells": 128,
+        "n_total_cells": 9984
+      },
+      "full_frame_val": {
+        "global_cell_auroc": 0.9073,
+        "tp30": 44,
+        "fp30": 281,
+        "fn30": 59,
+        "p30": 0.1354,
+        "r30": 0.4272,
+        "f1_30": 0.2056,
+        "mean_iou30": 0.4449,
+        "avg_ms_per_frame": 18.7
+      },
+      "per_scene": {
+        "bookstore/video3": {
+          "auroc": 0.8887,
+          "tp": 5,
+          "fp": 18,
+          "fn": 3,
+          "f1": 0.3226,
+          "iou": 0.4787
+        },
+        "coupa/video2": {
+          "auroc": 0.9621,
+          "tp": 3,
+          "fp": 49,
+          "fn": 3,
+          "f1": 0.1034,
+          "iou": 0.4987
+        },
+        "deathCircle/video3": {
+          "auroc": 0.8709,
+          "tp": 10,
+          "fp": 94,
+          "fn": 26,
+          "f1": 0.1429,
+          "iou": 0.3612
+        },
+        "gates/video1": {
+          "auroc": 0.8174,
+          "tp": 7,
+          "fp": 63,
+          "fn": 9,
+          "f1": 0.1628,
+          "iou": 0.4355
+        },
+        "hyang/video5": {
+          "auroc": 0.9329,
+          "tp": 9,
+          "fp": 22,
+          "fn": 8,
+          "f1": 0.375,
+          "iou": 0.4266
+        },
+        "nexus/video7": {
+          "auroc": 0.9558,
+          "tp": 10,
+          "fp": 35,
+          "fn": 10,
+          "f1": 0.3077,
+          "iou": 0.5186
+        }
+      },
+      "bipolar_os_conv1_max_err": 7.865676666107824e-07,
+      "bipolar_os_verify_ticks": 432
+    }
+  }
+}

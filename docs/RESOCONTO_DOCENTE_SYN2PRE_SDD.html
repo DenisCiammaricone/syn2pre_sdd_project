@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Syn²Pre su Stanford Drone Dataset — Resoconto per il Docente</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 7.5mm 9.5mm 7mm 9.5mm;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  :root {
+    --ink: #1a2433;
+    --muted: #4b5a6e;
+    --line: #d4dce6;
+    --bg-soft: #f3f6fa;
+    --bg-tint: #ebf2fa;
+    --primary: #174a7e;
+    --primary-light: #2b6cb0;
+    --accent: #0f766e;
+    --accent-bg: #eefaf8;
+    --warn: #a1520d;
+    --warn-bg: #fdf5ec;
+    --danger: #9b2c2c;
+    --danger-bg: #fdf2f2;
+    --good: #1e6b45;
+    --good-bg: #edf7f1;
+  }
+
+  body {
+    font-family: "Segoe UI", "Calibri", "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    font-size: 8.1pt;
+    line-height: 1.28;
+    background: #fff;
+  }
+
+  .page-break {
+    page-break-before: always;
+    break-before: page;
+  }
+
+  table.modules-table {
+    table-layout: fixed;
+    width: 100%;
+    font-size: 6.35pt;
+    line-height: 1.2;
+    margin: 2px 0 6px 0;
+  }
+  table.modules-table th,
+  table.modules-table td {
+    padding: 3.1px 4px;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    vertical-align: top;
+  }
+  table.modules-table code {
+    font-size: 5.95pt;
+    padding: 0.2px 1.6px;
+  }
+  table.modules-table .badge {
+    font-size: 5.5pt;
+    padding: 1px 3.5px;
+    line-height: 1.25;
+    display: inline-block;
+    text-align: center;
+  }
+
+  /* Compact Reference Boxes (Dizionario & Metriche) */
+  .ref-grid {
+    display: grid;
+    grid-template-columns: 1.32fr 1fr;
+    gap: 7px;
+    margin-bottom: 7px;
+  }
+  .ref-box {
+    border: 1px solid #c9d6e4;
+    border-top: 2.5px solid var(--primary);
+    border-radius: 4px;
+    background: #f8fafd;
+    padding: 4.5px 7px;
+  }
+  .ref-box.metrics {
+    border-top-color: var(--accent);
+    background: #f4fbfa;
+    border-color: #bfe0dc;
+  }
+  .ref-title {
+    font-size: 7.5pt;
+    font-weight: 800;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 0.35px;
+    margin-bottom: 2.5px;
+  }
+  .ref-box.metrics .ref-title {
+    color: var(--accent);
+  }
+  .ref-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px 8px;
+    font-size: 6.35pt;
+    line-height: 1.24;
+  }
+  .ref-cols-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1px 6px;
+    font-size: 6.25pt;
+    line-height: 1.23;
+  }
+  .ref-item strong {
+    color: #102a43;
+    font-weight: 700;
+  }
+
+  /* Header Page 1 */
+  .hero {
+    border-bottom: 2.5px solid var(--primary);
+    padding-bottom: 5px;
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 12px;
+  }
+  .hero-left h1 {
+    font-size: 16.5pt;
+    font-weight: 800;
+    color: var(--primary);
+    letter-spacing: -0.3px;
+    line-height: 1.15;
+  }
+  .hero-left .subtitle {
+    font-size: 9.2pt;
+    color: var(--muted);
+    margin-top: 2px;
+    font-weight: 500;
+  }
+  .hero-meta {
+    text-align: right;
+    font-size: 7.4pt;
+    color: var(--muted);
+    line-height: 1.35;
+    white-space: nowrap;
+  }
+  .hero-meta strong {
+    color: var(--ink);
+  }
+
+  /* Headings */
+  h2 {
+    font-size: 9.8pt;
+    font-weight: 750;
+    color: var(--primary);
+    border-left: 3.2px solid var(--primary);
+    padding-left: 6px;
+    margin: 7px 0 4px 0;
+    letter-spacing: -0.1px;
+  }
+  h2.first { margin-top: 3px; }
+  h2.appendix-title {
+    font-size: 11.2pt;
+    border-left: 4px solid var(--accent);
+    color: var(--accent);
+    margin: 0 0 3px 0;
+    padding-left: 7px;
+  }
+  h3 {
+    font-size: 8.0pt;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 4px 0 2px 0;
+  }
+
+  p {
+    margin-bottom: 4px;
+    text-align: left;
+  }
+  ul {
+    margin-left: 14px;
+    margin-bottom: 4px;
+  }
+  li {
+    margin-bottom: 2px;
+  }
+
+  code {
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 7.0pt;
+    background: #eef2f6;
+    padding: 0.4px 2px;
+    border-radius: 2px;
+    color: #1d3557;
+  }
+  th code {
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+  }
+
+  /* Callouts */
+  .callout {
+    background: var(--bg-tint);
+    border-left: 3.5px solid var(--primary);
+    padding: 5px 8px;
+    border-radius: 0 4px 4px 0;
+    margin-bottom: 6px;
+    font-size: 7.95pt;
+  }
+  .callout.accent {
+    background: var(--accent-bg);
+    border-left-color: var(--accent);
+  }
+  .callout.warn {
+    background: var(--warn-bg);
+    border-left-color: var(--warn);
+  }
+
+  /* Grid & Cards */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 7px;
+    margin-bottom: 7px;
+  }
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-bottom: 7px;
+  }
+
+  .card {
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 6px 8px;
+    background: #fff;
+  }
+  .card.soft {
+    background: var(--bg-soft);
+  }
+  .card.good {
+    border-top: 3px solid var(--good);
+    background: #fbfefc;
+  }
+  .card.bad {
+    border-top: 3px solid var(--danger);
+    background: #fefbfb;
+  }
+  .card.warn {
+    border-top: 3px solid var(--warn);
+    background: #fffcf8;
+  }
+  .card.primary {
+    border-top: 3px solid var(--primary);
+  }
+  .card.accent {
+    border-top: 3px solid var(--accent);
+  }
+  .card-title {
+    font-size: 8.3pt;
+    font-weight: 750;
+    margin-bottom: 3px;
+    color: var(--ink);
+  }
+  .card.good .card-title { color: var(--good); }
+  .card.bad .card-title { color: var(--danger); }
+  .card.warn .card-title { color: var(--warn); }
+  .card.primary .card-title { color: var(--primary); }
+  .card.accent .card-title { color: var(--accent); }
+
+  .badge {
+    display: inline-block;
+    font-size: 6.5pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    padding: 1px 4.5px;
+    border-radius: 3px;
+    vertical-align: middle;
+    margin-left: 3px;
+  }
+  .b-good { background: var(--good-bg); color: var(--good); border: 0.6px solid #a9d5bc; }
+  .b-bad { background: var(--danger-bg); color: var(--danger); border: 0.6px solid #e6b3b3; }
+  .b-warn { background: var(--warn-bg); color: var(--warn); border: 0.6px solid #e6c6a2; }
+  .b-blue { background: var(--bg-tint); color: var(--primary); border: 0.6px solid #b5cce4; }
+
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin: 5px 0 7px 0;
+  }
+  .kpi {
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 5px 6px;
+    text-align: center;
+  }
+  .kpi .val {
+    font-size: 12.2pt;
+    font-weight: 800;
+    color: var(--primary);
+    line-height: 1.1;
+  }
+  .kpi .lbl {
+    font-size: 6.9pt;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .kpi.good .val { color: var(--good); }
+  .kpi.accent .val { color: var(--accent); }
+  .kpi.bad .val { color: var(--danger); }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 7.05pt;
+    line-height: 1.24;
+    margin: 2.5px 0 6px 0;
+  }
+  table.compact {
+    font-size: 6.15pt;
+    line-height: 1.15;
+    margin: 1.5px 0 3px 0;
+  }
+  th {
+    background: #1f4166;
+    color: #fff;
+    font-weight: 700;
+    text-align: left;
+    padding: 2.3px 3.5px;
+    border: 0.5px solid #1f4166;
+  }
+  table.compact th {
+    padding: 1.8px 3px;
+  }
+  th.num, td.num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  th.ctr, td.ctr {
+    text-align: center;
+  }
+  td {
+    padding: 2.0px 3.5px;
+    border-bottom: 0.5px solid #dce3ec;
+    border-left: 0.5px solid #ebf0f5;
+    border-right: 0.5px solid #ebf0f5;
+  }
+  table.compact td {
+    padding: 1.45px 3px;
+  }
+  tr:nth-child(even) td {
+    background: #f8fafc;
+  }
+  tr.hl td {
+    background: #e9f5ef !important;
+    font-weight: 650;
+  }
+  tr.hl-blue td {
+    background: #eaf1fa !important;
+    font-weight: 650;
+  }
+  tr.hl-warn td {
+    background: #fdf4e8 !important;
+  }
+
+  .app-sec {
+    margin-bottom: 4px;
+    break-inside: avoid;
+  }
+  .app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    border-bottom: 1.6px solid var(--accent);
+    padding-bottom: 2px;
+    margin-bottom: 4px;
+  }
+  .app-header .sub {
+    font-size: 6.8pt;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .note {
+    font-size: 6.35pt;
+    color: var(--muted);
+    margin: -1.5px 0 3px 0;
+    font-style: italic;
+    line-height: 1.18;
+  }
+  .footer-bar {
+    margin-top: 4px;
+    padding-top: 2.5px;
+    border-top: 0.7px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    font-size: 6.6pt;
+    color: var(--muted);
+  }
+  .p2-head {
+    border-bottom: 1.4px solid var(--primary);
+    padding-bottom: 2.5px;
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .p2-head span.title {
+    font-size: 9pt;
+    font-weight: 700;
+    color: var(--primary);
+  }
+  .p2-head span.meta {
+    font-size: 7.2pt;
+    color: var(--muted);
+  }
+  .small-p {
+    font-size: 7.4pt;
+    line-height: 1.26;
+  }
+  .svg-wrap {
+    margin: 4px 0 6px 0;
+    text-align: center;
+  }
+  .keep-together {
+    break-inside: avoid;
+  }
+</style>
+</head>
+<body>
+
+<!-- ===================================================================== -->
+<!--                              PAGINA 1                                 -->
+<!-- ===================================================================== -->
+<div class="hero">
+  <div class="hero-left">
+    <h1>Syn²Pre sullo Stanford Drone Dataset</h1>
+    <div class="subtitle">Sintesi rapida della sperimentazione (Moduli 01–12): risultati, limiti e prossimi passi</div>
+  </div>
+  <div class="hero-meta">
+    <strong>Cartella:</strong> <code>progetti/syn2pre_sdd_project/</code><br>
+    <strong>Dataset:</strong> SDD (60 video, 8 scene, 10,6M righe)<br>
+    <strong>Kernel:</strong> Syn²Pre / <code>BipolarOS</code> (CoreISA 0.1) · Dic 2026
+  </div>
+</div>
+
+<div class="callout" style="margin-bottom:6px; padding:5px 9px;">
+  <strong>Obiettivo della sperimentazione:</strong> valutare in modo rigoroso <em>dove</em> <strong>Syn²Pre</strong> ottiene risultati solidi e <em>dove</em> incontra limiti strutturali sui video aerei reali dello <strong>Stanford Drone Dataset (SDD)</strong> — dai dati cinematici puliti fino ai pixel grezzi — per convergere su un'architettura ibrida efficace.
+</div>
+
+<div class="ref-grid">
+  <div class="ref-box">
+    <div class="ref-title">Dizionario degli acronimi</div>
+    <div class="ref-cols-3">
+      <div class="ref-item"><strong>SDD</strong>: Stanford Drone Dataset</div>
+      <div class="ref-item"><strong>GT</strong>: Ground Truth (verità umana)</div>
+      <div class="ref-item"><strong>ID / OOD</strong>: In- / Out-of-Distribution</div>
+      <div class="ref-item"><strong>ZS</strong>: Zero-Shot (no training maschere)</div>
+      <div class="ref-item"><strong>MLP</strong>: Multi-Layer Perceptron</div>
+      <div class="ref-item"><strong>BiGRU</strong>: Bidirectional GRU</div>
+      <div class="ref-item"><strong>CV</strong>: Constant Velocity</div>
+      <div class="ref-item"><strong>CNN</strong>: Convol. Neural Network</div>
+      <div class="ref-item"><strong>FCN</strong>: Fully Convol. Network</div>
+      <div class="ref-item"><strong>BN</strong>: Batch Normalization</div>
+      <div class="ref-item"><strong>OHEM</strong>: Online Hard Example Mining</div>
+      <div class="ref-item"><strong>RF</strong>: Receptive Field (px)</div>
+      <div class="ref-item"><strong>NMS</strong>: Non-Maximum Suppression</div>
+      <div class="ref-item"><strong>TD</strong>: TempDiff (<code>|Δgray|</code>, dt=6)</div>
+      <div class="ref-item"><strong>FM</strong>: Fourier–Mellin 2D</div>
+      <div class="ref-item"><strong>WS</strong>: Wavelet Scattering 2D</div>
+      <div class="ref-item"><strong>HOG</strong>: Hist. of Oriented Gradients</div>
+      <div class="ref-item"><strong>DCT</strong>: Discrete Cosine Transform</div>
+      <div class="ref-item"><strong>L2</strong>: Norma euclidea unitaria</div>
+      <div class="ref-item"><strong>HN</strong>: Hard Negative mining</div>
+      <div class="ref-item"><strong>OOF</strong>: Out-of-Fold (per scena)</div>
+      <div class="ref-item"><strong>NN</strong>: Rete neurale (neural net)</div>
+      <div class="ref-item"><strong>TP/FP/FN</strong>: Veri/Falsi Pos. e Falsi Neg.</div>
+      <div class="ref-item"><strong>pp / px / FPS</strong>: punti %, pixel, frame/s</div>
+    </div>
+  </div>
+  <div class="ref-box metrics">
+    <div class="ref-title">Metriche utilizzate</div>
+    <div class="ref-cols">
+      <div class="ref-item"><strong>ADE / FDE</strong>: err. medio / finale traiett. (px)</div>
+      <div class="ref-item"><strong>minADE₂₀</strong>: miglior ADE tra K=20 ipotesi</div>
+      <div class="ref-item"><strong>IoU</strong>: sovrapposizione box pred. vs GT</div>
+      <div class="ref-item"><strong>F1@τ</strong>: media armon. P/R con IoU≥τ</div>
+      <div class="ref-item"><strong>Prec / Rec</strong>: accuratezza pos. / copertura GT</div>
+      <div class="ref-item"><strong>AUROC</strong>: separazione oggetto vs sfondo</div>
+      <div class="ref-item"><strong>Macro-F1</strong>: F1 medio pesato pari tra classi</div>
+      <div class="ref-item"><strong>MOTA</strong>: tracking multi-ogg. (penalizza FP/IDSW)</div>
+      <div class="ref-item"><strong>ECE</strong>: errore calibrazione confidenza</div>
+      <div class="ref-item"><strong>Stat. R</strong>: recall sui soli oggetti fermi</div>
+      <div class="ref-item"><strong>Err Centro</strong>: distanza centri box (px)</div>
+      <div class="ref-item"><strong>Intra/Inter</strong>: dist. stessa vs altra classe</div>
+      <div class="ref-item"><strong>pw</strong>: peso classe positiva (<code>pos_weight</code>)</div>
+      <div class="ref-item"><strong>ms/fr</strong>: latenza inferenza per frame</div>
+    </div>
+  </div>
+</div>
+
+<h2 class="first" style="margin-top:3px;">1. La mappa del percorso sperimentale (12 moduli, 4 fasi)</h2>
+<div class="svg-wrap" style="margin:3px 0 6px 0;">
+  <svg width="100%" viewBox="0 0 760 94" xmlns="http://www.w3.org/2000/svg" style="display:block;">
+    <defs>
+      <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748b"/>
+      </marker>
+    </defs>
+    <!-- Box 1 -->
+    <rect x="2" y="6" width="174" height="82" rx="6" fill="#edf7f1" stroke="#1e6b45" stroke-width="1.3"/>
+    <text x="12" y="22" font-family="Segoe UI, Arial" font-size="8.5" font-weight="700" fill="#1e6b45">FASE A · MODULO 01</text>
+    <text x="12" y="36" font-family="Segoe UI, Arial" font-size="9.2" font-weight="700" fill="#1a2433">Ragionamento Traiettorie</text>
+    <text x="12" y="49" font-family="Segoe UI, Arial" font-size="7.4" fill="#334155">Input pulito (pos, vel, box).</text>
+    <text x="12" y="60" font-family="Segoe UI, Arial" font-size="7.4" fill="#334155">Occlusioni zero-shot, Top-20</text>
+    <text x="12" y="71" font-family="Segoe UI, Arial" font-size="7.4" fill="#334155">multimodale, query inverse.</text>
+    <text x="12" y="82" font-family="Segoe UI, Arial" font-size="7.4" font-weight="700" fill="#1e6b45">Esito: Molto solido</text>
+
+    <line x1="176" y1="47" x2="195" y2="47" stroke="#64748b" stroke-width="1.4" marker-end="url(#arr)"/>
+
+    <!-- Box 2 -->
+    <rect x="197" y="6" width="174" height="82" rx="6" fill="#fdf2f2" stroke="#9b2c2c" stroke-width="1.3"/>
+    <text x="207" y="22" font-family="Segoe UI, Arial" font-size="8.5" font-weight="700" fill="#9b2c2c">FASE B · MODULI 02–03</text>
+    <text x="207" y="36" font-family="Segoe UI, Arial" font-size="9.2" font-weight="700" fill="#1a2433">Video Puro &amp; Diagnosi</text>
+    <text x="207" y="49" font-family="Segoe UI, Arial" font-size="7.4" fill="#334155">Video .mov → annotations.txt</text>
+    <text x="207" y="60" font-family="Segoe UI, Arial" font-size="7.4" fill="#334155">zero reti neurali + 7 test</text>
+    <text x="207" y="71" font-family="Segoe UI, Arial" font-size="7.4" fill="#334155">diagnostici controllati.</text>
+    <text x="207" y="82" font-family="Segoe UI, Arial" font-size="7.4" font-weight="700" fill="#9b2c2c">Esito: Tetto sui pixel grezzi</text>
+
+    <line x1="371" y1="47" x2="390" y2="47" stroke="#64748b" stroke-width="1.4" marker-end="url(#arr)"/>
+
+    <!-- Box 3 -->
+    <rect x="392" y="6" width="174" height="82" rx="6" fill="#fdf5ec" stroke="#a1520d" stroke-width="1.3"/>
+    <text x="402" y="22" font-family="Segoe UI, Arial" font-size="8.5" font-weight="700" fill="#a1520d">FASE C · MODULI 04–09</text>
+    <text x="402" y="36" font-family="Segoe UI, Arial" font-size="9.2" font-weight="700" fill="#1a2433">Spazi, Conv &amp; Ibrido</text>
+    <text x="402" y="49" font-family="Segoe UI, Arial" font-size="7.4" fill="#334155">Sfere unitarie, spettri 2D,</text>
+    <text x="402" y="60" font-family="Segoe UI, Arial" font-size="7.4" fill="#334155">conv nativa BipolarOS, YOLO</text>
+    <text x="402" y="71" font-family="Segoe UI, Arial" font-size="7.4" fill="#334155">vs puro Syn²Pre end-to-end.</text>
+    <text x="402" y="82" font-family="Segoe UI, Arial" font-size="7.4" font-weight="700" fill="#a1520d">Esito: Vince architettura ibrida</text>
+
+    <line x1="566" y1="47" x2="585" y2="47" stroke="#64748b" stroke-width="1.4" marker-end="url(#arr)"/>
+
+    <!-- Box 4 -->
+    <rect x="587" y="6" width="171" height="82" rx="6" fill="#ebf2fa" stroke="#174a7e" stroke-width="1.3"/>
+    <text x="597" y="22" font-family="Segoe UI, Arial" font-size="8.5" font-weight="700" fill="#174a7e">FASE D · MODULI 10–12</text>
+    <text x="597" y="36" font-family="Segoe UI, Arial" font-size="9.2" font-weight="700" fill="#1a2433">Kernel Appresi vs CNN</text>
+    <text x="597" y="49" font-family="Segoe UI, Arial" font-size="7.4" fill="#334155">Backprop NumPy → BipolarOS,</text>
+    <text x="597" y="60" font-family="Segoe UI, Arial" font-size="7.4" fill="#334155">confronto GPU ReLU, 5×5,</text>
+    <text x="597" y="71" font-family="Segoe UI, Arial" font-size="7.4" fill="#334155">TempDiff e rimozione ombre.</text>
+    <text x="597" y="82" font-family="Segoe UI, Arial" font-size="7.4" font-weight="700" fill="#174a7e">Esito: Quasi pari a ReLU</text>
+  </svg>
+</div>
+
+<h2>2. I primi tre atti: dal successo cinematico alla diagnosi dei limiti visivi</h2>
+
+<div class="grid-3">
+  <div class="card good">
+    <div class="card-title">Atto I — Traiettorie (<code>01</code>) <span class="badge b-good">Forte</span></div>
+    <p class="small-p">Split rigoroso TrajNet senza leakage (<strong>37 video train</strong>, 16.019 finestre; <strong>17 test</strong>, 3.969 finestre, 2 scene mai viste). Ogni traiettoria di 8 s (2,5 Hz) è centrata, ruotata nella direzione del moto e compressa in <strong>116 variabili</strong> (posizioni, velocità, scala box).</p>
+    <ul class="small-p" style="margin-top:3px;">
+      <li><strong>Occlusioni zero-shot:</strong> batte <code>MLP</code> e <code>BiGRU</code> quando l'occlusione cambia posizione (es. inizio/centro o reale: fino a <strong>+8,2 pp</strong> classe e <strong>−25,6% ADE</strong>).</li>
+      <li><strong>Forecasting multimodale nativo:</strong> i 20 esempi più probabili danno <code>minADE₂₀ = 9,50 px</code> sui pedoni (vicino a PECNet/MID) dimezzando gli errori sulle svolte.</li>
+      <li><strong>Query inverse esatte:</strong> estrae prototipi realistici per classe/manovra e segnala assurdi (es. <em>Bus che fa inversione a U</em>).</li>
+      <li><strong>Limite:</strong> nel test standard partiva dalle annotazioni umane (<code>annotations.txt</code>).</li>
+    </ul>
+  </div>
+
+  <div class="card bad">
+    <div class="card-title">Atto II — Annotatore puro (<code>02</code>) <span class="badge b-bad">Tetto</span></div>
+    <p class="small-p">Abbiamo provato a rimuovere l'oracolo umano costruendo una pipeline <code>.mov → annotations.txt</code> <strong>100% Syn²Pre</strong> (zero reti neurali). Su scene sintetiche pulite funziona bene (<strong>78,9% F1</strong>, 100% classe). Sui video reali SDD mai visti abbiamo provato <strong>7 strategie</strong>:</p>
+    <ul class="small-p" style="margin-top:3px;">
+      <li>Solo frame singolo, differenza su 3 frame (<code>sharp_diff</code>), filtri anti-ombra, gate binario e plasticità <code>LF3</code>.</li>
+      <li>Scansione a tasselli paralleli (<em>chunk</em> 128/256 px) e pre-processing invariante al colore.</li>
+      <li>Scaling fino a <strong>45 video (75% di SDD, 286.141 campioni)</strong>: <em>peggiora</em> l'F1 media (<strong>26,3% → 11,8%</strong>).</li>
+      <li><strong>Risultato:</strong> F1 reale bloccata tra <strong>15% e 39%</strong> solo su oggetti in movimento, <strong>0% sugli oggetti fermi</strong>.</li>
+    </ul>
+  </div>
+
+  <div class="card warn">
+    <div class="card-title">Atto III — Perché fatica? (<code>03</code>) <span class="badge b-warn">Diagnosi</span></div>
+    <p class="small-p">7 esperimenti controllati mostrano che <strong>non è un problema di tuning o pochi dati</strong>, ma 4 limiti strutturali del confronto euclideo sui pixel:</p>
+    <ul class="small-p" style="margin-top:3px;">
+      <li><strong>Più pixel non aiutano:</strong> da <code>4×4</code> a <code>64×64</code> le distanze si appiattiscono e la classe resta al 9–10%.</li>
+      <li><strong>Zero invarianza:</strong> +6 px di shift crollano da <code>98% → 22%</code>; cambiare sfondo moltiplica la distanza per <strong>~3.000×</strong>.</li>
+      <li><strong>"Test occhi bendati":</strong> solo la taglia del box (zero pixel!) dà <code>38,2%</code>; aggiungere RGB la fa scendere a <code>24,0%</code>.</li>
+      <li><strong>Classi sovrapposte:</strong> distanza intra/inter = <code>0,995</code>. Un semplice modello lineare batte Syn²Pre di <code>+17 pp</code> ed è <code>&gt;10.000×</code> più veloce.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="kpi-row" style="margin: 6px 0 7px 0;">
+  <div class="kpi good">
+    <div class="val">44,6% → 83,7%</div>
+    <div class="lbl">Correzione classe dal ponte End-to-End<br>(solo ragionamento cinematico di <code>01</code>)</div>
+  </div>
+  <div class="kpi accent">
+    <div class="val">11,9% → 44,0%</div>
+    <div class="lbl">Salto 6-classi <em>solo immagine</em> (Exp 07)<br>usando Wavelet Scattering + Fisher</div>
+  </div>
+  <div class="kpi good">
+    <div class="val">4,76 ms / query</div>
+    <div class="lbl">Latenza reale <code>Core.execute</code> CPU<br>su 16.019 traiettorie (~210 q/s)</div>
+  </div>
+  <div class="kpi bad">
+    <div class="val">94,8% FP</div>
+    <div class="lbl">Predizioni su sfondo in <code>single_frame</code><br>reale (senza informazione di moto)</div>
+  </div>
+</div>
+
+<div class="callout accent" style="margin-bottom:6px; padding:5px 9px;">
+  <strong>La svolta di metà percorso (Ponte End-to-End + Esperimento 07):</strong> quando colleghiamo le tracce rumorose dell'annotatore automatico al modulo cinematico <code>01</code>, la sola dinamica del movimento corregge drasticamente gli errori visivi (<strong>44,6% → 83,7%</strong>, a soli 4,3 pp dall'oracolo umano!). Inoltre, nell'<strong>Exp 07</strong>, ispirandoci all'analisi audio (dove non si confronta la forma d'onda grezza ma il suo spettro), abbiamo trasformato le immagini in spazi armonici invarianti (<strong>Fourier–Mellin 2D</strong> e <strong>Wavelet Scattering 2D</strong> + <strong>Fisher</strong>): la tenuta alle perturbazioni balza da <strong>37,4% → 92,8%</strong> e la classificazione senza taglia box quasi <strong>quadruplica (11,9% → 44,0%)</strong>. Resta però un limite: ombre e sfondo mescolano le frequenze con l'oggetto.
+</div>
+
+<div class="card soft keep-together" style="padding:5px 9px; margin-top:5px;">
+  <p class="small-p" style="margin-bottom:0;"><strong>Nota sul protocollo sperimentale:</strong> in tutto il progetto gli split sono rigorosamente <em>video-disgiunti</em> (nessun video o traccia condivisa tra training e test). Nei moduli <code>01–08</code> e <code>Opzione 2</code> di <code>09</code> il codice è verificato <strong>100% puro Syn²Pre</strong> (zero librerie neurali importate). Nei moduli <code>10–11</code> i filtri convoluzionali vengono appresi con backpropagation analitica scritta in puro NumPy ed esportati esattamente in <code>BipolarOS</code>. Il modulo <code>12</code> usa PyTorch su GPU solo per il confronto equo ad alta capacità con una CNN <code>ReLU</code> classica.</p>
+</div>
+
+<div class="footer-bar">
+  <span>Resoconto intuitivo · Syn²Pre × Stanford Drone Dataset</span>
+  <span>Spiegazione — Pagina 1 di 2</span>
+</div>
+
+<!-- ===================================================================== -->
+<!--                              PAGINA 2                                 -->
+<!-- ===================================================================== -->
+<div class="page-break"></div>
+
+<div class="p2-head">
+  <span class="title">Syn²Pre su SDD — Approfondimenti (Moduli 04–12), Verdetto e Collaborazione</span>
+  <span class="meta"><code>progetti/syn2pre_sdd_project/</code></span>
+</div>
+
+<h2 class="first">3. Come abbiamo provato a superare i limiti (Moduli 04–09)</h2>
+
+<div class="grid-2">
+  <div class="card primary">
+    <div class="card-title">Doppia/Multi-Sfera Unitaria (<code>04</code> e <code>07</code>)</div>
+    <p class="small-p"><strong>Scoperta pratica fondamentale:</strong> se concateni direttamente pixel RGB e descrittori spettrali in Syn²Pre, i pixel standardizzati generano il <strong>70–99% dell'energia euclidea</strong> e soffocano la forma (classificazione crollata all'<code>11,5%</code>).</p>
+    <p class="small-p" style="margin-bottom:0;"><strong>Soluzione:</strong> normalizzare ogni blocco sulla propria <em>sfera unitaria L2</em> e bilanciare il peso (<strong>25–35% RGB + 65–75% spettrale</strong>). Sui ritagli reali unseen l'accuratezza sale a <strong>48,2%</strong> (AUROC <strong>85–87%</strong>). La versione compatta <code>RGB8+FM+WS+Fisher</code> usa solo <strong>372 coordinate</strong> ed è <strong>2,6× più veloce</strong>.</p>
+  </div>
+
+  <div class="card primary">
+    <div class="card-title">Convoluzione nativa &amp; <code>Shadow-Gate</code> (<code>05</code> e <code>06</code>)</div>
+    <p class="small-p">I rettangoli proposti dal detector avevano due difetti diversi: piccoli errori di <em>shift/scala</em> e lunghe <em>code d'ombra</em> scambiate per parte dell'oggetto. Abbiamo introdotto in <strong>puro <code>BipolarOS</code></strong> il trucco della bilancia a 2 testimoni opposti (<code>±αK</code>) per eseguire vere convoluzioni condivise:</p>
+    <p class="small-p" style="margin-bottom:0;"><code>Conv-Sep</code> (bordi 2D→1D), <code>Conv-Heatmap</code> (mappa 7×7 oggetto/ombra), <code>Conv-Side</code> (una sola regola ruotata sui <strong>4 lati</strong>, dati 4×) + un arbitro <strong><code>Shadow-Gate</code></strong> che taglia l'ombra solo quando c'è. Esito: <strong>IoU 0,574 → 0,647</strong>, <strong>100% delle ombre ≥ 0,50</strong> e <strong>−22,7% ADE@1</strong> nel ragionamento reale.</p>
+  </div>
+</div>
+
+<div class="grid-2" style="margin-bottom:6px;">
+  <div class="card warn">
+    <div class="card-title">Scoperta senza pre-detection (<code>08</code>)</div>
+    <p class="small-p" style="margin-bottom:0;">Passare l'<strong>intero frame piatto</strong> a Syn²Pre memorizza la telecamera ma non generalizza (<strong>AUROC 48–58%</strong> su scene nuove; a risoluzione nativa servirebbero ~6,4 GB per 100 esempi). Una scansione <em>sliding-window</em> con <code>RGB8+FM+WS+Fisher</code> (<code>d=372</code>) riesce invece a scoprire anche auto parcheggiate e pedoni (<strong>79,2% AUROC</strong>, <strong>64,5% classe</strong>), pur con falsi positivi su palme e scritte stradali.</p>
+  </div>
+
+  <div class="card accent">
+    <div class="card-title">Opzione 1 (Ibrida) vs Opzione 2 (Pura) (<code>09</code>)</div>
+    <p class="small-p" style="margin-bottom:0;">Confronto end-to-end completo con lo stesso tracker (<code>ByteKalmanTracker</code>) e lo stesso motore cinematico <code>01</code>. <strong>Vince nettamente l'Opzione 1</strong> (<code>YOLO11n</code> fine-tunato su 4 video SDD): <code>F1@0.50</code> quasi <strong>2×</strong> (9,4% vs 4,8%), <strong>90,2%</strong> vs 53,6% class acc, <code>MOTA −4,3%</code> vs −132,9%, e <strong>~96× più veloce</strong> (30,6 vs 0,3 FPS). <em>Lezione chiave:</em> non sovrascrivere la classe di YOLO quando è già molto accurata; usa Syn²Pre per occlusioni, Top-20 e audit di contraddizioni.</p>
+  </div>
+</div>
+
+<h2>4. E se impariamo i filtri con Backpropagation? (Moduli 10–12)</h2>
+<p class="small-p">Fino al modulo 09 i filtri erano fissi e progettati a mano. Negli esperimenti 10–12 (split <em>zero-leakage</em> <code>TRAIN_12</code> / <code>VAL_6</code>, <strong>103 oggetti GT</strong> sui 6 frame centrali) abbiamo verificato cosa succede apprendendo i kernel direttamente dai dati:</p>
+
+<div class="svg-wrap" style="margin: 4px 0 6px 0;">
+  <svg width="100%" viewBox="0 0 760 88" xmlns="http://www.w3.org/2000/svg" style="display:block;">
+    <rect x="0" y="0" width="760" height="88" rx="5" fill="#f7f9fc" stroke="#d4dce6" stroke-width="0.9"/>
+    <text x="14" y="15" font-family="Segoe UI, Arial" font-size="8.0" font-weight="700" fill="#174a7e">PROGRESSIONE F1@0.3 FULL-FRAME SU VAL_6 (103 OGGETTI GT, ZERO PRE-DETECTION)</text>
+
+    <!-- Bars (max height = 44px for 55%) -->
+    <!-- baseline y = 66 -->
+    <line x1="14" y1="66" x2="746" y2="66" stroke="#cbd5e1" stroke-width="0.9"/>
+
+    <!-- 1: Fixed Sobel 0.7% -->
+    <rect x="30" y="64" width="66" height="2" fill="#94a3b8" rx="1"/>
+    <text x="63" y="60" text-anchor="middle" font-family="Segoe UI, Arial" font-size="7.4" font-weight="700" fill="#475569">0,7%</text>
+    <text x="63" y="76" text-anchor="middle" font-family="Segoe UI, Arial" font-size="6.6" fill="#475569">Exp 11 Fisso</text>
+    <text x="63" y="84" text-anchor="middle" font-family="Segoe UI, Arial" font-size="6.0" fill="#64748b">Sobel RGB</text>
+
+    <!-- 2: BP 1L 13.6% -->
+    <rect x="132" y="54" width="66" height="12" fill="#3b82f6" rx="1.5"/>
+    <text x="165" y="50" text-anchor="middle" font-family="Segoe UI, Arial" font-size="7.4" font-weight="700" fill="#1e40af">13,6%</text>
+    <text x="165" y="76" text-anchor="middle" font-family="Segoe UI, Arial" font-size="6.6" fill="#334155">Exp 11 BP-1L</text>
+    <text x="165" y="84" text-anchor="middle" font-family="Segoe UI, Arial" font-size="6.0" fill="#64748b">2.7k param</text>
+
+    <!-- 3: 12c A4 3x3 static 37.4% (30.3% @0.60) -->
+    <rect x="234" y="34" width="66" height="32" fill="#2b6cb0" rx="1.5"/>
+    <text x="267" y="30" text-anchor="middle" font-family="Segoe UI, Arial" font-size="7.4" font-weight="700" fill="#174a7e">37,4%</text>
+    <text x="267" y="76" text-anchor="middle" font-family="Segoe UI, Arial" font-size="6.6" fill="#334155">Exp 12c OHEM</text>
+    <text x="267" y="84" text-anchor="middle" font-family="Segoe UI, Arial" font-size="6.0" fill="#64748b">66k · RGB 3×3</text>
+
+    <!-- 4: 12d L1 5x5 40.8% -->
+    <rect x="336" y="31" width="66" height="35" fill="#1d5f9e" rx="1.5"/>
+    <text x="369" y="27" text-anchor="middle" font-family="Segoe UI, Arial" font-size="7.4" font-weight="700" fill="#174a7e">40,8%</text>
+    <text x="369" y="76" text-anchor="middle" font-family="Segoe UI, Arial" font-size="6.6" fill="#334155">Exp 12d 5×5</text>
+    <text x="369" y="84" text-anchor="middle" font-family="Segoe UI, Arial" font-size="6.0" fill="#64748b">contesto ampio</text>
+
+    <!-- 5: 12e TempDiff 47.5% -->
+    <rect x="438" y="25" width="66" height="41" fill="#0f766e" rx="1.5"/>
+    <text x="471" y="21" text-anchor="middle" font-family="Segoe UI, Arial" font-size="7.4" font-weight="700" fill="#0f766e">47,5%</text>
+    <text x="471" y="76" text-anchor="middle" font-family="Segoe UI, Arial" font-size="6.6" fill="#334155">Exp 12e +Moto</text>
+    <text x="471" y="84" text-anchor="middle" font-family="Segoe UI, Arial" font-size="6.0" fill="#64748b">FP −56% alberi</text>
+
+    <!-- 6: 12g Syn2Pre Shadow 49.2% -->
+    <rect x="540" y="23.5" width="66" height="42.5" fill="#1e6b45" rx="1.5"/>
+    <text x="573" y="19.5" text-anchor="middle" font-family="Segoe UI, Arial" font-size="7.4" font-weight="700" fill="#1e6b45">49,2%</text>
+    <text x="573" y="76" text-anchor="middle" font-family="Segoe UI, Arial" font-size="6.6" font-weight="700" fill="#1e6b45">12g Syn²Pre</text>
+    <text x="573" y="84" text-anchor="middle" font-family="Segoe UI, Arial" font-size="6.0" fill="#1e6b45">+Ombre (35 FP)</text>
+
+    <!-- 7: 12g ReLU Shadow 52.7% -->
+    <rect x="642" y="20.5" width="66" height="45.5" fill="#b45309" rx="1.5"/>
+    <text x="675" y="16.5" text-anchor="middle" font-family="Segoe UI, Arial" font-size="7.4" font-weight="700" fill="#92400e">52,7%</text>
+    <text x="675" y="76" text-anchor="middle" font-family="Segoe UI, Arial" font-size="6.6" fill="#334155">12g CNN ReLU</text>
+    <text x="675" y="84" text-anchor="middle" font-family="Segoe UI, Arial" font-size="6.0" fill="#64748b">+Ombre (45 FP)</text>
+  </svg>
+</div>
+
+<ul class="small-p" style="margin-bottom:5px;">
+  <li><strong>Exp 10 (Backprop NumPy su crop → <code>BipolarOS</code>):</strong> imparare i filtri supera nettamente i kernel fissi (AUROC <code>86,0% → 92,4%</code>, IoU <code>0,608 → 0,642</code>, video reale <code>F1 50,1% → 53,1%</code>) con errore di export in <code>BipolarOS</code> trascurabile (<code>~10⁻¹⁶</code>).</li>
+  <li><strong>Exp 11 (Frame RGB grezzi, zero preprocessing):</strong> salto enorme dai filtri fissi (<code>F1 0,7%</code>) a quelli appresi (<code>13,6%</code>, AUROC <code>85,8%</code>), ma <code>2.741</code> parametri statici producono oltre <code>400</code> falsi positivi su 6 frame (alberi, ombre, texture urbane).</li>
+  <li><strong>Exp 12a–12g (Confronto equo 1-a-1 <code>Syn²Pre sigmoid</code> vs <code>CNN ReLU</code>):</strong> a parità di <code>2.741</code> parametri, Syn²Pre regge e supera leggermente la <code>CNN ReLU</code> (<code>13,1%</code> vs <code>10,6%</code>). Il vero salto arriva da: <strong>capacità (66k) + OHEM</strong>, <strong>kernel densi <code>5×5</code></strong> (+4,3 pp vs <code>3×3</code> statico), <strong>4° canale di movimento <code>TempDiff</code></strong> (leva #1: <strong>FP crollati del −56%</strong> sugli alberi) e <strong>rimozione ombre Retinex</strong> (senza parametri extra). Alla fine il divario tra <code>Syn²Pre</code> (<strong>49,2%</strong>, 35 FP, AUROC <strong>0,942</strong>) e <code>CNN ReLU</code> (<strong>52,7%</strong>, 45 FP) si riduce a soli <strong>3,6 punti percentuali</strong>.</li>
+</ul>
+
+<h2>5. Verdetto complessivo e proposta per la collaborazione</h2>
+<table style="margin-bottom:6px;">
+  <thead>
+    <tr>
+      <th style="width:24%;">Dominio / Compito</th>
+      <th style="width:38%;">Dove Syn²Pre eccelle</th>
+      <th style="width:38%;">Dove fatica (e perché)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Ragionamento cinematico</strong> (<code>01</code>)</td>
+      <td>Occlusioni <em>zero-shot</em> (<code>None</code>), forecasting multimodale <code>Top-20</code>, query inverse esatte e contraddizioni, <code>~210 q/s</code> CPU.</td>
+      <td>Senza mappa scenica né interazioni sociali; la media <code>K=1</code> sui tratti dritti perde leggermente contro Constant Velocity.</td>
+    </tr>
+    <tr>
+      <td><strong>Rappresentazione visiva</strong> (<code>02–07</code>)</td>
+      <td>Spazi spettrali normalizzati su <em>sfera unitaria</em> + <code>Shadow-Gate</code> convoluzionale migliorano molto classificazione e IoU.</td>
+      <td>Pixel grezzi senza invarianza né gerarchia: classi mescolate, cecità sugli oggetti fermi, saturazione aggiungendo dati.</td>
+    </tr>
+    <tr>
+      <td><strong>Rilevamento su frame grezzo</strong> (<code>08–12</code>)</td>
+      <td>Con kernel appresi + <code>TempDiff</code> + rimozione ombre arriva quasi alla <code>CNN ReLU</code> con <strong>meno falsi positivi</strong> (35 vs 45).</td>
+      <td>Senza reti neurali o movimento è troppo lento e rumoroso rispetto a un detector fine-tunato come <code>YOLO11n</code> (30,6 FPS).</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="callout accent" style="margin-bottom:6px;">
+  <strong>Architettura ibrida consigliata (il "punto di arrivo"):</strong> usare un <strong>front-end percettivo leggero</strong> (es. <code>YOLO11n</code> fine-tuned oppure i kernel appresi <code>+ TempDiff + Shadow</code> di Exp 12g) per estrarre box e tracce pulite dai pixel, e affidare a <strong>Syn²Pre (<code>01_trajectory_reasoning</code>)</strong> il ragionamento ad alto livello: ricostruzione <em>zero-shot</em> delle occlusioni, previsioni multimodali <code>Top-20</code> interpretabili, verifica formale di contraddizioni e correzione di classe quando la confidenza visiva è bassa.
+</div>
+
+<div class="grid-2" style="margin-bottom:4px;">
+  <div class="card soft">
+    <div class="card-title">3 direzioni immediate di collaborazione</div>
+    <ol class="small-p" style="margin-left:14px; margin-bottom:0;">
+      <li><strong>Validazione più ampia di <code>Exp 12</code>:</strong> oggi <code>VAL_6</code> misura <code>103</code> GT su 6 frame centrali (scarti di 2–3 box spostano l'F1 di 1–3 pp). Estendere a molti frame per video.</li>
+      <li><strong>Export completo in <code>BipolarOS</code>:</strong> portare anche i layer profondi <code>conv2..conv4</code> di <code>Exp 12g</code> (<code>+TempDiff + Shadow</code>) dentro il motore nativo.</li>
+      <li><strong>Fusione ibrida intelligente:</strong> combinare la precisione visiva di <code>YOLO11n</code> (<code>Opz. 1</code>) con la robustezza cinematica di Syn²Pre mediante gating sulla confidenza.</li>
+    </ol>
+  </div>
+  <div class="card soft">
+    <div class="card-title">Strumenti interattivi già pronti per provare il progetto</div>
+    <ul class="small-p" style="margin-bottom:0;">
+      <li><strong>End-to-End GT vs Auto</strong> (<code>:8765</code>): <code>01_trajectory_reasoning/syn2pre_video_gui.py</code></li>
+      <li><strong>Chunk &amp; Spettrale</strong> (<code>:8795</code>): <code>02_video_annotator/chunk_web_viewer.py</code></li>
+      <li><strong>Convoluzione &amp; Shadow-Gate</strong> (<code>:8805</code>): <code>02_video_annotator/conv_bbox_web_gui.py</code></li>
+      <li><strong>Kernel Appresi Live GPU</strong> (<code>:8808</code>): <code>11_raw_frame_backprop_detection/learned_kernels_web_gui.py</code></li>
+    </ul>
+  </div>
+</div>
+
+<p class="small-p" style="color:var(--muted); margin-top:4px; margin-bottom:0;"><strong>Come proseguire la lettura:</strong> la <strong>Pagina 3</strong> riassume cosa fa ciascuno dei 12 moduli sviluppati (input, output, regime e file principali); le pagine successive (<strong>Appendice A–E</strong>, Pag. 4–6) raccolgono tutti i risultati numerici verificati.</p>
+
+<div class="footer-bar">
+  <span>Resoconto sperimentale · Syn²Pre × Stanford Drone Dataset</span>
+  <span>Spiegazione — Pagina 2 di 2</span>
+</div>
+
+<!-- ===================================================================== -->
+<!--                    PAGINA 3 — GUIDA AI 12 MODULI                      -->
+<!-- ===================================================================== -->
+<div class="page-break"></div>
+
+<div class="app-header" style="border-bottom-color: var(--primary);">
+  <h2 class="appendix-title" style="margin:0; border-left-color: var(--primary); color: var(--primary);">Guida ai Moduli Sviluppati (<code>01</code>–<code>12</code>)</h2>
+  <span class="sub">Cartella base: <code>progetti/syn2pre_sdd_project/</code></span>
+</div>
+
+<p class="small-p" style="color:var(--muted); margin-bottom:5px;">Panoramica operativa di ogni modulo per orientarsi rapidamente nel codice e decidere dove intervenire nelle sperimentazioni future.</p>
+
+<table class="modules-table">
+  <thead>
+    <tr>
+      <th style="width:19%;">Modulo</th>
+      <th style="width:11%;">Regime</th>
+      <th style="width:39%;">Cosa fa (obiettivo e logica)</th>
+      <th style="width:16%;">Input → Output</th>
+      <th style="width:15%;">Entrypoint chiave</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong><code>01_trajectory_reasoning</code></strong><br><span style="color:var(--muted);">Ex <em>esame_video_annotator</em></span></td>
+      <td><span class="badge b-good" style="margin:0;">Puro Syn²Pre</span></td>
+      <td>Sistema unificato su traiettorie SDD (<code>d₋=116</code>, ruotate zero-leakage). Risolve con una sola <code>Instruction</code> classificazione di classe/manovra, forecasting multimodale (<code>Top-20</code>/<code>Div-20</code>), infilling occlusioni <em>zero-shot</em> (<code>None</code>) e query inverse esatte (<code>hard=True</code>). Include il ponte end-to-end Auto vs Oracolo GT.</td>
+      <td>Traiettorie <code>annotations.txt</code> → Classe, manovra, predizioni future, prototipi, contraddizioni</td>
+      <td><code>run_pipeline.py</code><br><code>syn2pre_video_gui.py</code></td>
+    </tr>
+    <tr>
+      <td><strong><code>02_video_annotator</code></strong><br><span style="color:var(--muted);">Ex <em>sdd_video_annotator</em></span></td>
+      <td><span class="badge b-good" style="margin:0;">Puro Syn²Pre</span></td>
+      <td>Annotatore video completo senza reti neurali. Combina motori di proposta (<code>motion</code>, <code>single_frame</code>, <code>hybrid</code>, <code>sharp_diff</code> su 3 frame), scansione a chunk paralleli (32–256 px), pre-processing colore (<code>canonical_struct</code>), gate binario di objectness, NMS via <code>Core.choose</code>, anti-ombra, plasticità <code>LF3</code> e scaling a 45 video (1 FPS).</td>
+      <td>Video grezzo <code>.mov</code> → <code>annotations.txt</code> (10 col. SDD) + video annotato</td>
+      <td><code>annotate_video.py</code><br><code>educate.py</code><br><code>chunk_web_viewer.py</code></td>
+    </tr>
+    <tr>
+      <td><strong><code>03_vision_limits_diagnostics</code></strong><br><span style="color:var(--muted);">Ex <em>syn2pre_vision_limits</em></span></td>
+      <td><span class="badge b-good" style="margin:0;">Puro Syn²Pre</span></td>
+      <td>Suite di <strong>7 esperimenti diagnostici controllati</strong> (<code>exp01–exp07</code>) per isolare le cause del basso rendimento visivo: appiattimento distanze (<code>4×4..64×64</code>), stress test di invarianza, test “occhi bendati” (taglia box vs pixel), sovrapposizione/ECE, anatomia errori TIDE, confronto con modello lineare e spazi spettrali 2D (FM, WS, Zernike, Fisher).</td>
+      <td>Crop reali SDD + stress sintetici → Report diagnostici JSON e figure <code>fig01–fig07</code></td>
+      <td><code>run_all_experiments.py</code><br><code>diagnostics/exp01..07</code></td>
+    </tr>
+    <tr>
+      <td><strong><code>04_image_plus_fisher_experiment</code></strong></td>
+      <td><span class="badge b-good" style="margin:0;">Puro Syn²Pre</span></td>
+      <td>Testa l’educazione congiunta tra immagine RGB grezza e onde localizzate (Wavelet Scattering + proiezione chiusa di Fisher). Dimostra perché la concatenazione diretta fallisce (i pixel assorbono il 98% dell’energia euclidea) e come la <strong>Doppia Sfera Unitaria 1:1</strong> crea sinergia tra texture e forma invariante.</td>
+      <td>Crop <code>16×16×3</code> + WS/Fisher → Classificazione, query parziali <code>None</code>, GUI web</td>
+      <td><code>run_experiment.py</code><br><code>web_gui.py</code></td>
+    </tr>
+    <tr>
+      <td><strong><code>05_bbox_accuracy_experiments</code></strong></td>
+      <td><span class="badge b-good" style="margin:0;">Puro Syn²Pre</span></td>
+      <td>Tre esperimenti per migliorare la geometria dei box: (A) regressore <strong>coda d’ombra</strong> con 24 cue fisici di bordo/luminanza su sfera unitaria; (B) ablation <strong>Multi-Sfera</strong> (Doppia/Tripla/Quadrupla con Img, FM, WS, HOG); (C) feedback cinematico <em>Back-to-Box</em> usando la taglia canonica stimata su TRAIN.</td>
+      <td>Box perturbati + tracce auto → Box raffinati, metriche IoU e classificazione</td>
+      <td><code>run_bbox_experiments.py</code></td>
+    </tr>
+    <tr>
+      <td><strong><code>06_conv_bbox_refinement</code></strong></td>
+      <td><span class="badge b-good" style="margin:0;">Puro Syn²Pre</span></td>
+      <td>Implementa la <strong>convoluzione nativa in <code>BipolarOS</code></strong> (bilancia a 2 testimoni <code>±αK</code> condivisa su finestre locali): <code>Conv-Sep</code> (Sobel/DoG 2D→1D), <code>Conv-Heatmap</code> (mappa 7×7 oggetto/ombra), <code>Conv-Side</code> (regola unica ruotata sui 4 lati, dati 4×), cascata OOF e arbitro <strong><code>Shadow-Gate</code></strong> che dosa dinamicamente i 3 specialisti.</td>
+      <td>Box grezzo + frame RGB ad alta ris. → Box corretto (<code>shadow_gated_consensus</code>)</td>
+      <td><code>run_conv_bbox_v2.py</code><br><code>conv_bbox_web_gui.py</code></td>
+    </tr>
+    <tr>
+      <td><strong><code>07_rgb_plus_spectral_video_annotation</code></strong></td>
+      <td><span class="badge b-good" style="margin:0;">Puro Syn²Pre</span></td>
+      <td>Integra e confronta tutte le combinazioni RGB + filtri spettrali (<code>FM</code>, <code>WS</code>, <code>Zernike</code>, <code>Fisher</code>) con analisi esatta del budget parametri (<code>d₋</code> da 6 a 1.023), sweep del peso energetico <code>w_RGB</code> (ottimo 35%), robustezza cromatica e benchmark end-to-end sui 3 video SDD unseen.</td>
+      <td>Proposte video + crop → Classificazione, budget parametri, <code>annotations.txt</code></td>
+      <td><code>REPORT_RGB_PLUS_SPECTRAL_VIDEO_ANNOTATION.md</code></td>
+    </tr>
+    <tr>
+      <td><strong><code>08_full_frame_object_discovery</code></strong></td>
+      <td><span class="badge b-good" style="margin:0;">Puro Syn²Pre</span></td>
+      <td>Rimuove ogni pre-detection e ogni informazione di movimento (singolo frame statico). Confronta <strong>Approccio A</strong> (intero frame piatto → griglia 16×16) con <strong>Approccio B</strong> (scansione densa <em>sliding-window</em> 32×32 su tutto il frame) e stima il costo RAM a risoluzione nativa SDD.</td>
+      <td>Singolo frame RGB statico → Mappa densa di scoperta oggetti + box</td>
+      <td><code>REPORT_FULL_FRAME_OBJECT_DISCOVERY.md</code></td>
+    </tr>
+    <tr>
+      <td><strong><code>09_option1_vs_option2_pipeline</code></strong></td>
+      <td><span class="badge b-warn" style="margin:0;">Ibrido vs Puro</span></td>
+      <td>Confronto end-to-end equo (stesso <code>ByteKalmanTracker</code> e stesso motore <code>01</code>) tra <strong>Opzione 1</strong> (<code>YOLO11n</code> zero-shot / fine-tuned su 4 video SDD) e <strong>Opzione 2</strong> (100% puro Syn²Pre: <code>SharpChange + ShadowGate + B6</code> con Hard Negative Mining e persistenza temporale 2-su-3).</td>
+      <td>480 frame video unseen → Tracking, MOTA, traiettorie, <code>Occ50</code>, contraddizioni</td>
+      <td><code>REPORT_OPTION1_VS_OPTION2.md</code></td>
+    </tr>
+    <tr>
+      <td><strong><code>10_backprop_kernel_learning</code></strong></td>
+      <td><span class="badge b-blue" style="margin:0;">NumPy →<br>BipolarOS</span></td>
+      <td>Apprende i kernel convoluzionali tramite <strong>backpropagation analitica in puro NumPy</strong> (senza librerie neurali, verificata con gradient check) su crop/proposte di box e li esporta esattamente in <code>BipolarOS</code> (errore <code>~10⁻¹⁶</code>). Valutato su classificazione, raffinamento bbox e annotazione video reale (40 frame VAL).</td>
+      <td>Crop/proposte <code>TRAIN_12</code> → Kernel appresi esportati + checkpoint JSON</td>
+      <td><code>backprop_kernels.py</code><br><code>run_experiment.py</code></td>
+    </tr>
+    <tr>
+      <td><strong><code>11_raw_frame_backprop_detection</code></strong></td>
+      <td><span class="badge b-blue" style="margin:0;">NumPy →<br>BipolarOS</span></td>
+      <td>Elimina qualsiasi pre-detection e preprocessing: rete <strong>Fully Convolutional (FCN)</strong> in puro NumPy che legge direttamente pixel RGB grezzi e produce mappe dense di probabilità oggetto + offset box a <code>stride=16</code>. Ospita anche la <strong>GUI Web live su GPU</strong> condivisa con Exp 12.</td>
+      <td>Frame RGB grezzi full-frame → Heatmap densa + box NMS + GUI kernel</td>
+      <td><code>fcn_backprop.py</code><br><code>learned_kernels_web_gui.py</code></td>
+    </tr>
+    <tr>
+      <td><strong><code>12_classic_cnn_baseline</code></strong></td>
+      <td><span class="badge b-warn" style="margin:0;">PyTorch GPU</span></td>
+      <td>Ablazioni controllate e confronto equo con <code>CNN ReLU</code> classica su <code>TRAIN_12/VAL_6</code>: scaling a <code>66k/148k</code> param (<code>12a–b</code>), riduzione FP con <code>pw=4 + OHEM + sigmoid</code> (<code>12c</code>), kernel densi <code>5×5</code> / dilatati / <code>7×7</code> (<code>12d</code>), 4° canale <code>TempDiff</code> (<code>12e–f</code>) e rimozione ombre Retinex (<code>12g</code>).</td>
+      <td>Tile RGB / RGB+<code>TempDiff</code> (+ Retinex) → Checkpoint <code>.pt</code> e metriche <code>VAL_6</code></td>
+      <td><code>run_shadow_protocol_experiment.py</code><br><code>run_temporal_diff_experiment.py</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="grid-2" style="margin-top:8px; gap:8px;">
+  <div class="card soft">
+    <div class="card-title" style="color:var(--primary);">Flusso consigliato per orientarsi nel codice</div>
+    <ol class="small-p" style="margin-left:14px; margin-bottom:0;">
+      <li><strong>Se interessa il ragionamento su traiettorie:</strong> partire da <code>01_trajectory_reasoning</code> (verifica rapida con <code>run_pipeline.py --verify-only</code>).</li>
+      <li><strong>Se interessa la convoluzione nativa senza NN:</strong> vedere <code>02_video_annotator/src/conv_bbox_refiner.py</code> e provarla sulla GUI <code>:8805</code>.</li>
+      <li><strong>Se interessa il confronto pratico end-to-end:</strong> leggere <code>09_option1_vs_option2_pipeline/REPORT_OPTION1_VS_OPTION2.md</code>.</li>
+      <li><strong>Se interessano i kernel appresi e il confronto CNN:</strong> aprire <code>DOCUMENTAZIONE_ESPERIMENTI_10_11_12.md</code> e la GUI live <code>:8808</code>.</li>
+    </ol>
+  </div>
+  <div class="card soft">
+    <div class="card-title" style="color:var(--accent);">Porte GUI web interattive &amp; documentazione root</div>
+    <ul class="small-p" style="margin-bottom:3px;">
+      <li><code>http://127.0.0.1:8765/</code> — End-to-End <code>01</code> (Auto vs Oracolo GT)</li>
+      <li><code>http://127.0.0.1:8795/</code> — Annotatore <code>02</code> (chunk + spettrale)</li>
+      <li><code>http://127.0.0.1:8805/</code> — Convoluzione &amp; <code>Shadow-Gate</code> (<code>06</code>)</li>
+      <li><code>http://127.0.0.1:8808/</code> — Kernel appresi live GPU (<code>11</code> e <code>12</code>)</li>
+    </ul>
+    <p class="small-p" style="margin-bottom:0; color:var(--muted);">Guide nella root: <code>README.md</code>, <code>FLUSSO_PIPELINE_SYN2PRE.md</code>, <code>PIPELINE_CONV_BBOX_RESOCONTO.md</code>, <code>SPIEGAZIONE_CONVOLUZIONE_SYN2PRE.md</code>, <code>DOCUMENTAZIONE_ESPERIMENTI_10_11_12.md</code>.</p>
+  </div>
+</div>
+
+<div class="callout" style="margin-top:8px; margin-bottom:0;">
+  <strong>Verifica metodologica sulla purezza del codice:</strong> i moduli <code>01–08</code> e l’<code>Opzione 2</code> di <code>09</code> sono eseguiti al 100% con <code>Syn²Pre</code> / <code>BipolarOS</code> (controllo automatico <code>verify_no_neural_libraries() == []</code>). I moduli <code>10–11</code> aggiungono solo backpropagation analitica in puro NumPy con verifica alle differenze finite ed export esatto in <code>BipolarOS</code>. Il modulo <code>12</code> utilizza PyTorch su GPU esclusivamente come banco di prova ad alta capacità e baseline equa rispetto a una CNN <code>ReLU</code>.
+</div>
+
+<div class="footer-bar" style="margin-top:10px;">
+  <span>Guida ai moduli · Syn²Pre × Stanford Drone Dataset</span>
+  <span>Pagina 3 di 6 — Seguono i risultati in Appendice</span>
+</div>
+
+<!-- ===================================================================== -->
+<!--                         APPENDICE — PAGINA 3                          -->
+<!-- ===================================================================== -->
+<div class="page-break"></div>
+
+<div class="app-header">
+  <h2 class="appendix-title" style="margin:0;">Appendice A–B — Risultati dei Moduli 01, 02 e 03</h2>
+  <span class="sub">Tutte le metriche verificate dai file di progetto</span>
+</div>
+
+<div class="app-sec">
+  <h3>A. Modulo <code>01_trajectory_reasoning</code> — Split SDD e Benchmark (83.825 chiamate live <code>Core.execute</code>)</h3>
+  <p class="note">Dataset SDD completo: 60 video, 8 scene campus, 10.616.256 righe (10.300 tracce; Pedestrian 50,8%, Biker 40,9%, Car 3,1%, Skater 2,8%, Cart 1,7%, Bus 0,7%). 20,5% delle tracce ha occlusioni reali (durata mediana 2,33 s). Rappresentazione <code>rot_bbox_bal</code>: <code>d₋=116</code>, <code>d₊=11</code>, 2,5 Hz, finestre non sovrapposte di 20 step (8 osservati → 12 futuri).</p>
+  <table class="compact">
+    <thead>
+      <tr><th>Split (TrajNet/PECNet)</th><th class="num">Video</th><th class="num">Tracce</th><th class="num">Finestre</th><th class="num">Pulite</th><th class="num">Occl. Reali</th><th class="num">Occl. Interne</th><th>Ruolo</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Train</strong></td><td class="num">37</td><td class="num">5.003</td><td class="num">16.019</td><td class="num">14.498</td><td class="num">1.137</td><td class="num">357</td><td>Memoria witness &amp; fit scaler</td></tr>
+      <tr><td><strong>Val</strong></td><td class="num">6</td><td class="num">1.460</td><td class="num">3.272</td><td class="num">2.970</td><td class="num">188</td><td class="num">39</td><td>Scelta T₀=1,0 e pesi</td></tr>
+      <tr class="hl-blue"><td><strong>Test</strong> (<code>little</code>, <code>quad</code> unseen)</td><td class="num">17</td><td class="num">1.395</td><td class="num">3.969</td><td class="num">3.680</td><td class="num">217</td><td class="num">57</td><td>Valutazione finale</td></tr>
+    </tbody>
+  </table>
+
+  <div class="grid-2" style="gap:6px; margin-bottom:2px;">
+    <div>
+      <table class="compact">
+        <thead>
+          <tr><th>Task A — Classe/Manovra (%)</th><th class="num">Full</th><th class="num">ID Avg</th><th class="num">OOD Avg</th><th class="num">Start50</th><th class="num">RealOcc</th></tr>
+        </thead>
+        <tbody>
+          <tr class="hl"><td>Syn²Pre (Adap T, ZS)</td><td class="num">87,6/88,6</td><td class="num">87,0/83,1</td><td class="num">88,1/85,7</td><td class="num">86,8/83,9</td><td class="num">91,7/79,3</td></tr>
+          <tr><td>Syn²Pre (Fixed T, ZS)</td><td class="num">87,6/88,6</td><td class="num">88,3/83,0</td><td class="num">89,3/84,8</td><td class="num">88,7/83,4</td><td class="num">92,6/78,3</td></tr>
+          <tr><td>5-NN (obs)</td><td class="num">86,7/92,2</td><td class="num">85,0/84,4</td><td class="num">87,4/89,3</td><td class="num">85,5/85,3</td><td class="num">91,2/86,2</td></tr>
+          <tr><td>MLP Clean (imp. 0)</td><td class="num">87,7/96,2</td><td class="num">88,1/68,1</td><td class="num">90,1/76,3</td><td class="num">88,8/71,3</td><td class="num">93,6/82,0</td></tr>
+          <tr><td>MLP End-Mask</td><td class="num">87,0/95,9</td><td class="num">86,2/86,9</td><td class="num">79,5/81,2</td><td class="num">69,5/63,2</td><td class="num">81,6/88,9</td></tr>
+          <tr><td>BiGRU Clean (imp. 0)</td><td class="num">88,2/97,2</td><td class="num">89,0/69,4</td><td class="num">90,6/76,8</td><td class="num">89,5/71,2</td><td class="num">93,1/83,9</td></tr>
+          <tr><td>BiGRU End-Mask</td><td class="num">87,5/95,1</td><td class="num">86,8/87,6</td><td class="num">84,3/87,4</td><td class="num">81,0/84,1</td><td class="num">87,1/89,9</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <table class="compact">
+        <thead>
+          <tr><th>Task B1 — Forecast (8→12, px)</th><th class="num">All ADE/FDE</th><th class="num">Ped ADE/FDE</th><th class="num">Biker</th><th class="num">TL/TR</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Syn²Pre <code>mean</code> (K=1)</td><td class="num">30,38/63,12</td><td class="num">19,22/37,35</td><td class="num">66,61</td><td class="num">75,2/83,2</td></tr>
+          <tr class="hl"><td>Syn²Pre <code>Top-20</code> (K=20)</td><td class="num">14,25/25,02</td><td class="num">9,50/15,49</td><td class="num">29,45</td><td class="num">35,9/40,1</td></tr>
+          <tr><td>Syn²Pre <code>Div-20</code> (K=20)</td><td class="num">14,72/24,49</td><td class="num">10,36/16,42</td><td class="num">28,70</td><td class="num">—</td></tr>
+          <tr><td>CV smooth 3-step (K=1)</td><td class="num">25,69/54,79</td><td class="num">16,13/32,35</td><td class="num">57,17</td><td class="num">70,6/88,6</td></tr>
+          <tr><td>BiGRU End-Mask (K=1)</td><td class="num">25,70/55,40</td><td class="num">16,36/33,13</td><td class="num">56,46</td><td class="num">62,6/75,1</td></tr>
+          <tr><td>MLP / BiGRU Clean (K=1)</td><td class="num">83,9/119,1</td><td class="num">49,7/73,7</td><td class="num">202/277</td><td class="num">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="grid-2" style="gap:6px; margin-bottom:2px;">
+    <div>
+      <table class="compact">
+        <thead>
+          <tr><th>Task B2 — Infilling ADE (px)</th><th class="num">Ctr-25%</th><th class="num">Ctr-50%</th><th class="num">Real (N=57)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Linear / Cubic Spline Interp.</td><td class="num">3,96 / 3,83</td><td class="num">7,89 / 6,99</td><td class="num">9,60 / 11,99</td></tr>
+          <tr class="hl"><td>Syn²Pre (Adap T, ZS) <code>mean</code></td><td class="num">13,94</td><td class="num">16,79</td><td class="num">33,19</td></tr>
+          <tr><td>5-NN (obs)</td><td class="num">11,57</td><td class="num">14,33</td><td class="num">28,64</td></tr>
+          <tr><td>MLP / BiGRU End-Mask (OOD)</td><td class="num">13,80 / 11,83</td><td class="num">19,99 / 21,43</td><td class="num">43,58 / 44,60</td></tr>
+          <tr><td>MLP / BiGRU Clean (imp. 0)</td><td class="num">46,83 / 69,12</td><td class="num">80,37 / 86,33</td><td class="num">105,5 / 143,6</td></tr>
+        </tbody>
+      </table>
+      <p class="note"><strong>Task C (<code>hard=True</code>):</strong> velocità Car 3,0 · Bus 11,5 · Ped 19,8 · Cart 32,4 · Skater 55,5 · Biker 71,4 px/s. Angoli: <code>static +0,8°</code>, <code>straight +1,4°</code>, <code>turn_left −50,0°</code>, <code>turn_right +44,5°</code>, <code>u_turn −175,5°</code>. Contraddizioni esatte: <code>Bus ∧ u_turn</code>, <code>Pedestrian ∧ Biker</code> → <code>status='contradiction'</code>.</p>
+    </div>
+    <div>
+      <table class="compact">
+        <thead>
+          <tr><th>Ponte End-to-End (n=92 accoppiate)</th><th class="num">Cls Acc</th><th class="num">Man Acc</th><th class="num">ADE@1</th><th class="num">FDE@1</th><th class="num">Top-20</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Solo visivo <code>sdd_video_annotator</code></td><td class="num">44,57%</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
+          <tr class="hl"><td>Auto → <code>01_trajectory_reasoning</code></td><td class="num">83,70%</td><td class="num">64,13%</td><td class="num">107,32</td><td class="num">186,79</td><td class="num">56,76</td></tr>
+          <tr><td>Oracolo Human GT → <code>01</code></td><td class="num">88,04%</td><td class="num">70,65%</td><td class="num">66,15</td><td class="num">143,12</td><td class="num">31,07</td></tr>
+          <tr class="hl-warn"><td>Delta (Auto − Oracolo)</td><td class="num">−4,34 pp</td><td class="num">−6,52 pp</td><td class="num">+41,17</td><td class="num">+43,67</td><td class="num">+25,69</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Su 203 finestre GT mobili, l'annotatore automatico ne aggancia 92 nei primi 8 step (errore centro medio 42,72 px, IoU osservato 0,20). <code>Rif. letteratura Ped minADE₂₀/FDE₂₀</code>: PECNet 9,96/15,88 · MID 9,73/15,32 · Y-Net 7,85/11,85 (con mappa RGB).</p>
+    </div>
+  </div>
+</div>
+
+<div class="app-sec">
+  <h3>B1. Modulo <code>02_video_annotator</code> — 100% Pure Syn²Pre (Sintetico vs Reale SDD)</h3>
+  <div class="grid-2" style="gap:6px; margin-bottom:2px;">
+    <div>
+      <table class="compact">
+        <thead>
+          <tr><th>Benchmark Sintetico Controllato</th><th class="num">F1</th><th class="num">Prec</th><th class="num">Rec</th><th class="num">Cls</th><th class="num">MOTA</th><th class="num">Stat.R</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>motion</code></td><td class="num">69,5%</td><td class="num">98,5%</td><td class="num">53,7%</td><td class="num">91,6%</td><td class="num">+52,7%</td><td class="num">0,0%</td></tr>
+          <tr><td><code>single_frame</code></td><td class="num">42,7%</td><td class="num">33,7%</td><td class="num">58,2%</td><td class="num">91,7%</td><td class="num">−61,3%</td><td class="num">64,9%</td></tr>
+          <tr class="hl"><td><code>hybrid</code></td><td class="num">78,9%</td><td class="num">77,8%</td><td class="num">80,0%</td><td class="num">100,0%</td><td class="num">+56,3%</td><td class="num">66,7%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <table class="compact">
+        <thead>
+          <tr><th>Scaling 75% SDD (1 FPS, 45 vid.)</th><th class="num">Campioni</th><th class="num">AUROC</th><th class="num">little</th><th class="num">nexus</th><th class="num">quad</th><th class="num">Media F1</th></tr>
+        </thead>
+        <tbody>
+          <tr class="hl-blue"><td><code>M0_baseline_5vid</code></td><td class="num">4.417</td><td class="num">65,6%</td><td class="num">31,3%</td><td class="num">28,3%</td><td class="num">19,2%</td><td class="num">26,3%</td></tr>
+          <tr><td><code>M2_1fps_20vid_W800</code></td><td class="num">137.994</td><td class="num">70,8%</td><td class="num">29,2%</td><td class="num">8,3%</td><td class="num">22,6%</td><td class="num">20,0%</td></tr>
+          <tr><td><code>M4_1fps_45vid_W2000</code></td><td class="num">286.141</td><td class="num">73,8%</td><td class="num">30,9%</td><td class="num">6,8%</td><td class="num">9,7%</td><td class="num">15,8%</td></tr>
+          <tr class="hl-warn"><td><code>M5_1fps_45vid_W3600</code></td><td class="num">286.141</td><td class="num">73,3%</td><td class="num">22,9%</td><td class="num">6,6%</td><td class="num">5,8%</td><td class="num">11,8%</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <table class="compact">
+    <thead>
+      <tr><th>Migliori configurazioni sui video reali SDD unseen</th><th class="num"><code>little/video0</code></th><th class="num"><code>nexus/video5</code></th><th class="num"><code>quad/video2</code></th><th>Note chiave</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>single_frame</code> (no moto)</td><td class="num">0,5% F1</td><td class="num">16,2% F1</td><td class="num">0,0% F1</td><td>Stationary Recall = 0,0%; 94,8% FP sfondo su <code>little</code></td></tr>
+      <tr><td><code>sharp_diff</code> + <code>strict_v2</code> (anti-ombra)</td><td class="num">34,1% F1</td><td class="num">98,5–100% P (11% R)</td><td class="num">0,0–2,2% F1</td><td>MOTA −22,7% su <code>little</code>, +11,3% su <code>nexus</code></td></tr>
+      <tr><td><code>chunk_stitched</code> (256 / 128 px)</td><td class="num">39,4% F1</td><td class="num">—</td><td class="num">16,4% F1 (Cls 74,5%)</td><td>Speedup 2,46× (8 proc.); chunk 32/64 esplodono in FP</td></tr>
+      <tr><td><code>spectral_benchmark</code> (Wavelet/FM)</td><td class="num">4,1–19,0% F1</td><td class="num">4,1–19,0% F1</td><td class="num">26,1–26,5% F1</td><td>Recall raddoppia su <code>quad</code> ma 3,6–12,1 s/frame</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Anche <code>canonical_struct</code> (invariante al colore: 76,2–77,1% sui ritagli vs 26,0% di <code>raw_rgb</code> sotto <em>Cool Tint</em>) non salva il video intero a chunk senza moto (F1 ≤ 4,8%). La plasticità residua <code>LF3</code> non batte <code>compat</code>.</p>
+</div>
+
+<div class="app-sec">
+  <h3>B2. Modulo <code>03_vision_limits_diagnostics</code> — I 7 Esperimenti Diagnostici Controllati</h3>
+  <div class="grid-2" style="gap:6px; margin-bottom:2px;">
+    <div>
+      <table class="compact">
+        <thead>
+          <tr><th>Exp 1 — Risoluzione crop</th><th class="num">Coord.</th><th class="num">(p90−p10)/p50</th><th class="num">AUROC</th><th class="num">6-Cls</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>4×4</code> RGB</td><td class="num">48</td><td class="num">1,127</td><td class="num">70,9%</td><td class="num">9,0%</td></tr>
+          <tr><td><code>16×16</code> RGB</td><td class="num">768</td><td class="num">0,966</td><td class="num">72,0%</td><td class="num">9,4%</td></tr>
+          <tr><td><code>64×64</code> RGB</td><td class="num">12.288</td><td class="num">0,920</td><td class="num">71,8%</td><td class="num">9,4%</td></tr>
+        </tbody>
+      </table>
+      <table class="compact">
+        <thead>
+          <tr><th>Exp 2 — Invarianza (lab)</th><th class="num">Pixel</th><th class="num">33 Filtri</th><th class="num">Δ Energia</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Originale centrato</td><td class="num">98,3%</td><td class="num">100,0%</td><td class="num">1,0×</td></tr>
+          <tr><td>Shift +4 px / +6 px</td><td class="num">53,3% / 21,7%</td><td class="num">75,0% / 58,3%</td><td class="num">12,4× / 50,9×</td></tr>
+          <tr><td>Rotazione 90° / Scala 0,75×</td><td class="num">48,3% / 33,3%</td><td class="num">91,7% / 48,3%</td><td class="num">100× / 1,04×</td></tr>
+          <tr class="hl-warn"><td>Sfondo Erba / Ombra scura</td><td class="num">25,0% / 16,7%</td><td class="num">38,3% / 25,0%</td><td class="num">2.289× / 3.289×</td></tr>
+          <tr><td>Luce fredda (tinta blu)</td><td class="num">28,3%</td><td class="num">83,3%</td><td class="num">1.137×</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <table class="compact">
+        <thead>
+          <tr><th>Exp 3 — "Test occhi bendati" (n=863)</th><th class="num">AUROC</th><th class="num">6-Cls</th><th class="num">M-F1</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Solo pixel RGB <code>16×16</code> (768)</td><td class="num">68,5%</td><td class="num">11,1%</td><td class="num">10,2%</td></tr>
+          <tr><td>Solo 33 filtri (no box)</td><td class="num">72,6%</td><td class="num">19,2%</td><td class="num">19,5%</td></tr>
+          <tr class="hl-warn"><td><strong>SOLO taglia box (4 num., zero pixel)</strong></td><td class="num">72,8%</td><td class="num">38,2%</td><td class="num">26,2%</td></tr>
+          <tr><td>33 filtri RGB + taglia box</td><td class="num">69,8%</td><td class="num">24,0%</td><td class="num">22,9%</td></tr>
+          <tr class="hl-blue"><td><code>canonical_struct</code> + taglia box</td><td class="num">84,8%</td><td class="num">39,9%</td><td class="num">31,2%</td></tr>
+        </tbody>
+      </table>
+      <table class="compact">
+        <thead>
+          <tr><th>Exp 6 — Syn²Pre vs Lineare (no NN)</th><th class="num">AUROC</th><th class="num">6-Cls</th><th class="num">ms/crop</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Syn²Pre pixel <code>16×16</code></td><td class="num">68,9%</td><td class="num">11,9%</td><td class="num">5,578</td></tr>
+          <tr><td>Syn²Pre 33 filtri + box</td><td class="num">69,8%</td><td class="num">24,0%</td><td class="num">5,454</td></tr>
+          <tr><td>Lineare pixel <code>16×16</code></td><td class="num">67,9%</td><td class="num">34,9%</td><td class="num">0,002</td></tr>
+          <tr class="hl"><td>Lineare stessi 33 filtri + box</td><td class="num">89,1%</td><td class="num">41,3%</td><td class="num">0,0001</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <table class="compact">
+    <thead>
+      <tr><th>Exp 7 — Spazi spettrali / armonici 2D (tutti dentro Syn²Pre, ZERO taglia box)</th><th class="num">Tenuta 9 pert.</th><th class="num">SDD AUROC</th><th class="num">SDD 6-Cls</th><th class="num">Macro-F1</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Pixel grezzi (spazio originale)</td><td class="num">37,4%</td><td class="num">68,9%</td><td class="num">11,9%</td><td class="num">10,9%</td></tr>
+      <tr><td>DCT-2D / Momenti di Zernike</td><td class="num">70,4% / 70,7%</td><td class="num">81,7% / 77,0%</td><td class="num">1,9% / 29,8%</td><td class="num">3,7% / 22,7%</td></tr>
+      <tr class="hl-blue"><td><strong>Fourier–Mellin 2D</strong> (100% non sup.)</td><td class="num">92,8%</td><td class="num">81,6%</td><td class="num">39,2%</td><td class="num">30,3%</td></tr>
+      <tr><td>Wavelet Scattering 2D + Sfera (non sup.)</td><td class="num">50,4%</td><td class="num">86,2%</td><td class="num">29,0%</td><td class="num">29,5%</td></tr>
+      <tr class="hl"><td><strong>Wavelet Scattering 2D + Fisher + Sfera</strong></td><td class="num">90,7%</td><td class="num">81,6%</td><td class="num">44,0%</td><td class="num">35,4%</td></tr>
+    </tbody>
+  </table>
+  <p class="note"><strong>Exp 4 (Geometria):</strong> distanza intra/inter = 0,995 su pixel (0,911 su filtri); calibrazione confidenza ECE = 23,0%; AUROC energia OOD = 30,2% su RGB statico. <strong>Exp 5 (TIDE):</strong> in <code>single_frame</code> 94,8% FP sfondo; su <code>little</code> ~50–54% errori da ombra/localizzazione; recall fermi 0,0% ovunque. Con 10k witness <code>16×16</code> Syn²Pre impiega 166 ms/crop.</p>
+</div>
+
+<div class="footer-bar">
+  <span>Appendice risultati · Syn²Pre × Stanford Drone Dataset</span>
+  <span>Appendice — Pagina 4 di 6</span>
+</div>
+
+<!-- ===================================================================== -->
+<!--                         APPENDICE — PAGINA 4                          -->
+<!-- ===================================================================== -->
+<div class="page-break"></div>
+
+<div class="app-header">
+  <h2 class="appendix-title" style="margin:0;">Appendice C–D — Moduli 04, 05, 06, 07, 08 e 09</h2>
+  <span class="sub">Split 4 train → 3 unseen (<code>little</code>, <code>nexus</code>, <code>quad</code>)</span>
+</div>
+
+<div class="app-sec">
+  <h3>C1. Modulo <code>04_image_plus_fisher_experiment</code> — Educazione Congiunta (439 witness, zero NN)</h3>
+  <table class="compact">
+    <thead>
+      <tr><th>Regime in <code>BipolarOS</code></th><th class="num"><code>d₋</code></th><th class="num">AUROC</th><th class="num">Obj-F1</th><th class="num">6-Cls</th><th class="num">Macro-F1</th><th class="num">Stress 9 pert.</th><th>Quota energia</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1. Solo Immagine Classica (z-score)</td><td class="num">768</td><td class="num">68,9%</td><td class="num">76,1%</td><td class="num">11,9%</td><td class="num">10,9%</td><td class="num">37,4%</td><td>100% pixel</td></tr>
+      <tr><td>2. Solo Onde (WS) + Fisher + Sfera</td><td class="num">6</td><td class="num">81,6%</td><td class="num">78,6%</td><td class="num">44,0%</td><td class="num">35,4%</td><td class="num">90,7%</td><td>100% Fisher</td></tr>
+      <tr class="hl-warn"><td>3. Congiunto diretto (concat grezza)</td><td class="num">774</td><td class="num">69,6%</td><td class="num">75,8%</td><td class="num">11,5%</td><td class="num">10,6%</td><td class="num">37,8%</td><td><strong>98,15% pixel</strong></td></tr>
+      <tr class="hl"><td>4. Congiunto bilanciato 1:1 (Doppia Sfera)</td><td class="num">774</td><td class="num">85,0%</td><td class="num">79,7%</td><td class="num">44,7%</td><td class="num">35,9%</td><td class="num">90,6%</td><td>50% / 50% (picco 51,4% @α=0,25)</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="app-sec">
+  <h3>C2. Modulo <code>05_bbox_accuracy_experiments</code> — Coda d'Ombra &amp; Multi-Sfera (863 crop)</h3>
+  <div class="grid-2" style="gap:6px; margin-bottom:2px;">
+    <div>
+      <table class="compact">
+        <thead>
+          <tr><th>Exp A — Regressore Box (n=179 unseen)</th><th class="num">IoU</th><th class="num">≥0.50</th><th class="num">Err px</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Proposta grezza</td><td class="num">0,5740</td><td class="num">77,6%</td><td class="num">12,96</td></tr>
+          <tr><td>Doppia sfera + cue (1-step)</td><td class="num">0,6224</td><td class="num">83,8%</td><td class="num">10,55</td></tr>
+          <tr><td>Multi-scala 2-step (dist. shift)</td><td class="num">0,5753</td><td class="num">69,3%</td><td class="num">11,77</td></tr>
+          <tr class="hl"><td>Regressore Coda d'Ombra (24 cue)</td><td class="num">0,6321</td><td class="num">82,7%</td><td class="num">9,78</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Solo code d'ombra (n=85): grezza 0,5358 → <strong>0,7050 IoU</strong> (≥0.50: 68,2% → <strong>97,7%</strong>, err 13,94 → 6,54 px). <strong>Exp C (Back-to-Box):</strong> taglia canonica TRAIN porta IoU ≥0.50 da 5,2% → 9,2%.</p>
+    </div>
+    <div>
+      <table class="compact">
+        <thead>
+          <tr><th>Exp B — Multi-Sfera (zero box size)</th><th class="num">AUROC</th><th class="num">Obj-F1</th><th class="num">6-Cls</th><th class="num">M-F1</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>WS + Fisher + Sfera</td><td class="num">81,6%</td><td class="num">78,5%</td><td class="num">44,0%</td><td class="num">35,4%</td></tr>
+          <tr class="hl-blue"><td>FM + Fisher + Sfera</td><td class="num">80,6%</td><td class="num">77,1%</td><td class="num">45,3%</td><td class="num">34,4%</td></tr>
+          <tr><td>Doppia Sfera (Img + WS/F)</td><td class="num">85,0%</td><td class="num">79,7%</td><td class="num">44,7%</td><td class="num">35,9%</td></tr>
+          <tr><td>Tripla Sfera (Img+FM/F+WS/F)</td><td class="num">84,6%</td><td class="num">79,6%</td><td class="num">43,4%</td><td class="num">35,9%</td></tr>
+          <tr class="hl"><td>Quadrupla Sfera (+HOG)</td><td class="num">87,3%</td><td class="num">81,9%</td><td class="num">40,7%</td><td class="num">32,2%</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="app-sec">
+  <h3>C3. Modulo <code>06_conv_bbox_refinement</code> — Convoluzione Nativa <code>BipolarOS</code> (n=179 unseen: 85 ombre, 94 shift/scala)</h3>
+  <table class="compact">
+    <thead>
+      <tr><th>Metodo (100% puro Syn²Pre)</th><th class="num">ALL IoU</th><th class="num">≥0.50</th><th class="num">≥0.70</th><th class="num">Err Centro</th><th class="num">Ombre (85)</th><th class="num">Shift+Scala (94)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>0. Proposta grezza</td><td class="num">0,5740</td><td class="num">77,6%</td><td class="num">11,7%</td><td class="num">12,96 px</td><td class="num">0,5358</td><td class="num">0,6086</td></tr>
+      <tr><td>1. Baseline Exp 05 (24 Cue)</td><td class="num">0,6321</td><td class="num">82,7%</td><td class="num">35,2%</td><td class="num">9,78 px</td><td class="num">0,7050</td><td class="num">0,5662</td></tr>
+      <tr><td>2. <code>Conv-Sep</code> (2D Sobel/DoG + 1D)</td><td class="num">0,6341</td><td class="num">83,8%</td><td class="num">31,3%</td><td class="num">10,12 px</td><td class="num">0,6925</td><td class="num">0,5812</td></tr>
+      <tr><td>3. <code>Conv-Heatmap</code> diretta (7×7)</td><td class="num">0,4945</td><td class="num">50,3%</td><td class="num">8,9%</td><td class="num">14,34 px</td><td class="num">0,4312</td><td class="num">0,5517</td></tr>
+      <tr><td>4. <code>Conv-Side</code> (4 lati condivisi, 4×)</td><td class="num">0,6018</td><td class="num">86,6%</td><td class="num">17,3%</td><td class="num">11,80 px</td><td class="num">0,6005</td><td class="num">0,6030</td></tr>
+      <tr><td>5. <code>Conv 3-Sfere</code> (Cue+Sep+Heatmap)</td><td class="num">0,6369</td><td class="num">87,2%</td><td class="num">37,4%</td><td class="num">9,64 px</td><td class="num">0,6965</td><td class="num">0,5830</td></tr>
+      <tr><td>6. <code>Conv Fusion</code> (3-Sfere+Side)</td><td class="num">0,6432</td><td class="num">84,9%</td><td class="num">34,6%</td><td class="num">9,42 px</td><td class="num">0,7082</td><td class="num">0,5844</td></tr>
+      <tr><td>7. Cascata 2-stadi OOF (3S → Side)</td><td class="num">0,6401</td><td class="num">87,2%</td><td class="num">33,5%</td><td class="num">9,20 px</td><td class="num">0,6888</td><td class="num">0,5960</td></tr>
+      <tr class="hl-blue"><td>8. <strong>Shadow-Gate <code>BipolarOS</code></strong></td><td class="num">0,6463</td><td class="num">90,5%</td><td class="num">33,0%</td><td class="num">9,54 px</td><td class="num">0,6949 (100% ≥.5)</td><td class="num">0,6024</td></tr>
+      <tr class="hl"><td>9. <strong>Shadow-Gate + Consenso</strong> (default)</td><td class="num">0,6473</td><td class="num">89,9%</td><td class="num">31,3%</td><td class="num">9,49 px</td><td class="num">0,6978 (98,8% ≥.5)</td><td class="num">0,6017</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Impatto su <code>01_trajectory_reasoning</code>: controllato (n=92) <code>Man Acc 64,1% → 70,7%</code>, <code>ADE@1 107,3 → 97,4 px</code>; end-to-end reale (<code>coupa/v0 + nexus/v5</code>, n=27) <code>ADE@1 81,0 → 62,7 px (−22,7%)</code>, <code>FDE@1 136,2 → 102,5 px (−24,8%)</code>.</p>
+</div>
+
+<div class="app-sec">
+  <h3>D1. Modulo <code>07_rgb_plus_spectral_video_annotation</code> — Budget Parametri, Crop &amp; Video (zero NN)</h3>
+  <div class="grid-2" style="gap:6px; margin-bottom:2px;">
+    <div>
+      <table class="compact">
+        <thead>
+          <tr><th>Crop SDD unseen (n=863, 439 wit.)</th><th class="num"><code>d₋</code></th><th class="num">AUROC</th><th class="num">6-Cls</th><th class="num">M-F1</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Solo RGB <code>16×16×3</code> / <code>8×8×3</code></td><td class="num">768/192</td><td class="num">71,4/71,7</td><td class="num">37,6/35,9</td><td class="num">26,8/26,2</td></tr>
+          <tr><td>Solo FM / WS / Fisher</td><td class="num">93/81/6</td><td class="num">80,2/79,1/78,8</td><td class="num">36,7/37,2/40,5</td><td class="num">26,7/29,7/31,4</td></tr>
+          <tr class="hl-warn"><td>RGB16+FM+WS (concat grezza)</td><td class="num">942</td><td class="num">83,9%</td><td class="num">14,6%</td><td class="num">15,3%</td></tr>
+          <tr class="hl-blue"><td>RGB8+FM+WS+Fis (Compatta)</td><td class="num">372</td><td class="num">85,7%</td><td class="num">45,5%</td><td class="num">35,5%</td></tr>
+          <tr><td>RGB16+FM+WS+Fis (Quad-Sfera)</td><td class="num">948</td><td class="num">85,5%</td><td class="num">45,9%</td><td class="num">35,7%</td></tr>
+          <tr class="hl"><td>Penta (+Zernike) / Ottimo w_RGB=35%</td><td class="num">1023/948</td><td class="num">86,4/85,4</td><td class="num">46,1/48,2</td><td class="num">36,5/36,6</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <table class="compact">
+        <thead>
+          <tr><th>Video end-to-end (3 unseen, 35 fr.)</th><th class="num"><code>d₋</code></th><th class="num">Prec</th><th class="num">F1</th><th class="num">Cls</th><th class="num">ms/fr</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Solo RGB <code>16×16×3</code></td><td class="num">768</td><td class="num">30,8%</td><td class="num">4,1%</td><td class="num">16,9%</td><td class="num">68,7</td></tr>
+          <tr><td>Solo FM + Wavelet</td><td class="num">174</td><td class="num">43,7%</td><td class="num">5,1%</td><td class="num">32,6%</td><td class="num">11,8</td></tr>
+          <tr class="hl-blue"><td>Solo Fisher (ultra-compatto)</td><td class="num">6</td><td class="num">38,3%</td><td class="num">4,4%</td><td class="num">47,5%</td><td class="num">8,2</td></tr>
+          <tr class="hl-warn"><td>Concat grezza (RGB16+FM+WS+Fis)</td><td class="num">948</td><td class="num">30,7%</td><td class="num">5,7%</td><td class="num">5,6%</td><td class="num">77,3</td></tr>
+          <tr><td>Quad-Sfera RGB16</td><td class="num">948</td><td class="num">45,3%</td><td class="num">4,2%</td><td class="num">38,4%</td><td class="num">77,2</td></tr>
+          <tr class="hl"><td>Compatta RGB8 (miglior trade-off)</td><td class="num">372</td><td class="num">46,4%</td><td class="num">4,3%</td><td class="num">32,9%</td><td class="num">30,2</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="app-sec">
+  <h3>D2. Modulo <code>08_full_frame_object_discovery</code> — Zero Proposal, Singolo Frame Statico (15 frame unseen)</h3>
+  <table class="compact">
+    <thead>
+      <tr><th>Approccio</th><th class="num"><code>d₋</code></th><th class="num">Param.</th><th class="num">Same/Win AUROC</th><th class="num">Cross AUROC</th><th class="num">Box F1 (.25)</th><th class="num">Cls Acc</th><th class="num">ms/fr</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>A1. Frame intero RGB <code>64×64×3</code> (sfera)</td><td class="num">12.288</td><td class="num">702k</td><td class="num">82,5%</td><td class="num">58,4%</td><td class="num">0,5%</td><td class="num">—</td><td class="num">21,6</td></tr>
+      <tr><td>A2. Frame intero FM + WS (doppia sfera)</td><td class="num">174</td><td class="num">24k</td><td class="num">83,9%</td><td class="num">48,2%</td><td class="num">0,0%</td><td class="num">—</td><td class="num">0,3</td></tr>
+      <tr><td>B2. Sliding-window RGB <code>16×16×3</code></td><td class="num">768</td><td class="num">175k</td><td class="num">72,0%</td><td class="num">—</td><td class="num">10,7%</td><td class="num">57,6%</td><td class="num">2.454</td></tr>
+      <tr><td>B3. Sliding-window FM + WS</td><td class="num">174</td><td class="num">41k</td><td class="num">73,9%</td><td class="num">—</td><td class="num">14,9%</td><td class="num">44,7%</td><td class="num">284</td></tr>
+      <tr class="hl"><td><strong>B6. Sliding-window RGB8+FM+WS+Fis (35/65)</strong></td><td class="num">372</td><td class="num">85,5k</td><td class="num">79,2%</td><td class="num">—</td><td class="num">9,4%</td><td class="num">64,5%</td><td class="num">435</td></tr>
+      <tr><td>B7. Sliding-window RGB16+FM+WS+Fis (35/65)</td><td class="num">948</td><td class="num">215k</td><td class="num">79,2%</td><td class="num">—</td><td class="num">9,4%</td><td class="num">67,7%</td><td class="num">3.589</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Nota memoria frame nativo <code>1400×1900×3</code>: 7.980.000 coord. ≈ 6,4 GB per 100 testimoni (~64 GB per 1.000), comunque inefficace cross-scene.</p>
+</div>
+
+<div class="app-sec">
+  <h3>D3. Modulo <code>09_option1_vs_option2_pipeline</code> — Confronto End-to-End (480 frame test unseen, 254 finestre GT)</h3>
+  <table class="compact">
+    <thead>
+      <tr><th>Pipeline (stesso <code>ByteKalmanTracker</code> + <code>01</code>)</th><th class="num">F1@.30</th><th class="num">F1@.50</th><th class="num">Prec</th><th class="num">Rec</th><th class="num">Stat.R</th><th class="num">Cls Acc</th><th class="num">MOTA</th><th class="num">FPS</th><th class="num">Top-20 (px)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Opt1: <code>YOLO11n</code> Zero-Shot (COCO)</td><td class="num">2,2%</td><td class="num">0,8%</td><td class="num">43,5%</td><td class="num">1,2%</td><td class="num">0,0%</td><td class="num">100%*</td><td class="num">−0,3%</td><td class="num">29,1</td><td class="num">50,0 (n=4)</td></tr>
+      <tr class="hl"><td><strong>Opt1: <code>YOLO11n</code> Fine-Tuned (4 vid.)</strong></td><td class="num">25,8%</td><td class="num">9,4%</td><td class="num">44,8%</td><td class="num">18,1%</td><td class="num">1,9%</td><td class="num">90,2%</td><td class="num">−4,3%</td><td class="num">30,6</td><td class="num">47,3 (n=110)</td></tr>
+      <tr><td>Opt2-Abl: SharpChange + ShadowGate</td><td class="num">23,4%</td><td class="num">4,9%</td><td class="num">29,1%</td><td class="num">19,6%</td><td class="num">1,2%</td><td class="num">53,6%</td><td class="num">−29,2%</td><td class="num">0,3</td><td class="num">76,6 (n=96)</td></tr>
+      <tr><td>Opt2-Abl: +B6 plain (no HN/temp)</td><td class="num">18,2%</td><td class="num">3,6%</td><td class="num">13,9%</td><td class="num">26,4%</td><td class="num">1,2%</td><td class="num">53,1%</td><td class="num">−139,5%</td><td class="num">0,3</td><td class="num">85,5 (n=126)</td></tr>
+      <tr><td>Opt2: Full Pure Syn²Pre (HN + 2-su-3)</td><td class="num">21,2%</td><td class="num">4,8%</td><td class="num">16,1%</td><td class="num">31,1%</td><td class="num">4,2%</td><td class="num">53,6%</td><td class="num">−132,9%</td><td class="num">0,3</td><td class="num">88,0 (n=186)</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Su <code>Opt1 Fine-Tuned</code>: la classe visiva è 94,5%, mentre quella cinematica Syn²Pre è 61,8% (quindi non va sovrascritta); viceversa su <code>Opt2 Full</code> la cinematica la alza da 53,2% → <strong>61,3% (+8,1 pp)</strong>. In <code>Occ50</code> su Opt1, <code>Top-20</code> resta identico (<strong>47,33 → 47,30 px</strong>). *Solo auto.</p>
+</div>
+
+<div class="footer-bar">
+  <span>Appendice risultati · Syn²Pre × Stanford Drone Dataset</span>
+  <span>Appendice — Pagina 5 di 6</span>
+</div>
+
+<!-- ===================================================================== -->
+<!--                         APPENDICE — PAGINA 5                          -->
+<!-- ===================================================================== -->
+<div class="page-break"></div>
+
+<div class="app-header">
+  <h2 class="appendix-title" style="margin:0;">Appendice E — Moduli 10, 11 e 12 (Kernel Appresi &amp; CNN)</h2>
+  <span class="sub">Split: <code>TRAIN_12</code> → <code>VAL_6</code> (6 video, 103 GT)</span>
+</div>
+
+<div class="app-sec">
+  <h3>E1. Modulo <code>10_backprop_kernel_learning</code> — Backprop in puro NumPy + export esatto <code>BipolarOS</code></h3>
+  <p class="note">Grad-check relativo: cls <code>3,23e-06</code>, bbox <code>2,23e-08</code>. Errore massimo export <code>BipolarOS</code>: <code>bp_4ch 6,52e-16</code>, <code>bp_luma 5,69e-16</code>, <code>bp_bbox 1,39e-16</code>.</p>
+  <div class="grid-3" style="gap:5px; margin-bottom:2px;">
+    <div>
+      <table class="compact">
+        <thead><tr><th>Cls (VAL n=753)</th><th class="num">AUROC</th><th class="num">Obj-F1</th><th class="num">6-Cls</th></tr></thead>
+        <tbody>
+          <tr><td><code>Fixed_Luma</code></td><td class="num">0,860</td><td class="num">0,754</td><td class="num">0,643</td></tr>
+          <tr><td><code>Backprop_Luma</code></td><td class="num">0,911</td><td class="num">0,825</td><td class="num">0,634</td></tr>
+          <tr class="hl"><td><code>Backprop_4Ch</code></td><td class="num">0,924</td><td class="num">0,825</td><td class="num">0,628</td></tr>
+          <tr><td><code>BipolarOS_BP4Ch</code></td><td class="num">0,885</td><td class="num">0,766</td><td class="num">0,387</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <table class="compact">
+        <thead><tr><th>BBox (VAL n=260)</th><th class="num">IoU</th><th class="num">≥.50</th><th class="num">Err px</th></tr></thead>
+        <tbody>
+          <tr><td><code>Raw_Proposal</code></td><td class="num">0,562</td><td class="num">72,3%</td><td class="num">13,35</td></tr>
+          <tr><td><code>Fixed_Sobel_DoG</code></td><td class="num">0,608</td><td class="num">80,0%</td><td class="num">11,20</td></tr>
+          <tr><td><code>BP_BBox_Kernels</code></td><td class="num">0,627</td><td class="num">85,8%</td><td class="num">10,13</td></tr>
+          <tr class="hl"><td><code>BP_BBox + Cue24</code></td><td class="num">0,642</td><td class="num">87,7%</td><td class="num">9,82</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <table class="compact">
+        <thead><tr><th>Video (40 fr. VAL)</th><th class="num">F1</th><th class="num">IoU</th><th class="num">AUROC</th></tr></thead>
+        <tbody>
+          <tr><td><code>24VID_SG</code></td><td class="num">0,501</td><td class="num">0,491</td><td class="num">0,604</td></tr>
+          <tr><td><code>24VID_BP_BBox</code></td><td class="num">0,487</td><td class="num">0,503</td><td class="num">0,604</td></tr>
+          <tr class="hl"><td><code>Backprop_4Ch</code></td><td class="num">0,531</td><td class="num">0,498</td><td class="num">0,705</td></tr>
+          <tr><td><code>Fusion</code></td><td class="num">0,529</td><td class="num">0,499</td><td class="num">0,663</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="app-sec">
+  <h3>E2. Moduli <code>11_</code> &amp; <code>12a–12g</code> — Raw-Frame Full-Frame Detection su <code>VAL_6</code> (103 GT, zero pre-detection)</h3>
+  <table class="compact">
+    <thead>
+      <tr><th>Esperimento / Modello</th><th class="num">Param.</th><th class="num">AUROC</th><th class="num">TP/FP/FN</th><th class="num">Prec</th><th class="num">Rec</th><th class="num"><strong>F1@0.3</strong></th><th class="num">IoU</th><th class="num">ms/fr</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>11</code> · <code>Fixed_Sobel_RawRGB</code> (puro NumPy)</td><td class="num">—</td><td class="num">0,5014</td><td class="num">3/717/100</td><td class="num">0,4%</td><td class="num">2,9%</td><td class="num">0,0073</td><td class="num">0,425</td><td class="num">—</td></tr>
+      <tr><td><code>11</code> · <code>Backprop_1L_RawRGB</code> (puro NumPy)</td><td class="num">—</td><td class="num">0,8576</td><td class="num">37/403/66</td><td class="num">8,4%</td><td class="num">35,9%</td><td class="num">0,1363</td><td class="num">0,431</td><td class="num">—</td></tr>
+      <tr><td><code>11</code> · <code>Backprop_2L_RawRGB_FCN</code> (<code>err 1,4e-15</code>)</td><td class="num">2.741</td><td class="num">0,8563</td><td class="num">37/423/66</td><td class="num">8,0%</td><td class="num">35,9%</td><td class="num">0,1314</td><td class="num">0,468</td><td class="num">—</td></tr>
+      <tr><td><code>12a</code> · <code>ClassicCNN_Small_ReLU</code></td><td class="num">2.741</td><td class="num">0,8449</td><td class="num">40/611/63</td><td class="num">6,1%</td><td class="num">38,8%</td><td class="num">0,1061</td><td class="num">0,415</td><td class="num">9,8</td></tr>
+      <tr><td><code>12a</code> · <code>ClassicCNN_Standard_4L</code> (<code>ReLU</code>)</td><td class="num">66.085</td><td class="num">0,8959</td><td class="num">42/109/61</td><td class="num">27,8%</td><td class="num">40,8%</td><td class="num">0,3307</td><td class="num">0,449</td><td class="num">12,6</td></tr>
+      <tr><td><code>12b</code> · <code>Syn2Pre_4L_Tanh_32_64</code> (<code>pw=14</code>)</td><td class="num">66.085</td><td class="num">0,9048</td><td class="num">50/258/53</td><td class="num">16,2%</td><td class="num">48,5%</td><td class="num">0,2433</td><td class="num">0,457</td><td class="num">13,2</td></tr>
+      <tr><td><code>12b</code> · <code>Syn2Pre_4L_Tanh_48_96</code> (<code>pw=14</code>)</td><td class="num">147.509</td><td class="num">0,9073</td><td class="num">44/281/59</td><td class="num">13,5%</td><td class="num">42,7%</td><td class="num">0,2056</td><td class="num">0,445</td><td class="num">18,7</td></tr>
+      <tr><td><code>12c</code> · A3: <code>tanh</code>, <code>pw=4</code>, +tile + OHEM</td><td class="num">66.085</td><td class="num">0,9122</td><td class="num">47/116/56</td><td class="num">28,8%</td><td class="num">45,6%</td><td class="num">0,3534</td><td class="num">0,436</td><td class="num">—</td></tr>
+      <tr class="hl-blue"><td><code>12c</code> · A4: <strong><code>sigmoid</code>, <code>pw=4</code>, OHEM</strong></td><td class="num">66.085</td><td class="num">0,8985</td><td class="num">49/110/54</td><td class="num">30,8%</td><td class="num">47,6%</td><td class="num">0,3740</td><td class="num">0,485</td><td class="num">—</td></tr>
+      <tr><td><code>12c</code> · <code>REF_ReLU</code> (<code>pw=4</code>, OHEM)</td><td class="num">66.085</td><td class="num">0,9103</td><td class="num">29/75/74</td><td class="num">27,9%</td><td class="num">28,2%</td><td class="num">0,2802</td><td class="num">0,489</td><td class="num">—</td></tr>
+      <tr><td><code>12d</code> · <code>A4_baseline_3x3</code> (RF 41 px, seed=42)</td><td class="num">66.085</td><td class="num">0,9039</td><td class="num">39/72/64</td><td class="num">35,1%</td><td class="num">37,9%</td><td class="num">0,3645</td><td class="num">0,468</td><td class="num">9,4</td></tr>
+      <tr class="hl-blue"><td><code>12d</code> · <strong><code>L1_deep_5x5</code></strong> (RF 65 px)</td><td class="num">164.389</td><td class="num">0,8901</td><td class="num">52/100/51</td><td class="num">34,2%</td><td class="num">50,5%</td><td class="num">0,4078</td><td class="num">0,487</td><td class="num">9,7</td></tr>
+      <tr><td><code>12d</code> · <code>L2_dilated_3x3</code> / <code>L3_ctx_7x7</code></td><td class="num">66k/116k</td><td class="num">0,876/0,902</td><td class="num">25/72 · 38/68</td><td class="num">25,8/35,9</td><td class="num">24,3/36,9</td><td class="num">0,250/0,364</td><td class="num">0,460/0,483</td><td class="num">9,9/8,8</td></tr>
+      <tr class="hl"><td><code>12e</code> · <strong><code>T1_3x3_tempdiff</code> (Syn²Pre sigm.)</strong></td><td class="num">66.373</td><td class="num">0,9196</td><td class="num">42/32/61</td><td class="num">56,8%</td><td class="num">40,8%</td><td class="num">0,4746</td><td class="num">0,454</td><td class="num">9,4</td></tr>
+      <tr><td><code>12e</code> · <code>T2_5x5_tempdiff</code> (Syn²Pre sigm.)</td><td class="num">164.677</td><td class="num">0,9235</td><td class="num">53/85/50</td><td class="num">38,4%</td><td class="num">51,5%</td><td class="num">0,4398</td><td class="num">0,489</td><td class="num">12,4</td></tr>
+      <tr><td><code>12f</code> · <code>ClassicCNN_4L_ReLU_TempDiff</code></td><td class="num">66.373</td><td class="num">0,9416</td><td class="num">52/55/51</td><td class="num">48,6%</td><td class="num">50,5%</td><td class="num">0,4952</td><td class="num">0,461</td><td class="num">9,4</td></tr>
+      <tr class="hl"><td><code>12g</code> · <strong><code>Syn²Pre + TD + Shadow</code> (Retinex)</strong></td><td class="num">66.373</td><td class="num">0,9419</td><td class="num">45/35/58</td><td class="num">56,3%</td><td class="num">43,7%</td><td class="num">0,4918</td><td class="num">0,468</td><td class="num">9,6</td></tr>
+      <tr class="hl"><td><code>12g</code> · <strong><code>CNN ReLU + TD + Shadow</code> (Retinex)</strong></td><td class="num">66.373</td><td class="num">0,9370</td><td class="num">53/45/50</td><td class="num">54,1%</td><td class="num">51,5%</td><td class="num">0,5274</td><td class="num">0,456</td><td class="num">8,5</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Nota: <code>TempDiff</code> = 4° canale <code>|gray(t)−gray(t−6)|</code> (≈0,2 s a 30 fps). Rimozione ombre Retinex: <code>GaussianBlur(σ=25, strength=0,75)</code> su RGB e <code>|Δgray|</code> (zero param. extra). Checkpoint live GUI <code>syn2pre_4l_sigmoid_ohem.pt</code>: AUROC 0,9055, TP=54, FP=97, F1=0,4252 @0.30. GPU: PyTorch <code>2.11.0+cu128</code>.</p>
+</div>
+
+<div class="app-sec">
+  <h3>E3. Onestà metodologica e Mappa rapida dei file principali</h3>
+  <table class="compact">
+    <thead>
+      <tr><th style="width:27%;">Cartella / Modulo</th><th style="width:20%;">Regime / Librerie</th><th style="width:53%;">File chiave / Report di riferimento</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>01_trajectory_reasoning/</code></td><td>100% puro Syn²Pre</td><td><code>run_pipeline.py</code>, <code>syn2pre_video_gui.py</code> (<code>:8765</code>), <code>Report_SDD_Syn2Pre.md</code></td></tr>
+      <tr><td><code>02_video_annotator/</code></td><td>100% puro Syn²Pre</td><td><code>annotate_video.py</code>, <code>src/conv_bbox_refiner.py</code>, <code>chunk_web_viewer.py</code> (<code>:8795</code>), <code>conv_bbox_web_gui.py</code> (<code>:8805</code>)</td></tr>
+      <tr><td><code>03_vision_limits_diagnostics/</code></td><td>100% puro Syn²Pre</td><td><code>run_all_experiments.py</code>, <code>RESOCONTO_LIMITI_SYN2PRE_IMMAGINI.md</code></td></tr>
+      <tr><td><code>04_</code> · <code>05_</code> · <code>06_</code></td><td>100% puro Syn²Pre</td><td><code>run_experiment.py</code> · <code>run_bbox_experiments.py</code> · <code>run_conv_bbox_v2.py</code></td></tr>
+      <tr><td><code>07_</code> · <code>08_</code></td><td>100% puro Syn²Pre</td><td><code>REPORT_RGB_PLUS_SPECTRAL_VIDEO_ANNOTATION.md</code> · <code>REPORT_FULL_FRAME_OBJECT_DISCOVERY.md</code></td></tr>
+      <tr><td><code>09_option1_vs_option2_pipeline/</code></td><td>Ibrido vs Puro</td><td><code>REPORT_OPTION1_VS_OPTION2.md</code> (YOLO11n + ByteKalman + <code>01</code>)</td></tr>
+      <tr><td><code>10_</code> · <code>11_</code></td><td>Backprop NumPy → <code>BipolarOS</code></td><td><code>backprop_kernels.py</code> · <code>fcn_backprop.py</code>, <code>learned_kernels_web_gui.py</code> (<code>:8808</code>)</td></tr>
+      <tr><td><code>12_classic_cnn_baseline/</code></td><td>PyTorch GPU (confronto)</td><td><code>run_shadow_protocol_experiment.py</code>, <code>DOCUMENTAZIONE_ESPERIMENTI_10_11_12.md</code></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="footer-bar">
+  <span>Appendice risultati · Syn²Pre × Stanford Drone Dataset</span>
+  <span>Appendice — Pagina 6 di 6</span>
+</div>
+
+</body>
+</html>

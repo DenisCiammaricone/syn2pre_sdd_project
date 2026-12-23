@@ -1,0 +1,3448 @@
+{
+  "extraction_stats": {
+    "video_keys": [
+      "bookstore/video0",
+      "coupa/video2",
+      "deathCircle/video0",
+      "gates/video8",
+      "hyang/video10",
+      "bookstore/video1",
+      "bookstore/video2",
+      "bookstore/video3",
+      "bookstore/video4",
+      "bookstore/video5",
+      "bookstore/video6",
+      "coupa/video0",
+      "coupa/video1",
+      "coupa/video3",
+      "deathCircle/video1",
+      "deathCircle/video2",
+      "deathCircle/video3",
+      "deathCircle/video4",
+      "gates/video0",
+      "gates/video1",
+      "gates/video3",
+      "gates/video4",
+      "gates/video5",
+      "gates/video6",
+      "gates/video7",
+      "hyang/video11",
+      "hyang/video12",
+      "hyang/video13",
+      "hyang/video14",
+      "hyang/video2",
+      "hyang/video4",
+      "hyang/video5",
+      "hyang/video6",
+      "hyang/video7",
+      "hyang/video9",
+      "nexus/video0",
+      "nexus/video1",
+      "nexus/video10",
+      "nexus/video11",
+      "nexus/video2",
+      "nexus/video3",
+      "nexus/video4",
+      "nexus/video7",
+      "nexus/video8",
+      "nexus/video9"
+    ],
+    "total_frames_sampled": 13726,
+    "extraction_ticks": 9157886,
+    "n_workers": 10,
+    "pass1_sec": 59.68,
+    "pass2_sec": 2320.55,
+    "total_extract_sec": 2380.24
+  },
+  "n_raw_samples_75pct": 286141,
+  "models": {
+    "M0_baseline_5vid_24fr": {
+      "n_videos": 5,
+      "raw_samples_pool": 4417,
+      "visual_witnesses": 806,
+      "gate_witnesses": 700,
+      "consolidate_elapsed_sec": 0.0,
+      "crop_eval": {
+        "n_samples": 1115,
+        "n_pos": 842,
+        "n_neg": 273,
+        "vis_auroc": 0.6556,
+        "gate_auroc": 0.6292,
+        "ood_energy_auroc": 0.5099,
+        "vis_f1": 0.857,
+        "vis_prec": 0.8362,
+        "vis_rec": 0.8789,
+        "gate_f1": 0.8323,
+        "gate_prec": 0.8033,
+        "gate_rec": 0.8634,
+        "cls_acc": 0.3314,
+        "cls_macro_f1": 0.2554,
+        "iou_before_refine": 0.31,
+        "iou_after_refine": 0.3244,
+        "ms_per_crop": 7.77
+      },
+      "video_eval": {
+        "little/video0": {
+          "run": {
+            "video_source": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\SDD\\videos\\little\\video0\\video.mov",
+            "mode": "sharp_diff",
+            "input_domain": "sharp_diff",
+            "kernel_mode": "compat",
+            "abruptness_alpha": 0.25,
+            "annotations_path": "progetti\\sdd_video_annotator\\results\\data_scaling_1fps\\eval_M0_baseline_5vid_24fr_little_video0\\annotations.txt",
+            "annotated_video_path": null,
+            "video_writer_backend": null,
+            "frames_processed": 35,
+            "frame_range": [
+              0,
+              170
+            ],
+            "total_proposals": 577,
+            "avg_proposals_per_frame": 16.49,
+            "total_detections": 488,
+            "annotation_rows": 1841,
+            "tracks_total": 21,
+            "tracks_moving": 21,
+            "tracks_stationary": 0,
+            "elapsed_sec": 33.153,
+            "inference_elapsed_sec": 33.15,
+            "ms_per_processed_frame": 947.15,
+            "syn2pre_ticks_run": 22502,
+            "syn2pre_audit": {
+              "ticks": 61527,
+              "audit": {
+                "execute": 60614,
+                "regulation": 913
+              },
+              "instructions": {
+                "vb.sobel_x": {
+                  "witnesses": 2,
+                  "minus_dim": 9,
+                  "plus_dim": 1,
+                  "lf3_active": false
+                },
+                "vb.sobel_y": {
+                  "witnesses": 2,
+                  "minus_dim": 9,
+                  "plus_dim": 1,
+                  "lf3_active": false
+                },
+                "vb.laplacian": {
+                  "witnesses": 2,
+                  "minus_dim": 9,
+                  "plus_dim": 1,
+                  "lf3_active": false
+                },
+                "vb.patch_bank": {
+                  "witnesses": 8,
+                  "minus_dim": 48,
+                  "plus_dim": 8,
+                  "lf3_active": false
+                },
+                "visual_detector": {
+                  "witnesses": 806,
+                  "minus_dim": 40,
+                  "plus_dim": 11,
+                  "lf3_active": false
+                },
+                "objectness_gate": {
+                  "witnesses": 700,
+                  "minus_dim": 44,
+                  "plus_dim": 2,
+                  "lf3_active": false
+                },
+                "objectness_pos_manifold": {
+                  "witnesses": 294,
+                  "minus_dim": 44,
+                  "plus_dim": 1,
+                  "lf3_active": false
+                },
+                "kinematic_tracker": {
+                  "witnesses": 900,
+                  "minus_dim": 38,
+                  "plus_dim": 7,
+                  "lf3_active": false
+                }
+              }
+            },
+            "forbidden_neural_modules": []
+          },
+          "evaluation": {
+            "iou_threshold": 0.3,
+            "frames_evaluated": 171,
+            "overall": {
+              "gt_boxes": 1972,
+              "pred_boxes": 1841,
+              "tp": 596,
+              "fp": 1245,
+              "fn": 1376,
+              "precision": 0.3237,
+              "recall": 0.3022,
+              "center_hit_recall": 0.4665,
+              "f1": 0.3126,
+              "mean_iou": 0.3553,
+              "class_accuracy_on_matched": 0.505,
+              "mota": -0.3332,
+              "id_switches": 8,
+              "gt_tracks": 15,
+              "tracks_detected": 11,
+              "pred_tracks": 21
+            },
+            "moving": {
+              "gt_boxes": 1972,
+              "tp": 596,
+              "fp": 1245,
+              "fn": 1376,
+              "precision": 0.3237,
+              "recall": 0.3022,
+              "f1": 0.3126,
+              "mean_iou": 0.3553,
+              "class_accuracy": 0.505,
+              "id_switches": 8,
+              "gt_tracks": 15,
+              "tracks_detected": 11,
+              "track_recall": 0.7333,
+              "center_hit_recall": 0.4665
+            },
+            "stationary": {
+              "gt_boxes": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "mean_iou": 0.0,
+              "class_accuracy": 0.0,
+              "id_switches": 0,
+              "gt_tracks": 0,
+              "tracks_detected": 0,
+              "track_recall": 0.0,
+              "center_hit_recall": 0.0
+            },
+            "occluded": {
+              "gt_occluded_boxes": 0,
+              "tp_occluded": 0,
+              "occlusion_recall": null,
+              "mean_iou": 0.0
+            },
+            "per_class": {
+              "Pedestrian": {
+                "gt_boxes": 1116,
+                "pred_boxes": 684,
+                "loc_recall": 0.2437,
+                "cls_precision": 0.2061,
+                "cls_recall": 0.1263,
+                "mean_iou": 0.353
+              },
+              "Biker": {
+                "gt_boxes": 856,
+                "pred_boxes": 860,
+                "loc_recall": 0.3785,
+                "cls_precision": 0.186,
+                "cls_recall": 0.1869,
+                "mean_iou": 0.3573
+              },
+              "Skater": {
+                "gt_boxes": 0,
+                "pred_boxes": 136,
+                "loc_recall": 0.0,
+                "cls_precision": 0.0,
+                "cls_recall": 0.0,
+                "mean_iou": 0.0
+              },
+              "Cart": {
+                "gt_boxes": 0,
+                "pred_boxes": 161,
+                "loc_recall": 0.0,
+                "cls_precision": 0.0,
+                "cls_recall": 0.0,
+                "mean_iou": 0.0
+              }
+            }
+          }
+        },
+        "nexus/video5": {
+          "run": {
+            "video_source": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\SDD\\videos\\nexus\\video5\\video.mov",
+            "mode": "sharp_diff",
+            "input_domain": "sharp_diff",
+            "kernel_mode": "compat",
+            "abruptness_alpha": 0.25,
+            "annotations_path": "progetti\\sdd_video_annotator\\results\\data_scaling_1fps\\eval_M0_baseline_5vid_24fr_nexus_video5\\annotations.txt",
+            "annotated_video_path": null,
+            "video_writer_backend": null,
+            "frames_processed": 35,
+            "frame_range": [
+              500,
+              670
+            ],
+            "total_proposals": 785,
+            "avg_proposals_per_frame": 22.43,
+            "total_detections": 181,
+            "annotation_rows": 827,
+            "tracks_total": 7,
+            "tracks_moving": 7,
+            "tracks_stationary": 0,
+            "elapsed_sec": 26.773,
+            "inference_elapsed_sec": 26.77,
+            "ms_per_processed_frame": 764.87,
+            "syn2pre_ticks_run": 28330,
+            "syn2pre_audit": {
+              "ticks": 89857,
+              "audit": {
+                "execute": 88605,
+                "regulation": 1252
+              },
+              "instructions": {
+                "vb.sobel_x": {
+                  "witnesses": 2,
+                  "minus_dim": 9,
+                  "plus_dim": 1,
+                  "lf3_active": false
+                },
+                "vb.sobel_y": {
+                  "witnesses": 2,
+                  "minus_dim": 9,
+                  "plus_dim": 1,
+                  "lf3_active": false
+                },
+                "vb.laplacian": {
+                  "witnesses": 2,
+                  "minus_dim": 9,
+                  "plus_dim": 1,
+                  "lf3_active": false
+                },
+                "vb.patch_bank": {
+                  "witnesses": 8,
+                  "minus_dim": 48,
+                  "plus_dim": 8,
+                  "lf3_active": false
+                },
+                "visual_detector": {
+                  "witnesses": 806,
+                  "minus_dim": 40,
+                  "plus_dim": 11,
+                  "lf3_active": false
+                },
+                "objectness_gate": {
+                  "witnesses": 700,
+                  "minus_dim": 44,
+                  "plus_dim": 2,
+                  "lf3_active": false
+                },
+                "objectness_pos_manifold": {
+                  "witnesses": 294,
+                  "minus_dim": 44,
+                  "plus_dim": 1,
+                  "lf3_active": false
+                },
+                "kinematic_tracker": {
+                  "witnesses": 900,
+                  "minus_dim": 38,
+                  "plus_dim": 7,
+                  "lf3_active": false
+                }
+              }
+            },
+            "forbidden_neural_modules": []
+          },
+          "evaluation": {
+            "iou_threshold": 0.3,
+            "frames_evaluated": 171,
+            "overall": {
+              "gt_boxes": 4818,
+              "pred_boxes": 827,
+              "tp": 799,
+              "fp": 28,
+              "fn": 4019,
+              "precision": 0.9661,
+              "recall": 0.1658,
+              "center_hit_recall": 0.171,
+              "f1": 0.2831,
+              "mean_iou": 0.4513,
+              "class_accuracy_on_matched": 0.9549,
+              "mota": 0.1594,
+              "id_switches": 3,
+              "gt_tracks": 30,
+              "tracks_detected": 7,
+              "pred_tracks": 7
+            },
+            "moving": {
+              "gt_boxes": 4612,
+              "tp": 799,
+              "fp": 28,
+              "fn": 3813,
+              "precision": 0.9661,
+              "recall": 0.1732,
+              "f1": 0.2938,
+              "mean_iou": 0.4513,
+              "class_accuracy": 0.9549,
+              "id_switches": 3,
+              "gt_tracks": 28,
+              "tracks_detected": 7,
+              "track_recall": 0.25,
+              "center_hit_recall": 0.1787
+            },
+            "stationary": {
+              "gt_boxes": 206,
+              "tp": 0,
+              "fp": 0,
+              "fn": 206,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "mean_iou": 0.0,
+              "class_accuracy": 0.0,
+              "id_switches": 0,
+              "gt_tracks": 2,
+              "tracks_detected": 0,
+              "track_recall": 0.0,
+              "center_hit_recall": 0.0
+            },
+            "occluded": {
+              "gt_occluded_boxes": 0,
+              "tp_occluded": 0,
+              "occlusion_recall": null,
+              "mean_iou": 0.0
+            },
+            "per_class": {
+              "Pedestrian": {
+                "gt_boxes": 1713,
+                "pred_boxes": 770,
+                "loc_recall": 0.4542,
+                "cls_precision": 0.9636,
+                "cls_recall": 0.4332,
+                "mean_iou": 0.4512
+              },
+              "Biker": {
+                "gt_boxes": 27,
+                "pred_boxes": 57,
+                "loc_recall": 0.7778,
+                "cls_precision": 0.3684,
+                "cls_recall": 0.7778,
+                "mean_iou": 0.4543
+              },
+              "Car": {
+                "gt_boxes": 3078,
+                "pred_boxes": 0,
+                "loc_recall": 0.0,
+                "cls_precision": 0.0,
+                "cls_recall": 0.0,
+                "mean_iou": 0.0
+              }
+            }
+          }
+        },
+        "quad/video2_chunk128": {
+          "run": {
+            "video_source": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\SDD\\videos\\quad\\video2\\video.mov",
+            "scan_mode": "chunk_sharp",
+            "chunk_sizes": [
+              128
+            ],
+            "overlap_frac": 0.25,
+            "total_chunks_per_frame": 231,
+            "avg_active_chunks_per_frame": 146.08,
+            "preprocess_method": "raw_rgb",
+            "test_color_perturbation": "none",
+            "parallel_backend": "process",
+            "n_workers": 8,
+            "pool_startup_sec": 0.0,
+            "input_domain": "sharp_diff",
+            "kernel_mode": "compat",
+            "annotations_path": "progetti\\sdd_video_annotator\\results\\data_scaling_1fps\\eval_M0_baseline_5vid_24fr_quad_chunk128\\annotations.txt",
+            "annotated_video_path": null,
+            "video_writer_backend": null,
+            "frames_processed": 25,
+            "frame_range": [
+              0,
+              120
+            ],
+            "total_proposals": 5533,
+            "total_raw_chunk_dets": 138,
+            "total_stitched_groups": 18,
+            "total_final_dets": 93,
+            "annotation_rows": 400,
+            "tracks_total": 10,
+            "tracks_moving": 7,
+            "tracks_stationary": 3,
+            "elapsed_sec": 26.684,
+            "inference_elapsed_sec": 26.484,
+            "ms_per_processed_frame": 1059.37,
+            "syn2pre_ticks_run": 183708,
+            "syn2pre_audit": {
+              "ticks": 273565,
+              "audit": {
+                "execute": 272150,
+                "regulation": 1415
+              },
+              "instructions": {
+                "vb.sobel_x": {
+                  "witnesses": 2,
+                  "minus_dim": 9,
+                  "plus_dim": 1,
+                  "lf3_active": false
+                },
+                "vb.sobel_y": {
+                  "witnesses": 2,
+                  "minus_dim": 9,
+                  "plus_dim": 1,
+                  "lf3_active": false
+                },
+                "vb.laplacian": {
+                  "witnesses": 2,
+                  "minus_dim": 9,
+                  "plus_dim": 1,
+                  "lf3_active": false
+                },
+                "vb.patch_bank": {
+                  "witnesses": 8,
+                  "minus_dim": 48,
+                  "plus_dim": 8,
+                  "lf3_active": false
+                },
+                "visual_detector": {
+                  "witnesses": 806,
+                  "minus_dim": 40,
+                  "plus_dim": 11,
+                  "lf3_active": false
+                },
+                "objectness_gate": {
+                  "witnesses": 700,
+                  "minus_dim": 44,
+                  "plus_dim": 2,
+                  "lf3_active": false
+                },
+                "objectness_pos_manifold": {
+                  "witnesses": 294,
+                  "minus_dim": 44,
+                  "plus_dim": 1,
+                  "lf3_active": false
+                },
+                "kinematic_tracker": {
+                  "witnesses": 900,
+                  "minus_dim": 38,
+                  "plus_dim": 7,
+                  "lf3_active": false
+                }
+              }
+            },
+            "forbidden_neural_modules": []
+          },
+          "evaluation": {
+            "iou_threshold": 0.3,
+            "frames_evaluated": 121,
+            "overall": {
+              "gt_boxes": 1723,
+              "pred_boxes": 400,
+              "tp": 204,
+              "fp": 196,
+              "fn": 1519,
+              "precision": 0.51,
+              "recall": 0.1184,
+              "center_hit_recall": 0.1219,
+              "f1": 0.1922,
+              "mean_iou": 0.4814,
+              "class_accuracy_on_matched": 0.7451,
+              "mota": 0.0035,
+              "id_switches": 2,
+              "gt_tracks": 17,
+              "tracks_detected": 5,
+              "pred_tracks": 10
+            },
+            "moving": {
+              "gt_boxes": 846,
+              "tp": 204,
+              "fp": 188,
+              "fn": 642,
+              "precision": 0.5204,
+              "recall": 0.2411,
+              "f1": 0.3296,
+              "mean_iou": 0.4814,
+              "class_accuracy": 0.7451,
+              "id_switches": 2,
+              "gt_tracks": 9,
+              "tracks_detected": 5,
+              "track_recall": 0.5556,
+              "center_hit_recall": 0.2482
+            },
+            "stationary": {
+              "gt_boxes": 877,
+              "tp": 0,
+              "fp": 8,
+              "fn": 877,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "mean_iou": 0.0,
+              "class_accuracy": 0.0,
+              "id_switches": 0,
+              "gt_tracks": 8,
+              "tracks_detected": 0,
+              "track_recall": 0.0,
+              "center_hit_recall": 0.0
+            },
+            "occluded": {
+              "gt_occluded_boxes": 0,
+              "tp_occluded": 0,
+              "occlusion_recall": null,
+              "mean_iou": 0.0
+            },
+            "per_class": {
+              "Pedestrian": {
+                "gt_boxes": 1723,
+                "pred_boxes": 315,
+                "loc_recall": 0.1184,
+                "cls_precision": 0.4825,
+                "cls_recall": 0.0882,
+                "mean_iou": 0.4814
+              },
+              "Biker": {
+                "gt_boxes": 0,
+                "pred_boxes": 68,
+                "loc_recall": 0.0,
+                "cls_precision": 0.0,
+                "cls_recall": 0.0,
+                "mean_iou": 0.0
+              },
+              "Skater": {
+                "gt_boxes": 0,
+                "pred_boxes": 1,
+                "loc_recall": 0.0,
+                "cls_precision": 0.0,
+                "cls_recall": 0.0,
+                "mean_iou": 0.0
+              },
+              "Cart": {
+                "gt_boxes": 0,
+                "pred_boxes": 16,
+                "loc_recall": 0.0,
+                "cls_precision": 0.0,
+                "cls_recall": 0.0,
+                "mean_iou": 0.0
+              }
+            }
+          }
+        }
+      }
+    },
+    "M1_1fps_5vid_W800": {
+      "n_videos": 5,
+      "raw_samples_pool": 41242,
+      "visual_witnesses": 798,
+      "gate_witnesses": 700,
+      "consolidate_elapsed_sec": 9.91,
+      "crop_eval": {
+        "n_samples": 1115,
+        "n_pos": 842,
+        "n_neg": 273,
+        "vis_auroc": 0.6821,
+        "gate_auroc": 0.6485,
+        "ood_energy_auroc": 0.5191,
+        "vis_f1": 0.7972,
+        "vis_prec": 0.8485,
+        "vis_rec": 0.7518,
+        "gate_f1": 0.7707,
+        "gate_prec": 0.792,
+        "gate_rec": 0.7506,
+        "cls_acc": 0.3622,
+        "cls_macro_f1": 0.3234,
+        "iou_before_refine": 0.31,
+        "iou_after_refine": 0.3244,
+        "ms_per_crop": 6.24
+      },
+      "video_eval": {
+        "little/video0": {
+          "run": {
+            "video_source": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\SDD\\videos\\little\\video0\\video.mov",
+            "mode": "sharp_diff",
+            "input_domain": "sharp_diff",
+            "kernel_mode": "compat",
+            "abruptness_alpha": 0.25,
+            "annotations_path": "progetti\\sdd_video_annotator\\results\\data_scaling_1fps\\eval_M1_1fps_5vid_W800_little_video0\\annotations.txt",
+            "annotated_video_path": null,
+            "video_writer_backend": null,
+            "frames_processed": 35,
+            "frame_range": [
+              0,
+              170
+            ],
+            "total_proposals": 577,
+            "avg_proposals_per_frame": 16.49,
+            "total_detections": 194,
+            "annotation_rows": 498,
+            "tracks_total": 8,
+            "tracks_moving": 7,
+            "tracks_stationary": 1,
+            "elapsed_sec": 24.221,
+            "inference_elapsed_sec": 24.218,
+            "ms_per_processed_frame": 691.95,
+            "syn2pre_ticks_run": 21108,
+            "syn2pre_audit": {
+              "ticks": 95967,
+              "audit": {
+                "execute": 95618,
+                "regulation": 349
+              },
+              "instructions": {
+                "vb.sobel_x": {
+                  "witnesses": 2,
+                  "minus_dim": 9,
+                  "plus_dim": 1,
+                  "lf3_active": false
+                },
+                "vb.sobel_y": {
+                  "witnesses": 2,
+                  "minus_dim": 9,
+                  "plus_dim": 1,
+                  "lf3_active": false
+                },
+                "vb.laplacian": {
+                  "witnesses": 2,
+                  "minus_dim": 9,
+                  "plus_dim": 1,
+                  "lf3_active": false
+                },
+                "vb.patch_bank": {
+                  "witnesses": 8,
+                  "minus_dim": 48,
+                  "plus_dim": 8,
+                  "lf3_active": false
+                },
+                "visual_detector": {
+                  "witnesses": 798,
+                  "minus_dim": 40,
+                  "plus_dim": 11,
+                  "lf3_active": false
+                },
+                "objectness_gate": {
+                  "witnesses": 700,
+                  "minus_dim": 44,
+                  "plus_dim": 2,
+                  "lf3_active": false
+                },
+                "objectness_pos_manifold": {
+                  "witnesses": 294,
+                  "minus_dim": 44,
+                  "plus_dim": 1,
+                  "lf3_active": false
+                },
+                "kinematic_tracker": {
+                  "witnesses": 583,
+                  "minus_dim": 38,
+                  "plus_dim": 7,
+                  "lf3_active": false
+                }
+              }
+            },
+            "forbidden_neural_modules": []
+          },
+          "evaluation": {
+            "iou_threshold": 0.3,
+            "frames_evaluated": 171,
+            "overall": {
+              "gt_boxes": 1972,
+              "pred_boxes": 498,
+              "tp": 158,
+              "fp": 340,
+              "fn": 1814,
+              "precision": 0.3173,
+              "recall": 0.0801,
+              "center_hit_recall": 0.0969,
+              "f1": 0.1279,
+              "mean_iou": 0.3825,
+              "class_accuracy_on_matched": 0.9304,
+              "mota": -0.0923,
+              "id_switches": 0,
+              "gt_tracks": 15,
+              "tracks_detected": 6,
+              "pred_tracks": 8
+            },
+            "moving": {
+              "gt_boxes": 1972,
+              "tp": 158,
+              "fp": 328,
+              "fn": 1814,
+              "precision": 0.3251,
+              "recall": 0.0801,
+              "f1": 0.1286,
+              "mean_iou": 0.3825,
+              "class_accuracy": 0.9304,
+              "id_switches": 0,
+              "gt_tracks": 15,
+              "tracks_detected": 6,
+              "track_recall": 0.4,
+              "center_hit_recall": 0.0969
+            },
+            "stationary": {
+              "gt_boxes": 0,
+              "tp": 0,
+              "fp": 12,
+              "fn": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "mean_iou": 0.0,
+              "class_accuracy": 0.0,
+              "id_switches": 0,
+              "gt_tracks": 0,
+              "tracks_detected": 0,
+              "track_recall": 0.0,
+              "center_hit_recall": 0.0
+            },
+            "occluded": {
+              "gt_occluded_boxes": 0,
+              "tp_occluded": 0,
+              "occlusion_recall": null,
+              "mean_iou": 0.0
+            },
+            "per_class": {
+              "Pedestrian": {
+                "gt_boxes": 1116,
+                "pred_boxes": 87,
+                "loc_recall": 0.0018,
+                "cls_precision": 0.0,
+                "cls_recall": 0.0,
+                "mean_iou": 0.388
+              },
+              "Biker": {
+                "gt_boxes": 856,
+                "pred_boxes": 411,
+                "loc_recall": 0.1822,
+                "cls_precision": 0.3577,
+                "cls_recall": 0.1717,
+                "mean_iou": 0.3824
+              }
+            }
+          }
+        },
+        "nexus/video5": {
+          "run": {
+            "video_source": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\SDD\\videos\\nexus\\video5\\video.mov",
+            "mode": "sharp_diff",
+            "input_domain": "sharp_diff",
+            "kernel_mode": "compat",
+            "abruptness_alpha": 0.25,
+            "annotations_path": "progetti\\sdd_video_annotator\\results\\data_scaling_1fps\\eval_M1_1fps_5vid_W800_nexus_video5\\annotations.txt",
+            "annotated_video_path": null,
+            "video_writer_backend": null,
+            "frames_processed": 35,
+            "frame_range": [
+              500,
+              670
+            ],
+            "total_proposals": 785,
+            "avg_proposals_per_frame": 22.43,
+            "total_detections": 108,
+            "annotation_rows": 204,
+            "tracks_total": 4,
+            "tracks_moving": 3,
+            "tracks_stationary": 1,
+            "elapsed_sec": 22.082,
+            "inference_elapsed_sec": 22.08,
+            "ms_per_processed_frame": 630.86,
+            "syn2pre_ticks_run": 27969,
+            "syn2pre_audit": {
+              "ticks": 123936,
+              "audit": {
+                "execute": 123398,
+                "regulation": 538
+              },
+              "instructions": {
+                "vb.sobel_x": {
+                  "witnesses": 2,
+                  "minus_dim": 9,
+                  "plus_dim": 1,
+                  "lf3_active": false
+                },
+                "vb.sobel_y": {
+                  "witnesses": 2,
+                  "minus_dim": 9,
+                  "plus_dim": 1,
+                  "lf3_active": false
+                },
+                "vb.laplacian": {
+                  "witnesses": 2,
+                  "minus_dim": 9,
+                  "plus_dim": 1,
+                  "lf3_active": false
+                },
+                "vb.patch_bank": {
+                  "witnesses": 8,
+                  "minus_dim": 48,
+                  "plus_dim": 8,
+                  "lf3_active": false
+                },
+                "visual_detector": {
+                  "witnesses": 798,
+                  "minus_dim": 40,
+                  "plus_dim": 11,
+                  "lf3_active": false
+                },
+                "objectness_gate": {
+                  "witnesses": 700,
+                  "minus_dim": 44,
+                  "plus_dim": 2,
+                  "lf3_active": false
+                },
+                "objectness_pos_manifold": {
+                  "witnesses": 294,
+                  "minus_dim": 44,
+                  "plus_dim": 1,
+                  "lf3_active": false
+                },
+                "kinematic_tracker": {
+                  "witnesses": 583,
+                  "minus_dim": 38,
+                  "plus_dim": 7,
+                  "lf3_active": false
+                }
+              }
+            },
+            "forbidden_neural_modules": []
+          },
+          "evaluation": {
+            "iou_threshold": 0.3,
+            "frames_evaluated": 171,
+            "overall": {
+              "gt_boxes": 4818,
+              "pred_boxes": 204,
+              "tp": 200,
+              "fp": 4,
+              "fn": 4618,
+              "precision": 0.9804,
+              "recall": 0.0415,
+              "center_hit_recall": 0.0419,
+              "f1": 0.0796,
+              "mean_iou": 0.4986,
+              "class_accuracy_on_matched": 0.785,
+              "mota": 0.0407,
+              "id_switches": 0,
+              "gt_tracks": 30,
+              "tracks_detected": 4,
+              "pred_tracks": 4
+            },
+            "moving": {
+              "gt_boxes": 4612,
+              "tp": 200,
+              "fp": 4,
+              "fn": 4412,
+              "precision": 0.9804,
+              "recall": 0.0434,
+              "f1": 0.0831,
+              "mean_iou": 0.4986,
+              "class_accuracy": 0.785,
+              "id_switches": 0,
+              "gt_tracks": 28,
+              "tracks_detected": 4,
+              "track_recall": 0.1429,
+              "center_hit_recall": 0.0438
+            },
+            "stationary": {
+              "gt_boxes": 206,
+              "tp": 0,
+              "fp": 0,
+              "fn": 206,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "mean_iou": 0.0,
+              "class_accuracy": 0.0,
+              "id_switches": 0,
+              "gt_tracks": 2,
+              "tracks_detected": 0,
+              "track_recall": 0.0,
+              "center_hit_recall": 0.0
+            },
+            "occluded": {
+              "gt_occluded_boxes": 0,
+              "tp_occluded": 0,
+              "occlusion_recall": null,
+              "mean_iou": 0.0
+            },
+            "per_class": {
+              "Pedestrian": {
+                "gt_boxes": 1713,
+                "pred_boxes": 157,
+                "loc_recall": 0.1168,
+                "cls_precision": 1.0,
+                "cls_recall": 0.0917,
+                "mean_iou": 0.4986
+              },
+              "Biker": {
+                "gt_boxes": 27,
+                "pred_boxes": 47,
+                "loc_recall": 0.0,
+                "cls_precision": 0.0,
+                "cls_recall": 0.0,
+                "mean_iou": 0.0
+              },
+              "Car": {
+                "gt_boxes": 3078,
+                "pred_boxes": 0,
+                "loc_recall": 0.0,
+                "cls_precision": 0.0,
+                "cls_recall": 0.0,
+                "mean_iou": 0.0
+              }
+            }
+          }
+        },
+        "quad/video2_chunk128": {
+          "run": {
+            "video_source": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\SDD\\videos\\quad\\video2\\video.mov",
+            "scan_mode": "chunk_sharp",
+            "chunk_sizes": [
+              128
+            ],
+            "overlap_frac": 0.25,
+            "total_chunks_per_frame": 231,
+            "avg_active_chunks_per_frame": 146.08,
+            "preprocess_method": "raw_rgb",
+            "test_color_perturbation": "none",
+            "parallel_backend": "process",
+            "n_workers": 8,
+            "pool_startup_sec": 0.0,
+            "input_domain": "sharp_diff",
+            "kernel_mode": "compat",
+            "annotations_path": "progetti\\sdd_video_annotator\\results\\data_scaling_1fps\\eval_M1_1fps_5vid_W800_quad_chunk128\\annotations.txt",
+            "annotated_video_path": null,
+            "video_writer_backend": null,
+            "frames_processed": 25,
+            "frame_range": [
+              0,
+              120
+            ],
+            "total_proposals": 5533,
+            "total_raw_chunk_dets": 359,
+            "total_stitched_groups": 49,
+            "total_final_dets": 195,
+            "annotation_rows": 564,
+            "tracks_total": 19,
+            "tracks_moving": 14,
+            "tracks_stationary": 5,
+            "elapsed_sec": 21.416,
+            "inference_elapsed_sec": 21.226,
+            "ms_per_processed_frame": 849.06,
+            "syn2pre_ticks_run": 185609,
+            "syn2pre_audit": {
+              "ticks": 309545,
+              "audit": {
+                "execute": 308675,
+                "regulation": 870
+              },
+              "instructions": {
+                "vb.sobel_x": {
+                  "witnesses": 2,
+                  "minus_dim": 9,
+                  "plus_dim": 1,
+                  "lf3_active": false
+                },
+                "vb.sobel_y": {
+                  "witnesses": 2,
+                  "minus_dim": 9,
+                  "plus_dim": 1,
+                  "lf3_active": false
+                },
+                "vb.laplacian": {
+                  "witnesses": 2,
+                  "minus_dim": 9,
+                  "plus_dim": 1,
+                  "lf3_active": false
+                },
+                "vb.patch_bank": {
+                  "witnesses": 8,
+                  "minus_dim": 48,
+                  "plus_dim": 8,
+                  "lf3_active": false
+                },
+                "visual_detector": {
+                  "witnesses": 798,
+                  "minus_dim": 40,
+                  "plus_dim": 11,
+                  "lf3_active": false
+                },
+                "objectness_gate": {
+                  "witnesses": 700,
+                  "minus_dim": 44,
+                  "plus_dim": 2,
+                  "lf3_active": false
+                },
+                "objectness_pos_manifold": {
+                  "witnesses": 294,
+                  "minus_dim": 44,
+                  "plus_dim": 1,
+                  "lf3_active": false
+                },
+                "kinematic_tracker": {
+                  "witnesses": 583,
+                  "minus_dim": 38,
+                  "plus_dim": 7,
+                  "lf3_active": false
+                }
+              }
+            },
+            "forbidden_neural_modules": []
+          },
+          "evaluation": {
+            "iou_threshold": 0.3,
+            "frames_evaluated": 121,
+            "overall": {
+              "gt_boxes": 1723,
+              "pred_boxes": 564,
+              "tp": 159,
+              "fp": 405,
+              "fn": 1564,
+              "precision": 0.2819,
+              "recall": 0.0923,
+              "center_hit_recall": 0.1021,
+              "f1": 0.139,
+              "mean_iou": 0.5177,
+              "class_accuracy_on_matched": 0.956,
+              "mota": -0.1445,
+              "id_switches": 3,
+              "gt_tracks": 17,
+              "tracks_detected": 7,
+              "pred_tracks": 19
+            },
+            "moving": {
+              "gt_boxes": 846,
+              "tp": 159,
+              "fp": 402,
+              "fn": 687,
+              "precision": 0.2834,
+              "recall": 0.1879,
+              "f1": 0.226,
+              "mean_iou": 0.5177,
+              "class_accuracy": 0.956,
+              "id_switches": 3,
+              "gt_tracks": 9,
+              "tracks_detected": 7,
+              "track_recall": 0.7778,
+              "center_hit_recall": 0.208
+            },
+            "stationary": {
+              "gt_boxes": 877,
+              "tp": 0,
+              "fp": 3,
+              "fn": 877,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "mean_iou": 0.0,
+              "class_accuracy": 0.0,
+              "id_switches": 0,
+              "gt_tracks": 8,
+              "tracks_detected": 0,
+              "track_recall": 0.0,
+              "center_hit_recall": 0.0
+            },
+            "occluded": {
+              "gt_occluded_boxes": 0,
+              "tp_occluded": 0,
+              "occlusion_recall": null,
+              "mean_iou": 0.0
+            },
+            "per_class": {
+              "Pedestrian": {
+                "gt_boxes": 1723,
+                "pred_boxes": 390,
+                "loc_recall": 0.0923,
+                "cls_precision": 0.3897,
+                "cls_recall": 0.0882,
+                "mean_iou": 0.5177
+              },
+              "Biker": {
+                "gt_boxes": 0,
+                "pred_boxes": 152,
+                "loc_recall": 0.0,
+                "cls_precision": 0.0,
+                "cls_recall": 0.0,
+                "mean_iou": 0.0
+              },
+              "Skater": {
+                "gt_boxes": 0,
+                "pred_boxes": 21,
+                "loc_recall": 0.0,
+                "cls_precision": 0.0,
+                "cls_recall": 0.0,
+                "mean_iou": 0.0
+              },
+              "Car": {
+                "gt_boxes": 0,
+                "pred_boxes": 1,
+                "loc_recall": 0.0,
+                "cls_precision": 0.0,
+                "cls_recall": 0.0,
+                "mean_iou": 0.0
+              }
+            }
+          }
+        }
+      }
+    },
+    "M2_1fps_20vid_W800": {
+      "n_videos": 20,
+      "raw_samples_pool": 137994,
+      "visual_witnesses": 798,
+      "gate_witnesses": 700,
+      "consolidate_elapsed_sec": 14.62,
+      "crop_eval": {
+        "n_samples": 1115,
+        "n_pos": 842,
+        "n_neg": 273,
+        "vis_auroc": 0.7084,
+        "gate_auroc": 0.6488,
+        "ood_energy_auroc": 0.5128,
+        "vis_f1": 0.8172,
+        "vis_prec": 0.848,
+        "vis_rec": 0.7886,
+        "gate_f1": 0.7946,
+        "gate_prec": 0.816,
+        "gate_rec": 0.7743,
+        "cls_acc": 0.3931,
+        "cls_macro_f1": 0.3349,
+        "iou_before_refine": 0.31,
+        "iou_after_refine": 0.3392,
+        "ms_per_crop": 6.37
+      },
+      "video_eval": {
+        "little/video0": {
+          "run": {
+            "video_source": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\SDD\\videos\\little\\video0\\video.mov",
+            "mode": "sharp_diff",
+            "input_domain": "sharp_diff",
+            "kernel_mode": "compat",
+            "abruptness_alpha": 0.25,
+            "annotations_path": "progetti\\sdd_video_annotator\\results\\data_scaling_1fps\\eval_M2_1fps_20vid_W800_little_video0\\annotations.txt",
+            "annotated_video_path": null,
+            "video_writer_backend": null,
+            "frames_processed": 35,
+            "frame_range": [
+              0,
+              170
+            ],
+            "total_proposals": 577,
+            "avg_proposals_per_frame": 16.49,
+            "total_detections": 366,
+            "annotation_rows": 1326,
+            "tracks_total": 16,
+            "tracks_moving": 16,
+            "tracks_stationary": 0,
+            "elapsed_sec": 24.018,
+            "inference_elapsed_sec": 24.016,
+            "ms_per_processed_frame": 686.17,
+            "syn2pre_ticks_run": 21938,
+            "syn2pre_audit": {
+              "ticks": 112768,
+              "audit": {
+                "execute": 112092,
+                "regulation": 676
+              },
+              "instructions": {
+                "vb.sobel_x": {
+                  "witnesses": 2,
+                  "minus_dim": 9,
+                  "plus_dim": 1,
+                  "lf3_active": false
+                },
+                "vb.sobel_y": {
+                  "witnesses": 2,
+                  "minus_dim": 9,
+                  "plus_dim": 1,
+                  "lf3_active": false
+                },
+                "vb.laplacian": {
+                  "witnesses": 2,
+                  "minus_dim": 9,
+                  "plus_dim": 1,
+                  "lf3_active": false
+                },
+                "vb.patch_bank": {
+                  "witnesses": 8,
+                  "minus_dim": 48,
+                  "plus_dim": 8,
+                  "lf3_active": false
+                },
+                "visual_detector": {
+                  "witnesses": 798,
+                  "minus_dim": 40,
+                  "plus_dim": 11,
+                  "lf3_active": false
+                },
+                "objectness_gate": {
+                  "witnesses": 700,
+                  "minus_dim": 44,
+                  "plus_dim": 2,
+                  "lf3_active": false
+                },
+                "objectness_pos_manifold": {
+                  "witnesses": 294,
+                  "minus_dim": 44,
+                  "plus_dim": 1,
+                  "lf3_active": false
+                },
+                "kinematic_tracker": {
+                  "witnesses": 754,
+                  "minus_dim": 38,
+                  "plus_dim": 7,
+                  "lf3_active": false
+                }
+              }
+            },
+            "forbidden_neural_modules": []
+          },
+          "evaluation": {
+            "iou_threshold": 0.3,
+            "frames_evaluated": 171,
+            "overall": {
+              "gt_boxes": 1972,
+              "pred_boxes": 1326,
+              "tp": 481,
+              "fp": 845,
+              "fn": 1491,
+              "precision": 0.3627,
+              "recall": 0.2439,
+              "center_hit_recall": 0.2297,
+              "f1": 0.2917,
+              "mean_iou": 0.3608,
+              "class_accuracy_on_matched": 0.5447,
+              "mota": -0.1871,
+              "id_switches": 5,
+              "gt_tracks": 15,
+              "tracks_detected": 10,
+              "pred_tracks": 16
+            },
+            "moving": {
+              "gt_boxes": 1972,
+              "tp": 481,
+              "fp": 845,
+              "fn": 1491,
+              "precision": 0.3627,
+              "recall": 0.2439,
+              "f1": 0.2917,
+              "mean_iou": 0.3608,
+              "class_accuracy": 0.5447,
+              "id_switches": 5,
+              "gt_tracks": 15,
+              "tracks_detected": 10,
+              "track_recall": 0.6667,
+              "center_hit_recall": 0.2297
+            },
+            "stationary": {
+              "gt_boxes": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "mean_iou": 0.0,
+              "class_accuracy": 0.0,
+              "id_switches": 0,
+              "gt_tracks": 0,
+              "tracks_detected": 0,
+              "track_recall": 0.0,
+              "center_hit_recall": 0.0
+            },
+            "occluded": {
+              "gt_occluded_boxes": 0,
+              "tp_occluded": 0,
+              "occlusion_recall": null,
+              "mean_iou": 0.0
+            },
+            "per_class": {
+              "Pedestrian": {
+                "gt_boxes": 1116,
+                "pred_boxes": 153,
+                "loc_recall": 0.1102,
+                "cls_precision": 0.0784,
+                "cls_recall": 0.0108,
+                "mean_iou": 0.369
+              },
+              "Biker": {
+                "gt_boxes": 856,
+                "pred_boxes": 783,
+                "loc_recall": 0.4182,
+                "cls_precision": 0.3193,
+                "cls_recall": 0.2921,
+                "mean_iou": 0.3579
+              },
+              "Cart": {
+                "gt_boxes": 0,
+                "pred_boxes": 390,
+                "loc_recall": 0.0,
+                "cls_precision": 0.0,
+                "cls_recall": 0.0,
+                "mean_iou": 0.0
+              }
+            }
+          }
+        },
+        "nexus/video5": {
+          "run": {
+            "video_source": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\SDD\\videos\\nexus\\video5\\video.mov",
+            "mode": "sharp_diff",
+            "input_domain": "sharp_diff",
+            "kernel_mode": "compat",
+            "abruptness_alpha": 0.25,
+            "annotations_path": "progetti\\sdd_video_annotator\\results\\data_scaling_1fps\\eval_M2_1fps_20vid_W800_nexus_video5\\annotations.txt",
+            "annotated_video_path": null,
+            "video_writer_backend": null,
+            "frames_processed": 35,
+            "frame_range": [
+              500,
+              670
+            ],
+            "total_proposals": 785,
+            "avg_proposals_per_frame": 22.43,
+            "total_detections": 100,
+            "annotation_rows": 223,
+            "tracks_total": 3,
+            "tracks_moving": 3,
+            "tracks_stationary": 0,
+            "elapsed_sec": 21.282,
+            "inference_elapsed_sec": 21.279,
+            "ms_per_processed_frame": 607.98,
+            "syn2pre_ticks_run": 27947,
+            "syn2pre_audit": {
+              "ticks": 140715,
+              "audit": {
+                "execute": 139858,
+                "regulation": 857
+              },
+              "instructions": {
+                "vb.sobel_x": {
+                  "witnesses": 2,
+                  "minus_dim": 9,
+                  "plus_dim": 1,
+                  "lf3_active": false
+                },
+                "vb.sobel_y": {
+                  "witnesses": 2,
+                  "minus_dim": 9,
+                  "plus_dim": 1,
+                  "lf3_active": false
+                },
+                "vb.laplacian": {
+                  "witnesses": 2,
+                  "minus_dim": 9,
+                  "plus_dim": 1,
+                  "lf3_active": false
+                },
+                "vb.patch_bank": {
+                  "witnesses": 8,
+                  "minus_dim": 48,
+                  "plus_dim": 8,
+                  "lf3_active": false
+                },
+                "visual_detector": {
+                  "witnesses": 798,
+                  "minus_dim": 40,
+                  "plus_dim": 11,
+                  "lf3_active": false
+                },
+                "objectness_gate": {
+                  "witnesses": 700,
+                  "minus_dim": 44,
+                  "plus_dim": 2,
+                  "lf3_active": false
+                },
+                "objectness_pos_manifold": {
+                  "witnesses": 294,
+                  "minus_dim": 44,
+                  "plus_dim": 1,
+                  "lf3_active": false
+                },
+                "kinematic_tracker": {
+                  "witnesses": 754,
+                  "minus_dim": 38,
+                  "plus_dim": 7,
+                  "lf3_active": false
+                }
+              }
+            },
+            "forbidden_neural_modules": []
+          },
+          "evaluation": {
+            "iou_threshold": 0.3,
+            "frames_evaluated": 171,
+            "overall": {
+              "gt_boxes": 4818,
+              "pred_boxes": 223,
+              "tp": 210,
+              "fp": 13,
+              "fn": 4608,
+              "precision": 0.9417,
+              "recall": 0.0436,
+              "center_hit_recall": 0.0455,
+              "f1": 0.0833,
+              "mean_iou": 0.486,
+              "class_accuracy_on_matched": 1.0,
+              "mota": 0.0409,
+              "id_switches": 0,
+              "gt_tracks": 30,
+              "tracks_detected": 4,
+              "pred_tracks": 3
+            },
+            "moving": {
+              "gt_boxes": 4612,
+              "tp": 210,
+              "fp": 13,
+              "fn": 4402,
+              "precision": 0.9417,
+              "recall": 0.0455,
+              "f1": 0.0869,
+              "mean_iou": 0.486,
+              "class_accuracy": 1.0,
+              "id_switches": 0,
+              "gt_tracks": 28,
+              "tracks_detected": 4,
+              "track_recall": 0.1429,
+              "center_hit_recall": 0.0475
+            },
+            "stationary": {
+              "gt_boxes": 206,
+              "tp": 0,
+              "fp": 0,
+              "fn": 206,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "mean_iou": 0.0,
+              "class_accuracy": 0.0,
+              "id_switches": 0,
+              "gt_tracks": 2,
+              "tracks_detected": 0,
+              "track_recall": 0.0,
+              "center_hit_recall": 0.0
+            },
+            "occluded": {
+              "gt_occluded_boxes": 0,
+              "tp_occluded": 0,
+              "occlusion_recall": null,
+              "mean_iou": 0.0
+            },
+            "per_class": {
+              "Pedestrian": {
+                "gt_boxes": 1713,
+                "pred_boxes": 202,
+                "loc_recall": 0.1121,
+                "cls_precision": 0.9505,
+                "cls_recall": 0.1121,
+                "mean_iou": 0.4959
+              },
+              "Biker": {
+                "gt_boxes": 27,
+                "pred_boxes": 21,
+                "loc_recall": 0.6667,
+                "cls_precision": 0.8571,
+                "cls_recall": 0.6667,
+                "mean_iou": 0.3798
+              },
+              "Car": {
+                "gt_boxes": 3078,
+                "pred_boxes": 0,
+                "loc_recall": 0.0,
+                "cls_precision": 0.0,
+                "cls_recall": 0.0,
+                "mean_iou": 0.0
+              }
+            }
+          }
+        },
+        "quad/video2_chunk128": {
+          "run": {
+            "video_source": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\SDD\\videos\\quad\\video2\\video.mov",
+            "scan_mode": "chunk_sharp",
+            "chunk_sizes": [
+              128
+            ],
+            "overlap_frac": 0.25,
+            "total_chunks_per_frame": 231,
+            "avg_active_chunks_per_frame": 146.08,
+            "preprocess_method": "raw_rgb",
+            "test_color_perturbation": "none",
+            "parallel_backend": "process",
+            "n_workers": 8,
+            "pool_startup_sec": 0.0,
+            "input_domain": "sharp_diff",
+            "kernel_mode": "compat",
+            "annotations_path": "progetti\\sdd_video_annotator\\results\\data_scaling_1fps\\eval_M2_1fps_20vid_W800_quad_chunk128\\annotations.txt",
+            "annotated_video_path": null,
+            "video_writer_backend": null,
+            "frames_processed": 25,
+            "frame_range": [
+              0,
+              120
+            ],
+            "total_proposals": 5533,
+            "total_raw_chunk_dets": 228,
+            "total_stitched_groups": 43,
+            "total_final_dets": 119,
+            "annotation_rows": 448,
+            "tracks_total": 8,
+            "tracks_moving": 7,
+            "tracks_stationary": 1,
+            "elapsed_sec": 20.361,
+            "inference_elapsed_sec": 20.167,
+            "ms_per_processed_frame": 806.7,
+            "syn2pre_ticks_run": 184785,
+            "syn2pre_audit": {
+              "ticks": 325500,
+              "audit": {
+                "execute": 324433,
+                "regulation": 1067
+              },
+              "instructions": {
+                "vb.sobel_x": {
+                  "witnesses": 2,
+                  "minus_dim": 9,
+                  "plus_dim": 1,
+                  "lf3_active": false
+                },
+                "vb.sobel_y": {
+                  "witnesses": 2,
+                  "minus_dim": 9,
+                  "plus_dim": 1,
+                  "lf3_active": false
+                },
+                "vb.laplacian": {
+                  "witnesses": 2,
+                  "minus_dim": 9,
+                  "plus_dim": 1,
+                  "lf3_active": false
+                },
+                "vb.patch_bank": {
+                  "witnesses": 8,
+                  "minus_dim": 48,
+                  "plus_dim": 8,
+                  "lf3_active": false
+                },
+                "visual_detector": {
+                  "witnesses": 798,
+                  "minus_dim": 40,
+                  "plus_dim": 11,
+                  "lf3_active": false
+                },
+                "objectness_gate": {
+                  "witnesses": 700,
+                  "minus_dim": 44,
+                  "plus_dim": 2,
+                  "lf3_active": false
+                },
+                "objectness_pos_manifold": {
+                  "witnesses": 294,
+                  "minus_dim": 44,
+                  "plus_dim": 1,
+                  "lf3_active": false
+                },
+                "kinematic_tracker": {
+                  "witnesses": 754,
+                  "minus_dim": 38,
+                  "plus_dim": 7,
+                  "lf3_active": false
+                }
+              }
+            },
+            "forbidden_neural_modules": []
+          },
+          "evaluation": {
+            "iou_threshold": 0.3,
+            "frames_evaluated": 121,
+            "overall": {
+              "gt_boxes": 1723,
+              "pred_boxes": 448,
+              "tp": 245,
+              "fp": 203,
+              "fn": 1478,
+              "precision": 0.5469,
+              "recall": 0.1422,
+              "center_hit_recall": 0.1463,
+              "f1": 0.2257,
+              "mean_iou": 0.5742,
+              "class_accuracy_on_matched": 0.8653,
+              "mota": 0.0238,
+              "id_switches": 1,
+              "gt_tracks": 17,
+              "tracks_detected": 6,
+              "pred_tracks": 8
+            },
+            "moving": {
+              "gt_boxes": 846,
+              "tp": 245,
+              "fp": 203,
+              "fn": 601,
+              "precision": 0.5469,
+              "recall": 0.2896,
+              "f1": 0.3787,
+              "mean_iou": 0.5742,
+              "class_accuracy": 0.8653,
+              "id_switches": 1,
+              "gt_tracks": 9,
+              "tracks_detected": 6,
+              "track_recall": 0.6667,
+              "center_hit_recall": 0.2979
+            },
+            "stationary": {
+              "gt_boxes": 877,
+              "tp": 0,
+              "fp": 0,
+              "fn": 877,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "mean_iou": 0.0,
+              "class_accuracy": 0.0,
+              "id_switches": 0,
+              "gt_tracks": 8,
+              "tracks_detected": 0,
+              "track_recall": 0.0,
+              "center_hit_recall": 0.0
+            },
+            "occluded": {
+              "gt_occluded_boxes": 0,
+              "tp_occluded": 0,
+              "occlusion_recall": null,
+              "mean_iou": 0.0
+            },
+            "per_class": {
+              "Pedestrian": {
+                "gt_boxes": 1723,
+                "pred_boxes": 380,
+                "loc_recall": 0.1422,
+                "cls_precision": 0.5579,
+                "cls_recall": 0.123,
+                "mean_iou": 0.5742
+              },
+              "Biker": {
+                "gt_boxes": 0,
+                "pred_boxes": 68,
+                "loc_recall": 0.0,
+                "cls_precision": 0.0,
+                "cls_recall": 0.0,
+                "mean_iou": 0.0
+              }
+            }
+          }
+        }
+      }
+    },
+    "M3_1fps_45vid_W800": {
+      "n_videos": 45,
+      "raw_samples_pool": 286141,
+      "visual_witnesses": 798,
+      "gate_witnesses": 700,
+      "consolidate_elapsed_sec": 21.01,
+      "crop_eval": {
+        "n_samples": 1115,
+        "n_pos": 842,
+        "n_neg": 273,
+        "vis_auroc": 0.724,
+        "gate_auroc": 0.6623,
+        "ood_energy_auroc": 0.5034,
+        "vis_f1": 0.8204,
+        "vis_prec": 0.8508,
+        "vis_rec": 0.7922,
+        "gate_f1": 0.8291,
+        "gate_prec": 0.82,
+        "gate_rec": 0.8385,
+        "cls_acc": 0.348,
+        "cls_macro_f1": 0.3293,
+        "iou_before_refine": 0.31,
+        "iou_after_refine": 0.341,
+        "ms_per_crop": 6.23
+      },
+      "video_eval": {
+        "little/video0": {
+          "run": {
+            "video_source": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\SDD\\videos\\little\\video0\\video.mov",
+            "mode": "sharp_diff",
+            "input_domain": "sharp_diff",
+            "kernel_mode": "compat",
+            "abruptness_alpha": 0.25,
+            "annotations_path": "progetti\\sdd_video_annotator\\results\\data_scaling_1fps\\eval_M3_1fps_45vid_W800_little_video0\\annotations.txt",
+            "annotated_video_path": null,
+            "video_writer_backend": null,
+            "frames_processed": 35,
+            "frame_range": [
+              0,
+              170
+            ],
+            "total_proposals": 577,
+            "avg_proposals_per_frame": 16.49,
+            "total_detections": 414,
+            "annotation_rows": 1552,
+            "tracks_total": 17,
+            "tracks_moving": 16,
+            "tracks_stationary": 1,
+            "elapsed_sec": 24.179,
+            "inference_elapsed_sec": 24.176,
+            "ms_per_processed_frame": 690.75,
+            "syn2pre_ticks_run": 22172,
+            "syn2pre_audit": {
+              "ticks": 127009,
+              "audit": {
+                "execute": 126238,
+                "regulation": 771
+              },
+              "instructions": {
+                "vb.sobel_x": {
+                  "witnesses": 2,
+                  "minus_dim": 9,
+                  "plus_dim": 1,
+                  "lf3_active": false
+                },
+                "vb.sobel_y": {
+                  "witnesses": 2,
+                  "minus_dim": 9,
+                  "plus_dim": 1,
+                  "lf3_active": false
+                },
+                "vb.laplacian": {
+                  "witnesses": 2,
+                  "minus_dim": 9,
+                  "plus_dim": 1,
+                  "lf3_active": false
+                },
+                "vb.patch_bank": {
+                  "witnesses": 8,
+                  "minus_dim": 48,
+                  "plus_dim": 8,
+                  "lf3_active": false
+                },
+                "visual_detector": {
+                  "witnesses": 798,
+                  "minus_dim": 40,
+                  "plus_dim": 11,
+                  "lf3_active": false
+                },
+                "objectness_gate": {
+                  "witnesses": 700,
+                  "minus_dim": 44,
+                  "plus_dim": 2,
+                  "lf3_active": false
+                },
+                "objectness_pos_manifold": {
+                  "witnesses": 294,
+                  "minus_dim": 44,
+                  "plus_dim": 1,
+                  "lf3_active": false
+                },
+                "kinematic_tracker": {
+                  "witnesses": 996,
+                  "minus_dim": 38,
+                  "plus_dim": 7,
+                  "lf3_active": false
+                }
+              }
+            },
+            "forbidden_neural_modules": []
+          },
+          "evaluation": {
+            "iou_threshold": 0.3,
+            "frames_evaluated": 171,
+            "overall": {
+              "gt_boxes": 1972,
+              "pred_boxes": 1552,
+              "tp": 551,
+              "fp": 1001,
+              "fn": 1421,
+              "precision": 0.355,
+              "recall": 0.2794,
+              "center_hit_recall": 0.3499,
+              "f1": 0.3127,
+              "mean_iou": 0.3602,
+              "class_accuracy_on_matched": 0.3521,
+              "mota": -0.2333,
+              "id_switches": 10,
+              "gt_tracks": 15,
+              "tracks_detected": 9,
+              "pred_tracks": 17
+            },
+            "moving": {
+              "gt_boxes": 1972,
+              "tp": 551,
+              "fp": 1001,
+              "fn": 1421,
+              "precision": 0.355,
+              "recall": 0.2794,
+              "f1": 0.3127,
+              "mean_iou": 0.3602,
+              "class_accuracy": 0.3521,
+              "id_switches": 10,
+              "gt_tracks": 15,
+              "tracks_detected": 9,
+              "track_recall": 0.6,
+              "center_hit_recall": 0.3499
+            },
+            "stationary": {
+              "gt_boxes": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "mean_iou": 0.0,
+              "class_accuracy": 0.0,
+              "id_switches": 0,
+              "gt_tracks": 0,
+              "tracks_detected": 0,
+              "track_recall": 0.0,
+              "center_hit_recall": 0.0
+            },
+            "occluded": {
+              "gt_occluded_boxes": 0,
+              "tp_occluded": 0,
+              "occlusion_recall": null,
+              "mean_iou": 0.0
+            },
+            "per_class": {
+              "Pedestrian": {
+                "gt_boxes": 1116,
+                "pred_boxes": 63,
+                "loc_recall": 0.1729,
+                "cls_precision": 0.0952,
+                "cls_recall": 0.0054,
+                "mean_iou": 0.3669
+              },
+              "Biker": {
+                "gt_boxes": 856,
+                "pred_boxes": 1114,
+                "loc_recall": 0.4182,
+                "cls_precision": 0.1688,
+                "cls_recall": 0.2196,
+                "mean_iou": 0.3566
+              },
+              "Skater": {
+                "gt_boxes": 0,
+                "pred_boxes": 223,
+                "loc_recall": 0.0,
+                "cls_precision": 0.0,
+                "cls_recall": 0.0,
+                "mean_iou": 0.0
+              },
+              "Cart": {
+                "gt_boxes": 0,
+                "pred_boxes": 41,
+                "loc_recall": 0.0,
+                "cls_precision": 0.0,
+                "cls_recall": 0.0,
+                "mean_iou": 0.0
+              },
+              "Car": {
+                "gt_boxes": 0,
+                "pred_boxes": 111,
+                "loc_recall": 0.0,
+                "cls_precision": 0.0,
+                "cls_recall": 0.0,
+                "mean_iou": 0.0
+              }
+            }
+          }
+        },
+        "nexus/video5": {
+          "run": {
+            "video_source": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\SDD\\videos\\nexus\\video5\\video.mov",
+            "mode": "sharp_diff",
+            "input_domain": "sharp_diff",
+            "kernel_mode": "compat",
+            "abruptness_alpha": 0.25,
+            "annotations_path": "progetti\\sdd_video_annotator\\results\\data_scaling_1fps\\eval_M3_1fps_45vid_W800_nexus_video5\\annotations.txt",
+            "annotated_video_path": null,
+            "video_writer_backend": null,
+            "frames_processed": 35,
+            "frame_range": [
+              500,
+              670
+            ],
+            "total_proposals": 785,
+            "avg_proposals_per_frame": 22.43,
+            "total_detections": 119,
+            "annotation_rows": 421,
+            "tracks_total": 6,
+            "tracks_moving": 6,
+            "tracks_stationary": 0,
+            "elapsed_sec": 20.897,
+            "inference_elapsed_sec": 20.894,
+            "ms_per_processed_frame": 596.98,
+            "syn2pre_ticks_run": 28039,
+            "syn2pre_audit": {
+              "ticks": 155048,
+              "audit": {
+                "execute": 154057,
+                "regulation": 991
+              },
+              "instructions": {
+                "vb.sobel_x": {
+                  "witnesses": 2,
+                  "minus_dim": 9,
+                  "plus_dim": 1,
+                  "lf3_active": false
+                },
+                "vb.sobel_y": {
+                  "witnesses": 2,
+                  "minus_dim": 9,
+                  "plus_dim": 1,
+                  "lf3_active": false
+                },
+                "vb.laplacian": {
+                  "witnesses": 2,
+                  "minus_dim": 9,
+                  "plus_dim": 1,
+                  "lf3_active": false
+                },
+                "vb.patch_bank": {
+                  "witnesses": 8,
+                  "minus_dim": 48,
+                  "plus_dim": 8,
+                  "lf3_active": false
+                },
+                "visual_detector": {
+                  "witnesses": 798,
+                  "minus_dim": 40,
+                  "plus_dim": 11,
+                  "lf3_active": false
+                },
+                "objectness_gate": {
+                  "witnesses": 700,
+                  "minus_dim": 44,
+                  "plus_dim": 2,
+                  "lf3_active": false
+                },
+                "objectness_pos_manifold": {
+                  "witnesses": 294,
+                  "minus_dim": 44,
+                  "plus_dim": 1,
+                  "lf3_active": false
+                },
+                "kinematic_tracker": {
+                  "witnesses": 996,
+                  "minus_dim": 38,
+                  "plus_dim": 7,
+                  "lf3_active": false
+                }
+              }
+            },
+            "forbidden_neural_modules": []
+          },
+          "evaluation": {
+            "iou_threshold": 0.3,
+            "frames_evaluated": 171,
+            "overall": {
+              "gt_boxes": 4818,
+              "pred_boxes": 421,
+              "tp": 421,
+              "fp": 0,
+              "fn": 4397,
+              "precision": 1.0,
+              "recall": 0.0874,
+              "center_hit_recall": 0.0874,
+              "f1": 0.1607,
+              "mean_iou": 0.4808,
+              "class_accuracy_on_matched": 0.9382,
+              "mota": 0.087,
+              "id_switches": 2,
+              "gt_tracks": 30,
+              "tracks_detected": 4,
+              "pred_tracks": 6
+            },
+            "moving": {
+              "gt_boxes": 4612,
+              "tp": 421,
+              "fp": 0,
+              "fn": 4191,
+              "precision": 1.0,
+              "recall": 0.0913,
+              "f1": 0.1673,
+              "mean_iou": 0.4808,
+              "class_accuracy": 0.9382,
+              "id_switches": 2,
+              "gt_tracks": 28,
+              "tracks_detected": 4,
+              "track_recall": 0.1429,
+              "center_hit_recall": 0.0913
+            },
+            "stationary": {
+              "gt_boxes": 206,
+              "tp": 0,
+              "fp": 0,
+              "fn": 206,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "mean_iou": 0.0,
+              "class_accuracy": 0.0,
+              "id_switches": 0,
+              "gt_tracks": 2,
+              "tracks_detected": 0,
+              "track_recall": 0.0,
+              "center_hit_recall": 0.0
+            },
+            "occluded": {
+              "gt_occluded_boxes": 0,
+              "tp_occluded": 0,
+              "occlusion_recall": null,
+              "mean_iou": 0.0
+            },
+            "per_class": {
+              "Pedestrian": {
+                "gt_boxes": 1713,
+                "pred_boxes": 395,
+                "loc_recall": 0.2458,
+                "cls_precision": 1.0,
+                "cls_recall": 0.2306,
+                "mean_iou": 0.4808
+              },
+              "Biker": {
+                "gt_boxes": 27,
+                "pred_boxes": 0,
+                "loc_recall": 0.0,
+                "cls_precision": 0.0,
+                "cls_recall": 0.0,
+                "mean_iou": 0.0
+              },
+              "Skater": {
+                "gt_boxes": 0,
+                "pred_boxes": 26,
+                "loc_recall": 0.0,
+                "cls_precision": 0.0,
+                "cls_recall": 0.0,
+                "mean_iou": 0.0
+              },
+              "Car": {
+                "gt_boxes": 3078,
+                "pred_boxes": 0,
+                "loc_recall": 0.0,
+                "cls_precision": 0.0,
+                "cls_recall": 0.0,
+                "mean_iou": 0.0
+              }
+            }
+          }
+        },
+        "quad/video2_chunk128": {
+          "run": {
+            "video_source": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\SDD\\videos\\quad\\video2\\video.mov",
+            "scan_mode": "chunk_sharp",
+            "chunk_sizes": [
+              128
+            ],
+            "overlap_frac": 0.25,
+            "total_chunks_per_frame": 231,
+            "avg_active_chunks_per_frame": 146.08,
+            "preprocess_method": "raw_rgb",
+            "test_color_perturbation": "none",
+            "parallel_backend": "process",
+            "n_workers": 8,
+            "pool_startup_sec": 0.001,
+            "input_domain": "sharp_diff",
+            "kernel_mode": "compat",
+            "annotations_path": "progetti\\sdd_video_annotator\\results\\data_scaling_1fps\\eval_M3_1fps_45vid_W800_quad_chunk128\\annotations.txt",
+            "annotated_video_path": null,
+            "video_writer_backend": null,
+            "frames_processed": 25,
+            "frame_range": [
+              0,
+              120
+            ],
+            "total_proposals": 5533,
+            "total_raw_chunk_dets": 107,
+            "total_stitched_groups": 17,
+            "total_final_dets": 66,
+            "annotation_rows": 191,
+            "tracks_total": 6,
+            "tracks_moving": 4,
+            "tracks_stationary": 2,
+            "elapsed_sec": 20.022,
+            "inference_elapsed_sec": 19.826,
+            "ms_per_processed_frame": 793.03,
+            "syn2pre_ticks_run": 183428,
+            "syn2pre_audit": {
+              "ticks": 338476,
+              "audit": {
+                "execute": 337377,
+                "regulation": 1099
+              },
+              "instructions": {
+                "vb.sobel_x": {
+                  "witnesses": 2,
+                  "minus_dim": 9,
+                  "plus_dim": 1,
+                  "lf3_active": false
+                },
+                "vb.sobel_y": {
+                  "witnesses": 2,
+                  "minus_dim": 9,
+                  "plus_dim": 1,
+                  "lf3_active": false
+                },
+                "vb.laplacian": {
+                  "witnesses": 2,
+                  "minus_dim": 9,
+                  "plus_dim": 1,
+                  "lf3_active": false
+                },
+                "vb.patch_bank": {
+                  "witnesses": 8,
+                  "minus_dim": 48,
+                  "plus_dim": 8,
+                  "lf3_active": false
+                },
+                "visual_detector": {
+                  "witnesses": 798,
+                  "minus_dim": 40,
+                  "plus_dim": 11,
+                  "lf3_active": false
+                },
+                "objectness_gate": {
+                  "witnesses": 700,
+                  "minus_dim": 44,
+                  "plus_dim": 2,
+                  "lf3_active": false
+                },
+                "objectness_pos_manifold": {
+                  "witnesses": 294,
+                  "minus_dim": 44,
+                  "plus_dim": 1,
+                  "lf3_active": false
+                },
+                "kinematic_tracker": {
+                  "witnesses": 996,
+                  "minus_dim": 38,
+                  "plus_dim": 7,
+                  "lf3_active": false
+                }
+              }
+            },
+            "forbidden_neural_modules": []
+          },
+          "evaluation": {
+            "iou_threshold": 0.3,
+            "frames_evaluated": 121,
+            "overall": {
+              "gt_boxes": 1723,
+              "pred_boxes": 191,
+              "tp": 32,
+              "fp": 159,
+              "fn": 1691,
+              "precision": 0.1675,
+              "recall": 0.0186,
+              "center_hit_recall": 0.0226,
+              "f1": 0.0334,
+              "mean_iou": 0.3967,
+              "class_accuracy_on_matched": 0.0,
+              "mota": -0.0737,
+              "id_switches": 0,
+              "gt_tracks": 17,
+              "tracks_detected": 4,
+              "pred_tracks": 6
+            },
+            "moving": {
+              "gt_boxes": 846,
+              "tp": 32,
+              "fp": 158,
+              "fn": 814,
+              "precision": 0.1684,
+              "recall": 0.0378,
+              "f1": 0.0618,
+              "mean_iou": 0.3967,
+              "class_accuracy": 0.0,
+              "id_switches": 0,
+              "gt_tracks": 9,
+              "tracks_detected": 4,
+              "track_recall": 0.4444,
+              "center_hit_recall": 0.0461
+            },
+            "stationary": {
+              "gt_boxes": 877,
+              "tp": 0,
+              "fp": 1,
+              "fn": 877,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "mean_iou": 0.0,
+              "class_accuracy": 0.0,
+              "id_switches": 0,
+              "gt_tracks": 8,
+              "tracks_detected": 0,
+              "track_recall": 0.0,
+              "center_hit_recall": 0.0
+            },
+            "occluded": {
+              "gt_occluded_boxes": 0,
+              "tp_occluded": 0,
+              "occlusion_recall": null,
+              "mean_iou": 0.0
+            },
+            "per_class": {
+              "Pedestrian": {
+                "gt_boxes": 1723,
+                "pred_boxes": 116,
+                "loc_recall": 0.0186,
+                "cls_precision": 0.0,
+                "cls_recall": 0.0,
+                "mean_iou": 0.3967
+              },
+              "Skater": {
+                "gt_boxes": 0,
+                "pred_boxes": 22,
+                "loc_recall": 0.0,
+                "cls_precision": 0.0,
+                "cls_recall": 0.0,
+                "mean_iou": 0.0
+              },
+              "Cart": {
+                "gt_boxes": 0,
+                "pred_boxes": 53,
+                "loc_recall": 0.0,
+                "cls_precision": 0.0,
+                "cls_recall": 0.0,
+                "mean_iou": 0.0
+              }
+            }
+          }
+        }
+      }
+    },
+    "M4_1fps_45vid_W2000": {
+      "n_videos": 45,
+      "raw_samples_pool": 286141,
+      "visual_witnesses": 1998,
+      "gate_witnesses": 1200,
+      "consolidate_elapsed_sec": 27.41,
+      "crop_eval": {
+        "n_samples": 1115,
+        "n_pos": 842,
+        "n_neg": 273,
+        "vis_auroc": 0.7378,
+        "gate_auroc": 0.699,
+        "ood_energy_auroc": 0.5172,
+        "vis_f1": 0.8408,
+        "vis_prec": 0.8607,
+        "vis_rec": 0.8219,
+        "gate_f1": 0.8259,
+        "gate_prec": 0.8264,
+        "gate_rec": 0.8254,
+        "cls_acc": 0.3884,
+        "cls_macro_f1": 0.3559,
+        "iou_before_refine": 0.31,
+        "iou_after_refine": 0.3434,
+        "ms_per_crop": 6.92
+      },
+      "video_eval": {
+        "little/video0": {
+          "run": {
+            "video_source": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\SDD\\videos\\little\\video0\\video.mov",
+            "mode": "sharp_diff",
+            "input_domain": "sharp_diff",
+            "kernel_mode": "compat",
+            "abruptness_alpha": 0.25,
+            "annotations_path": "progetti\\sdd_video_annotator\\results\\data_scaling_1fps\\eval_M4_1fps_45vid_W2000_little_video0\\annotations.txt",
+            "annotated_video_path": null,
+            "video_writer_backend": null,
+            "frames_processed": 35,
+            "frame_range": [
+              0,
+              170
+            ],
+            "total_proposals": 577,
+            "avg_proposals_per_frame": 16.49,
+            "total_detections": 356,
+            "annotation_rows": 1449,
+            "tracks_total": 14,
+            "tracks_moving": 14,
+            "tracks_stationary": 0,
+            "elapsed_sec": 24.173,
+            "inference_elapsed_sec": 24.171,
+            "ms_per_processed_frame": 690.6,
+            "syn2pre_ticks_run": 21892,
+            "syn2pre_audit": {
+              "ticks": 132729,
+              "audit": {
+                "execute": 132067,
+                "regulation": 662
+              },
+              "instructions": {
+                "vb.sobel_x": {
+                  "witnesses": 2,
+                  "minus_dim": 9,
+                  "plus_dim": 1,
+                  "lf3_active": false
+                },
+                "vb.sobel_y": {
+                  "witnesses": 2,
+                  "minus_dim": 9,
+                  "plus_dim": 1,
+                  "lf3_active": false
+                },
+                "vb.laplacian": {
+                  "witnesses": 2,
+                  "minus_dim": 9,
+                  "plus_dim": 1,
+                  "lf3_active": false
+                },
+                "vb.patch_bank": {
+                  "witnesses": 8,
+                  "minus_dim": 48,
+                  "plus_dim": 8,
+                  "lf3_active": false
+                },
+                "visual_detector": {
+                  "witnesses": 1998,
+                  "minus_dim": 40,
+                  "plus_dim": 11,
+                  "lf3_active": false
+                },
+                "objectness_gate": {
+                  "witnesses": 1200,
+                  "minus_dim": 44,
+                  "plus_dim": 2,
+                  "lf3_active": false
+                },
+                "objectness_pos_manifold": {
+                  "witnesses": 504,
+                  "minus_dim": 44,
+                  "plus_dim": 1,
+                  "lf3_active": false
+                },
+                "kinematic_tracker": {
+                  "witnesses": 996,
+                  "minus_dim": 38,
+                  "plus_dim": 7,
+                  "lf3_active": false
+                }
+              }
+            },
+            "forbidden_neural_modules": []
+          },
+          "evaluation": {
+            "iou_threshold": 0.3,
+            "frames_evaluated": 171,
+            "overall": {
+              "gt_boxes": 1972,
+              "pred_boxes": 1449,
+              "tp": 529,
+              "fp": 920,
+              "fn": 1443,
+              "precision": 0.3651,
+              "recall": 0.2683,
+              "center_hit_recall": 0.3413,
+              "f1": 0.3093,
+              "mean_iou": 0.364,
+              "class_accuracy_on_matched": 0.6238,
+              "mota": -0.2003,
+              "id_switches": 4,
+              "gt_tracks": 15,
+              "tracks_detected": 9,
+              "pred_tracks": 14
+            },
+            "moving": {
+              "gt_boxes": 1972,
+              "tp": 529,
+              "fp": 920,
+              "fn": 1443,
+              "precision": 0.3651,
+              "recall": 0.2683,
+              "f1": 0.3093,
+              "mean_iou": 0.364,
+              "class_accuracy": 0.6238,
+              "id_switches": 4,
+              "gt_tracks": 15,
+              "tracks_detected": 9,
+              "track_recall": 0.6,
+              "center_hit_recall": 0.3413
+            },
+            "stationary": {
+              "gt_boxes": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "mean_iou": 0.0,
+              "class_accuracy": 0.0,
+              "id_switches": 0,
+              "gt_tracks": 0,
+              "tracks_detected": 0,
+              "track_recall": 0.0,
+              "center_hit_recall": 0.0
+            },
+            "occluded": {
+              "gt_occluded_boxes": 0,
+              "tp_occluded": 0,
+              "occlusion_recall": null,
+              "mean_iou": 0.0
+            },
+            "per_class": {
+              "Pedestrian": {
+                "gt_boxes": 1116,
+                "pred_boxes": 41,
+                "loc_recall": 0.138,
+                "cls_precision": 0.0,
+                "cls_recall": 0.0,
+                "mean_iou": 0.3585
+              },
+              "Biker": {
+                "gt_boxes": 856,
+                "pred_boxes": 1150,
+                "loc_recall": 0.4381,
+                "cls_precision": 0.287,
+                "cls_recall": 0.3855,
+                "mean_iou": 0.3663
+              },
+              "Skater": {
+                "gt_boxes": 0,
+                "pred_boxes": 117,
+                "loc_recall": 0.0,
+                "cls_precision": 0.0,
+                "cls_recall": 0.0,
+                "mean_iou": 0.0
+              },
+              "Cart": {
+                "gt_boxes": 0,
+                "pred_boxes": 141,
+                "loc_recall": 0.0,
+                "cls_precision": 0.0,
+                "cls_recall": 0.0,
+                "mean_iou": 0.0
+              }
+            }
+          }
+        },
+        "nexus/video5": {
+          "run": {
+            "video_source": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\SDD\\videos\\nexus\\video5\\video.mov",
+            "mode": "sharp_diff",
+            "input_domain": "sharp_diff",
+            "kernel_mode": "compat",
+            "abruptness_alpha": 0.25,
+            "annotations_path": "progetti\\sdd_video_annotator\\results\\data_scaling_1fps\\eval_M4_1fps_45vid_W2000_nexus_video5\\annotations.txt",
+            "annotated_video_path": null,
+            "video_writer_backend": null,
+            "frames_processed": 35,
+            "frame_range": [
+              500,
+              670
+            ],
+            "total_proposals": 785,
+            "avg_proposals_per_frame": 22.43,
+            "total_detections": 63,
+            "annotation_rows": 169,
+            "tracks_total": 4,
+            "tracks_moving": 3,
+            "tracks_stationary": 1,
+            "elapsed_sec": 21.444,
+            "inference_elapsed_sec": 21.442,
+            "ms_per_processed_frame": 612.62,
+            "syn2pre_ticks_run": 27762,
+            "syn2pre_audit": {
+              "ticks": 160491,
+              "audit": {
+                "execute": 159720,
+                "regulation": 771
+              },
+              "instructions": {
+                "vb.sobel_x": {
+                  "witnesses": 2,
+                  "minus_dim": 9,
+                  "plus_dim": 1,
+                  "lf3_active": false
+                },
+                "vb.sobel_y": {
+                  "witnesses": 2,
+                  "minus_dim": 9,
+                  "plus_dim": 1,
+                  "lf3_active": false
+                },
+                "vb.laplacian": {
+                  "witnesses": 2,
+                  "minus_dim": 9,
+                  "plus_dim": 1,
+                  "lf3_active": false
+                },
+                "vb.patch_bank": {
+                  "witnesses": 8,
+                  "minus_dim": 48,
+                  "plus_dim": 8,
+                  "lf3_active": false
+                },
+                "visual_detector": {
+                  "witnesses": 1998,
+                  "minus_dim": 40,
+                  "plus_dim": 11,
+                  "lf3_active": false
+                },
+                "objectness_gate": {
+                  "witnesses": 1200,
+                  "minus_dim": 44,
+                  "plus_dim": 2,
+                  "lf3_active": false
+                },
+                "objectness_pos_manifold": {
+                  "witnesses": 504,
+                  "minus_dim": 44,
+                  "plus_dim": 1,
+                  "lf3_active": false
+                },
+                "kinematic_tracker": {
+                  "witnesses": 996,
+                  "minus_dim": 38,
+                  "plus_dim": 7,
+                  "lf3_active": false
+                }
+              }
+            },
+            "forbidden_neural_modules": []
+          },
+          "evaluation": {
+            "iou_threshold": 0.3,
+            "frames_evaluated": 171,
+            "overall": {
+              "gt_boxes": 4818,
+              "pred_boxes": 169,
+              "tp": 169,
+              "fp": 0,
+              "fn": 4649,
+              "precision": 1.0,
+              "recall": 0.0351,
+              "center_hit_recall": 0.0351,
+              "f1": 0.0678,
+              "mean_iou": 0.5399,
+              "class_accuracy_on_matched": 1.0,
+              "mota": 0.0349,
+              "id_switches": 1,
+              "gt_tracks": 30,
+              "tracks_detected": 3,
+              "pred_tracks": 4
+            },
+            "moving": {
+              "gt_boxes": 4612,
+              "tp": 169,
+              "fp": 0,
+              "fn": 4443,
+              "precision": 1.0,
+              "recall": 0.0366,
+              "f1": 0.0707,
+              "mean_iou": 0.5399,
+              "class_accuracy": 1.0,
+              "id_switches": 1,
+              "gt_tracks": 28,
+              "tracks_detected": 3,
+              "track_recall": 0.1071,
+              "center_hit_recall": 0.0366
+            },
+            "stationary": {
+              "gt_boxes": 206,
+              "tp": 0,
+              "fp": 0,
+              "fn": 206,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "mean_iou": 0.0,
+              "class_accuracy": 0.0,
+              "id_switches": 0,
+              "gt_tracks": 2,
+              "tracks_detected": 0,
+              "track_recall": 0.0,
+              "center_hit_recall": 0.0
+            },
+            "occluded": {
+              "gt_occluded_boxes": 0,
+              "tp_occluded": 0,
+              "occlusion_recall": null,
+              "mean_iou": 0.0
+            },
+            "per_class": {
+              "Pedestrian": {
+                "gt_boxes": 1713,
+                "pred_boxes": 169,
+                "loc_recall": 0.0987,
+                "cls_precision": 1.0,
+                "cls_recall": 0.0987,
+                "mean_iou": 0.5399
+              },
+              "Biker": {
+                "gt_boxes": 27,
+                "pred_boxes": 0,
+                "loc_recall": 0.0,
+                "cls_precision": 0.0,
+                "cls_recall": 0.0,
+                "mean_iou": 0.0
+              },
+              "Car": {
+                "gt_boxes": 3078,
+                "pred_boxes": 0,
+                "loc_recall": 0.0,
+                "cls_precision": 0.0,
+                "cls_recall": 0.0,
+                "mean_iou": 0.0
+              }
+            }
+          }
+        },
+        "quad/video2_chunk128": {
+          "run": {
+            "video_source": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\SDD\\videos\\quad\\video2\\video.mov",
+            "scan_mode": "chunk_sharp",
+            "chunk_sizes": [
+              128
+            ],
+            "overlap_frac": 0.25,
+            "total_chunks_per_frame": 231,
+            "avg_active_chunks_per_frame": 146.08,
+            "preprocess_method": "raw_rgb",
+            "test_color_perturbation": "none",
+            "parallel_backend": "process",
+            "n_workers": 8,
+            "pool_startup_sec": 0.0,
+            "input_domain": "sharp_diff",
+            "kernel_mode": "compat",
+            "annotations_path": "progetti\\sdd_video_annotator\\results\\data_scaling_1fps\\eval_M4_1fps_45vid_W2000_quad_chunk128\\annotations.txt",
+            "annotated_video_path": null,
+            "video_writer_backend": null,
+            "frames_processed": 25,
+            "frame_range": [
+              0,
+              120
+            ],
+            "total_proposals": 5533,
+            "total_raw_chunk_dets": 139,
+            "total_stitched_groups": 24,
+            "total_final_dets": 76,
+            "annotation_rows": 337,
+            "tracks_total": 7,
+            "tracks_moving": 5,
+            "tracks_stationary": 2,
+            "elapsed_sec": 21.497,
+            "inference_elapsed_sec": 21.296,
+            "ms_per_processed_frame": 851.84,
+            "syn2pre_ticks_run": 183864,
+            "syn2pre_audit": {
+              "ticks": 344355,
+              "audit": {
+                "execute": 343450,
+                "regulation": 905
+              },
+              "instructions": {
+                "vb.sobel_x": {
+                  "witnesses": 2,
+                  "minus_dim": 9,
+                  "plus_dim": 1,
+                  "lf3_active": false
+                },
+                "vb.sobel_y": {
+                  "witnesses": 2,
+                  "minus_dim": 9,
+                  "plus_dim": 1,
+                  "lf3_active": false
+                },
+                "vb.laplacian": {
+                  "witnesses": 2,
+                  "minus_dim": 9,
+                  "plus_dim": 1,
+                  "lf3_active": false
+                },
+                "vb.patch_bank": {
+                  "witnesses": 8,
+                  "minus_dim": 48,
+                  "plus_dim": 8,
+                  "lf3_active": false
+                },
+                "visual_detector": {
+                  "witnesses": 1998,
+                  "minus_dim": 40,
+                  "plus_dim": 11,
+                  "lf3_active": false
+                },
+                "objectness_gate": {
+                  "witnesses": 1200,
+                  "minus_dim": 44,
+                  "plus_dim": 2,
+                  "lf3_active": false
+                },
+                "objectness_pos_manifold": {
+                  "witnesses": 504,
+                  "minus_dim": 44,
+                  "plus_dim": 1,
+                  "lf3_active": false
+                },
+                "kinematic_tracker": {
+                  "witnesses": 996,
+                  "minus_dim": 38,
+                  "plus_dim": 7,
+                  "lf3_active": false
+                }
+              }
+            },
+            "forbidden_neural_modules": []
+          },
+          "evaluation": {
+            "iou_threshold": 0.3,
+            "frames_evaluated": 121,
+            "overall": {
+              "gt_boxes": 1723,
+              "pred_boxes": 337,
+              "tp": 100,
+              "fp": 237,
+              "fn": 1623,
+              "precision": 0.2967,
+              "recall": 0.058,
+              "center_hit_recall": 0.072,
+              "f1": 0.0971,
+              "mean_iou": 0.5432,
+              "class_accuracy_on_matched": 0.8,
+              "mota": -0.0795,
+              "id_switches": 0,
+              "gt_tracks": 17,
+              "tracks_detected": 2,
+              "pred_tracks": 7
+            },
+            "moving": {
+              "gt_boxes": 846,
+              "tp": 100,
+              "fp": 220,
+              "fn": 746,
+              "precision": 0.3125,
+              "recall": 0.1182,
+              "f1": 0.1715,
+              "mean_iou": 0.5432,
+              "class_accuracy": 0.8,
+              "id_switches": 0,
+              "gt_tracks": 9,
+              "tracks_detected": 2,
+              "track_recall": 0.2222,
+              "center_hit_recall": 0.1466
+            },
+            "stationary": {
+              "gt_boxes": 877,
+              "tp": 0,
+              "fp": 17,
+              "fn": 877,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "mean_iou": 0.0,
+              "class_accuracy": 0.0,
+              "id_switches": 0,
+              "gt_tracks": 8,
+              "tracks_detected": 0,
+              "track_recall": 0.0,
+              "center_hit_recall": 0.0
+            },
+            "occluded": {
+              "gt_occluded_boxes": 0,
+              "tp_occluded": 0,
+              "occlusion_recall": null,
+              "mean_iou": 0.0
+            },
+            "per_class": {
+              "Pedestrian": {
+                "gt_boxes": 1723,
+                "pred_boxes": 238,
+                "loc_recall": 0.058,
+                "cls_precision": 0.3361,
+                "cls_recall": 0.0464,
+                "mean_iou": 0.5432
+              },
+              "Biker": {
+                "gt_boxes": 0,
+                "pred_boxes": 76,
+                "loc_recall": 0.0,
+                "cls_precision": 0.0,
+                "cls_recall": 0.0,
+                "mean_iou": 0.0
+              },
+              "Cart": {
+                "gt_boxes": 0,
+                "pred_boxes": 12,
+                "loc_recall": 0.0,
+                "cls_precision": 0.0,
+                "cls_recall": 0.0,
+                "mean_iou": 0.0
+              },
+              "Car": {
+                "gt_boxes": 0,
+                "pred_boxes": 11,
+                "loc_recall": 0.0,
+                "cls_precision": 0.0,
+                "cls_recall": 0.0,
+                "mean_iou": 0.0
+              }
+            }
+          }
+        }
+      }
+    },
+    "M5_1fps_45vid_W3600": {
+      "n_videos": 45,
+      "raw_samples_pool": 286141,
+      "visual_witnesses": 3600,
+      "gate_witnesses": 1600,
+      "consolidate_elapsed_sec": 41.86,
+      "crop_eval": {
+        "n_samples": 1115,
+        "n_pos": 842,
+        "n_neg": 273,
+        "vis_auroc": 0.7329,
+        "gate_auroc": 0.6599,
+        "ood_energy_auroc": 0.5194,
+        "vis_f1": 0.8291,
+        "vis_prec": 0.8465,
+        "vis_rec": 0.8124,
+        "gate_f1": 0.7985,
+        "gate_prec": 0.8138,
+        "gate_rec": 0.7838,
+        "cls_acc": 0.4145,
+        "cls_macro_f1": 0.3794,
+        "iou_before_refine": 0.31,
+        "iou_after_refine": 0.3455,
+        "ms_per_crop": 9.39
+      },
+      "video_eval": {
+        "little/video0": {
+          "run": {
+            "video_source": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\SDD\\videos\\little\\video0\\video.mov",
+            "mode": "sharp_diff",
+            "input_domain": "sharp_diff",
+            "kernel_mode": "compat",
+            "abruptness_alpha": 0.25,
+            "annotations_path": "progetti\\sdd_video_annotator\\results\\data_scaling_1fps\\eval_M5_1fps_45vid_W3600_little_video0\\annotations.txt",
+            "annotated_video_path": null,
+            "video_writer_backend": null,
+            "frames_processed": 35,
+            "frame_range": [
+              0,
+              170
+            ],
+            "total_proposals": 577,
+            "avg_proposals_per_frame": 16.49,
+            "total_detections": 341,
+            "annotation_rows": 1184,
+            "tracks_total": 14,
+            "tracks_moving": 14,
+            "tracks_stationary": 0,
+            "elapsed_sec": 25.632,
+            "inference_elapsed_sec": 25.629,
+            "ms_per_processed_frame": 732.25,
+            "syn2pre_ticks_run": 21803,
+            "syn2pre_audit": {
+              "ticks": 138640,
+              "audit": {
+                "execute": 138015,
+                "regulation": 625
+              },
+              "instructions": {
+                "vb.sobel_x": {
+                  "witnesses": 2,
+                  "minus_dim": 9,
+                  "plus_dim": 1,
+                  "lf3_active": false
+                },
+                "vb.sobel_y": {
+                  "witnesses": 2,
+                  "minus_dim": 9,
+                  "plus_dim": 1,
+                  "lf3_active": false
+                },
+                "vb.laplacian": {
+                  "witnesses": 2,
+                  "minus_dim": 9,
+                  "plus_dim": 1,
+                  "lf3_active": false
+                },
+                "vb.patch_bank": {
+                  "witnesses": 8,
+                  "minus_dim": 48,
+                  "plus_dim": 8,
+                  "lf3_active": false
+                },
+                "visual_detector": {
+                  "witnesses": 3600,
+                  "minus_dim": 40,
+                  "plus_dim": 11,
+                  "lf3_active": false
+                },
+                "objectness_gate": {
+                  "witnesses": 1600,
+                  "minus_dim": 44,
+                  "plus_dim": 2,
+                  "lf3_active": false
+                },
+                "objectness_pos_manifold": {
+                  "witnesses": 673,
+                  "minus_dim": 44,
+                  "plus_dim": 1,
+                  "lf3_active": false
+                },
+                "kinematic_tracker": {
+                  "witnesses": 996,
+                  "minus_dim": 38,
+                  "plus_dim": 7,
+                  "lf3_active": false
+                }
+              }
+            },
+            "forbidden_neural_modules": []
+          },
+          "evaluation": {
+            "iou_threshold": 0.3,
+            "frames_evaluated": 171,
+            "overall": {
+              "gt_boxes": 1972,
+              "pred_boxes": 1184,
+              "tp": 362,
+              "fp": 822,
+              "fn": 1610,
+              "precision": 0.3057,
+              "recall": 0.1836,
+              "center_hit_recall": 0.2333,
+              "f1": 0.2294,
+              "mean_iou": 0.3647,
+              "class_accuracy_on_matched": 0.6823,
+              "mota": -0.2368,
+              "id_switches": 7,
+              "gt_tracks": 15,
+              "tracks_detected": 10,
+              "pred_tracks": 14
+            },
+            "moving": {
+              "gt_boxes": 1972,
+              "tp": 362,
+              "fp": 822,
+              "fn": 1610,
+              "precision": 0.3057,
+              "recall": 0.1836,
+              "f1": 0.2294,
+              "mean_iou": 0.3647,
+              "class_accuracy": 0.6823,
+              "id_switches": 7,
+              "gt_tracks": 15,
+              "tracks_detected": 10,
+              "track_recall": 0.6667,
+              "center_hit_recall": 0.2333
+            },
+            "stationary": {
+              "gt_boxes": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "mean_iou": 0.0,
+              "class_accuracy": 0.0,
+              "id_switches": 0,
+              "gt_tracks": 0,
+              "tracks_detected": 0,
+              "track_recall": 0.0,
+              "center_hit_recall": 0.0
+            },
+            "occluded": {
+              "gt_occluded_boxes": 0,
+              "tp_occluded": 0,
+              "occlusion_recall": null,
+              "mean_iou": 0.0
+            },
+            "per_class": {
+              "Pedestrian": {
+                "gt_boxes": 1116,
+                "pred_boxes": 283,
+                "loc_recall": 0.1362,
+                "cls_precision": 0.3746,
+                "cls_recall": 0.095,
+                "mean_iou": 0.3455
+              },
+              "Biker": {
+                "gt_boxes": 856,
+                "pred_boxes": 579,
+                "loc_recall": 0.2453,
+                "cls_precision": 0.2435,
+                "cls_recall": 0.1647,
+                "mean_iou": 0.3786
+              },
+              "Skater": {
+                "gt_boxes": 0,
+                "pred_boxes": 322,
+                "loc_recall": 0.0,
+                "cls_precision": 0.0,
+                "cls_recall": 0.0,
+                "mean_iou": 0.0
+              }
+            }
+          }
+        },
+        "nexus/video5": {
+          "run": {
+            "video_source": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\SDD\\videos\\nexus\\video5\\video.mov",
+            "mode": "sharp_diff",
+            "input_domain": "sharp_diff",
+            "kernel_mode": "compat",
+            "abruptness_alpha": 0.25,
+            "annotations_path": "progetti\\sdd_video_annotator\\results\\data_scaling_1fps\\eval_M5_1fps_45vid_W3600_nexus_video5\\annotations.txt",
+            "annotated_video_path": null,
+            "video_writer_backend": null,
+            "frames_processed": 35,
+            "frame_range": [
+              500,
+              670
+            ],
+            "total_proposals": 785,
+            "avg_proposals_per_frame": 22.43,
+            "total_detections": 96,
+            "annotation_rows": 168,
+            "tracks_total": 3,
+            "tracks_moving": 3,
+            "tracks_stationary": 0,
+            "elapsed_sec": 23.635,
+            "inference_elapsed_sec": 23.632,
+            "ms_per_processed_frame": 675.21,
+            "syn2pre_ticks_run": 27907,
+            "syn2pre_audit": {
+              "ticks": 166547,
+              "audit": {
+                "execute": 165756,
+                "regulation": 791
+              },
+              "instructions": {
+                "vb.sobel_x": {
+                  "witnesses": 2,
+                  "minus_dim": 9,
+                  "plus_dim": 1,
+                  "lf3_active": false
+                },
+                "vb.sobel_y": {
+                  "witnesses": 2,
+                  "minus_dim": 9,
+                  "plus_dim": 1,
+                  "lf3_active": false
+                },
+                "vb.laplacian": {
+                  "witnesses": 2,
+                  "minus_dim": 9,
+                  "plus_dim": 1,
+                  "lf3_active": false
+                },
+                "vb.patch_bank": {
+                  "witnesses": 8,
+                  "minus_dim": 48,
+                  "plus_dim": 8,
+                  "lf3_active": false
+                },
+                "visual_detector": {
+                  "witnesses": 3600,
+                  "minus_dim": 40,
+                  "plus_dim": 11,
+                  "lf3_active": false
+                },
+                "objectness_gate": {
+                  "witnesses": 1600,
+                  "minus_dim": 44,
+                  "plus_dim": 2,
+                  "lf3_active": false
+                },
+                "objectness_pos_manifold": {
+                  "witnesses": 673,
+                  "minus_dim": 44,
+                  "plus_dim": 1,
+                  "lf3_active": false
+                },
+                "kinematic_tracker": {
+                  "witnesses": 996,
+                  "minus_dim": 38,
+                  "plus_dim": 7,
+                  "lf3_active": false
+                }
+              }
+            },
+            "forbidden_neural_modules": []
+          },
+          "evaluation": {
+            "iou_threshold": 0.3,
+            "frames_evaluated": 171,
+            "overall": {
+              "gt_boxes": 4818,
+              "pred_boxes": 168,
+              "tp": 164,
+              "fp": 4,
+              "fn": 4654,
+              "precision": 0.9762,
+              "recall": 0.034,
+              "center_hit_recall": 0.0349,
+              "f1": 0.0658,
+              "mean_iou": 0.5399,
+              "class_accuracy_on_matched": 1.0,
+              "mota": 0.0332,
+              "id_switches": 0,
+              "gt_tracks": 30,
+              "tracks_detected": 3,
+              "pred_tracks": 3
+            },
+            "moving": {
+              "gt_boxes": 4612,
+              "tp": 164,
+              "fp": 4,
+              "fn": 4448,
+              "precision": 0.9762,
+              "recall": 0.0356,
+              "f1": 0.0686,
+              "mean_iou": 0.5399,
+              "class_accuracy": 1.0,
+              "id_switches": 0,
+              "gt_tracks": 28,
+              "tracks_detected": 3,
+              "track_recall": 0.1071,
+              "center_hit_recall": 0.0364
+            },
+            "stationary": {
+              "gt_boxes": 206,
+              "tp": 0,
+              "fp": 0,
+              "fn": 206,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "mean_iou": 0.0,
+              "class_accuracy": 0.0,
+              "id_switches": 0,
+              "gt_tracks": 2,
+              "tracks_detected": 0,
+              "track_recall": 0.0,
+              "center_hit_recall": 0.0
+            },
+            "occluded": {
+              "gt_occluded_boxes": 0,
+              "tp_occluded": 0,
+              "occlusion_recall": null,
+              "mean_iou": 0.0
+            },
+            "per_class": {
+              "Pedestrian": {
+                "gt_boxes": 1713,
+                "pred_boxes": 168,
+                "loc_recall": 0.0957,
+                "cls_precision": 0.9762,
+                "cls_recall": 0.0957,
+                "mean_iou": 0.5399
+              },
+              "Biker": {
+                "gt_boxes": 27,
+                "pred_boxes": 0,
+                "loc_recall": 0.0,
+                "cls_precision": 0.0,
+                "cls_recall": 0.0,
+                "mean_iou": 0.0
+              },
+              "Car": {
+                "gt_boxes": 3078,
+                "pred_boxes": 0,
+                "loc_recall": 0.0,
+                "cls_precision": 0.0,
+                "cls_recall": 0.0,
+                "mean_iou": 0.0
+              }
+            }
+          }
+        },
+        "quad/video2_chunk128": {
+          "run": {
+            "video_source": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\SDD\\videos\\quad\\video2\\video.mov",
+            "scan_mode": "chunk_sharp",
+            "chunk_sizes": [
+              128
+            ],
+            "overlap_frac": 0.25,
+            "total_chunks_per_frame": 231,
+            "avg_active_chunks_per_frame": 146.08,
+            "preprocess_method": "raw_rgb",
+            "test_color_perturbation": "none",
+            "parallel_backend": "process",
+            "n_workers": 8,
+            "pool_startup_sec": 0.0,
+            "input_domain": "sharp_diff",
+            "kernel_mode": "compat",
+            "annotations_path": "progetti\\sdd_video_annotator\\results\\data_scaling_1fps\\eval_M5_1fps_45vid_W3600_quad_chunk128\\annotations.txt",
+            "annotated_video_path": null,
+            "video_writer_backend": null,
+            "frames_processed": 25,
+            "frame_range": [
+              0,
+              120
+            ],
+            "total_proposals": 5533,
+            "total_raw_chunk_dets": 129,
+            "total_stitched_groups": 20,
+            "total_final_dets": 65,
+            "annotation_rows": 228,
+            "tracks_total": 8,
+            "tracks_moving": 3,
+            "tracks_stationary": 5,
+            "elapsed_sec": 24.538,
+            "inference_elapsed_sec": 24.307,
+            "ms_per_processed_frame": 972.26,
+            "syn2pre_ticks_run": 183665,
+            "syn2pre_audit": {
+              "ticks": 350212,
+              "audit": {
+                "execute": 349310,
+                "regulation": 902
+              },
+              "instructions": {
+                "vb.sobel_x": {
+                  "witnesses": 2,
+                  "minus_dim": 9,
+                  "plus_dim": 1,
+                  "lf3_active": false
+                },
+                "vb.sobel_y": {
+                  "witnesses": 2,
+                  "minus_dim": 9,
+                  "plus_dim": 1,
+                  "lf3_active": false
+                },
+                "vb.laplacian": {
+                  "witnesses": 2,
+                  "minus_dim": 9,
+                  "plus_dim": 1,
+                  "lf3_active": false
+                },
+                "vb.patch_bank": {
+                  "witnesses": 8,
+                  "minus_dim": 48,
+                  "plus_dim": 8,
+                  "lf3_active": false
+                },
+                "visual_detector": {
+                  "witnesses": 3600,
+                  "minus_dim": 40,
+                  "plus_dim": 11,
+                  "lf3_active": false
+                },
+                "objectness_gate": {
+                  "witnesses": 1600,
+                  "minus_dim": 44,
+                  "plus_dim": 2,
+                  "lf3_active": false
+                },
+                "objectness_pos_manifold": {
+                  "witnesses": 673,
+                  "minus_dim": 44,
+                  "plus_dim": 1,
+                  "lf3_active": false
+                },
+                "kinematic_tracker": {
+                  "witnesses": 996,
+                  "minus_dim": 38,
+                  "plus_dim": 7,
+                  "lf3_active": false
+                }
+              }
+            },
+            "forbidden_neural_modules": []
+          },
+          "evaluation": {
+            "iou_threshold": 0.3,
+            "frames_evaluated": 121,
+            "overall": {
+              "gt_boxes": 1723,
+              "pred_boxes": 228,
+              "tp": 57,
+              "fp": 171,
+              "fn": 1666,
+              "precision": 0.25,
+              "recall": 0.0331,
+              "center_hit_recall": 0.0435,
+              "f1": 0.0584,
+              "mean_iou": 0.5472,
+              "class_accuracy_on_matched": 0.2807,
+              "mota": -0.0662,
+              "id_switches": 0,
+              "gt_tracks": 17,
+              "tracks_detected": 3,
+              "pred_tracks": 8
+            },
+            "moving": {
+              "gt_boxes": 846,
+              "tp": 57,
+              "fp": 152,
+              "fn": 789,
+              "precision": 0.2727,
+              "recall": 0.0674,
+              "f1": 0.1081,
+              "mean_iou": 0.5472,
+              "class_accuracy": 0.2807,
+              "id_switches": 0,
+              "gt_tracks": 9,
+              "tracks_detected": 3,
+              "track_recall": 0.3333,
+              "center_hit_recall": 0.0887
+            },
+            "stationary": {
+              "gt_boxes": 877,
+              "tp": 0,
+              "fp": 19,
+              "fn": 877,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "mean_iou": 0.0,
+              "class_accuracy": 0.0,
+              "id_switches": 0,
+              "gt_tracks": 8,
+              "tracks_detected": 0,
+              "track_recall": 0.0,
+              "center_hit_recall": 0.0
+            },
+            "occluded": {
+              "gt_occluded_boxes": 0,
+              "tp_occluded": 0,
+              "occlusion_recall": null,
+              "mean_iou": 0.0
+            },
+            "per_class": {
+              "Pedestrian": {
+                "gt_boxes": 1723,
+                "pred_boxes": 154,
+                "loc_recall": 0.0331,
+                "cls_precision": 0.1039,
+                "cls_recall": 0.0093,
+                "mean_iou": 0.5472
+              },
+              "Biker": {
+                "gt_boxes": 0,
+                "pred_boxes": 47,
+                "loc_recall": 0.0,
+                "cls_precision": 0.0,
+                "cls_recall": 0.0,
+                "mean_iou": 0.0
+              },
+              "Skater": {
+                "gt_boxes": 0,
+                "pred_boxes": 26,
+                "loc_recall": 0.0,
+                "cls_precision": 0.0,
+                "cls_recall": 0.0,
+                "mean_iou": 0.0
+              },
+              "Cart": {
+                "gt_boxes": 0,
+                "pred_boxes": 1,
+                "loc_recall": 0.0,
+                "cls_precision": 0.0,
+                "cls_recall": 0.0,
+                "mean_iou": 0.0
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "figure_path": "progetti\\sdd_video_annotator\\results\\data_scaling_1fps\\data_scaling_1fps_comparison.png",
+  "forbidden_neural_modules": []
+}

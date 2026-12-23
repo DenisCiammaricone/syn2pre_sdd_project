@@ -1,0 +1,582 @@
+{
+  "train_scenes": [
+    "bookstore/video0",
+    "coupa/video2",
+    "deathCircle/video0",
+    "gates/video8"
+  ],
+  "test_scenes": [
+    "little/video0",
+    "nexus/video5",
+    "quad/video2"
+  ],
+  "n_train_total": 1315,
+  "n_witnesses": 439,
+  "n_test_total": 863,
+  "n_test_objects": 479,
+  "n_test_background": 384,
+  "configs": [
+    {
+      "d_minus": 768,
+      "d_plus": 7,
+      "n_witnesses": 439,
+      "bipolar_table_params": 340664,
+      "zscore_params": 1536,
+      "fisher_proj_params": 0,
+      "total_stored_params": 342200,
+      "t_eff": 0.009544,
+      "mean_energy": 0.3908,
+      "syn2pre_ticks": 863,
+      "obj_auroc": 0.7138,
+      "obj_f1": 0.6806,
+      "obj_prec": 0.6828,
+      "obj_rec": 0.6785,
+      "cls_acc": 0.3758,
+      "cls_macro_f1": 0.268,
+      "all7_acc": 0.4183,
+      "energy_shares": {
+        "RGB16": {
+          "mean_energy": 0.3908,
+          "share_pct": 100.0
+        }
+      },
+      "id": "only_rgb_16",
+      "label": "1. Solo RGB 16x16x3",
+      "family": "singola",
+      "normalization": "multi_sphere_L2"
+    },
+    {
+      "d_minus": 192,
+      "d_plus": 7,
+      "n_witnesses": 439,
+      "bipolar_table_params": 87800,
+      "zscore_params": 384,
+      "fisher_proj_params": 0,
+      "total_stored_params": 88184,
+      "t_eff": 0.008861,
+      "mean_energy": 0.3221,
+      "syn2pre_ticks": 863,
+      "obj_auroc": 0.7167,
+      "obj_f1": 0.6878,
+      "obj_prec": 0.6727,
+      "obj_rec": 0.7035,
+      "cls_acc": 0.3591,
+      "cls_macro_f1": 0.2621,
+      "all7_acc": 0.4102,
+      "energy_shares": {
+        "RGB8": {
+          "mean_energy": 0.3221,
+          "share_pct": 100.0
+        }
+      },
+      "id": "only_rgb_8",
+      "label": "2. Solo RGB 8x8x3",
+      "family": "singola",
+      "normalization": "multi_sphere_L2"
+    },
+    {
+      "d_minus": 93,
+      "d_plus": 7,
+      "n_witnesses": 439,
+      "bipolar_table_params": 44339,
+      "zscore_params": 186,
+      "fisher_proj_params": 0,
+      "total_stored_params": 44525,
+      "t_eff": 0.01565,
+      "mean_energy": 0.2807,
+      "syn2pre_ticks": 863,
+      "obj_auroc": 0.8023,
+      "obj_f1": 0.7809,
+      "obj_prec": 0.7961,
+      "obj_rec": 0.7662,
+      "cls_acc": 0.3674,
+      "cls_macro_f1": 0.2671,
+      "all7_acc": 0.5075,
+      "energy_shares": {
+        "FM": {
+          "mean_energy": 0.2807,
+          "share_pct": 100.0
+        }
+      },
+      "id": "only_fm",
+      "label": "3. Solo Fourier-Mellin 2D",
+      "family": "singola",
+      "normalization": "multi_sphere_L2"
+    },
+    {
+      "d_minus": 81,
+      "d_plus": 7,
+      "n_witnesses": 439,
+      "bipolar_table_params": 39071,
+      "zscore_params": 162,
+      "fisher_proj_params": 0,
+      "total_stored_params": 39233,
+      "t_eff": 0.0073,
+      "mean_energy": 0.141,
+      "syn2pre_ticks": 863,
+      "obj_auroc": 0.7914,
+      "obj_f1": 0.7598,
+      "obj_prec": 0.8173,
+      "obj_rec": 0.7098,
+      "cls_acc": 0.3716,
+      "cls_macro_f1": 0.2968,
+      "all7_acc": 0.518,
+      "energy_shares": {
+        "WS": {
+          "mean_energy": 0.141,
+          "share_pct": 100.0
+        }
+      },
+      "id": "only_wavelet",
+      "label": "4. Solo Wavelet Scattering 2D",
+      "family": "singola",
+      "normalization": "multi_sphere_L2"
+    },
+    {
+      "d_minus": 75,
+      "d_plus": 7,
+      "n_witnesses": 439,
+      "bipolar_table_params": 36437,
+      "zscore_params": 150,
+      "fisher_proj_params": 0,
+      "total_stored_params": 36587,
+      "t_eff": 0.01977,
+      "mean_energy": 1.0102,
+      "syn2pre_ticks": 863,
+      "obj_auroc": 0.7868,
+      "obj_f1": 0.7595,
+      "obj_prec": 0.7303,
+      "obj_rec": 0.7912,
+      "cls_acc": 0.3549,
+      "cls_macro_f1": 0.2801,
+      "all7_acc": 0.4392,
+      "energy_shares": {
+        "Zernike": {
+          "mean_energy": 1.0102,
+          "share_pct": 100.0
+        }
+      },
+      "id": "only_zernike",
+      "label": "5. Solo Momenti Zernike 2D",
+      "family": "singola",
+      "normalization": "multi_sphere_L2"
+    },
+    {
+      "d_minus": 6,
+      "d_plus": 7,
+      "n_witnesses": 439,
+      "bipolar_table_params": 6146,
+      "zscore_params": 348,
+      "fisher_proj_params": 1044,
+      "total_stored_params": 7538,
+      "t_eff": 0.012,
+      "mean_energy": 0.1157,
+      "syn2pre_ticks": 863,
+      "obj_auroc": 0.7878,
+      "obj_f1": 0.7679,
+      "obj_prec": 0.7873,
+      "obj_rec": 0.7495,
+      "cls_acc": 0.405,
+      "cls_macro_f1": 0.3142,
+      "all7_acc": 0.5168,
+      "energy_shares": {
+        "Fisher": {
+          "mean_energy": 0.1157,
+          "share_pct": 100.0
+        }
+      },
+      "id": "only_fisher",
+      "label": "6. Solo Fisher(FM+Wavelet)",
+      "family": "singola",
+      "normalization": "multi_sphere_L2"
+    },
+    {
+      "d_minus": 774,
+      "d_plus": 7,
+      "n_witnesses": 439,
+      "bipolar_table_params": 343298,
+      "zscore_params": 1884,
+      "fisher_proj_params": 1044,
+      "total_stored_params": 346226,
+      "t_eff": 19.35,
+      "mean_energy": 164.724,
+      "syn2pre_ticks": 863,
+      "obj_auroc": 0.696,
+      "obj_f1": 0.7585,
+      "obj_prec": 0.6512,
+      "obj_rec": 0.9081,
+      "cls_acc": 0.1148,
+      "cls_macro_f1": 0.1056,
+      "all7_acc": 0.3013,
+      "energy_shares": {
+        "RGB16": {
+          "mean_energy": 163.4764,
+          "share_pct": 98.56
+        },
+        "Fisher": {
+          "mean_energy": 1.2476,
+          "share_pct": 1.44
+        }
+      },
+      "id": "rgb16_fisher_raw",
+      "label": "7. RGB16 + Fisher (Concat Grezza)",
+      "family": "raw_concat",
+      "normalization": "zscore_raw"
+    },
+    {
+      "d_minus": 942,
+      "d_plus": 7,
+      "n_witnesses": 439,
+      "bipolar_table_params": 417050,
+      "zscore_params": 1884,
+      "fisher_proj_params": 0,
+      "total_stored_params": 418934,
+      "t_eff": 23.55,
+      "mean_energy": 273.4305,
+      "syn2pre_ticks": 863,
+      "obj_auroc": 0.8389,
+      "obj_f1": 0.7834,
+      "obj_prec": 0.7013,
+      "obj_rec": 0.8873,
+      "cls_acc": 0.1461,
+      "cls_macro_f1": 0.1532,
+      "all7_acc": 0.3708,
+      "energy_shares": {
+        "RGB16": {
+          "mean_energy": 190.7235,
+          "share_pct": 70.56
+        },
+        "FM": {
+          "mean_energy": 48.364,
+          "share_pct": 20.74
+        },
+        "WS": {
+          "mean_energy": 34.3431,
+          "share_pct": 8.7
+        }
+      },
+      "id": "rgb16_fm_ws_raw",
+      "label": "8. RGB16 + FM + Wavelet (Concat Grezza)",
+      "family": "raw_concat",
+      "normalization": "zscore_raw"
+    },
+    {
+      "d_minus": 774,
+      "d_plus": 7,
+      "n_witnesses": 439,
+      "bipolar_table_params": 343298,
+      "zscore_params": 1884,
+      "fisher_proj_params": 1044,
+      "total_stored_params": 346226,
+      "t_eff": 0.014862,
+      "mean_energy": 0.393,
+      "syn2pre_ticks": 863,
+      "obj_auroc": 0.8381,
+      "obj_f1": 0.7846,
+      "obj_prec": 0.8062,
+      "obj_rec": 0.7641,
+      "cls_acc": 0.4342,
+      "cls_macro_f1": 0.334,
+      "all7_acc": 0.5284,
+      "energy_shares": {
+        "RGB16": {
+          "mean_energy": 0.2727,
+          "share_pct": 64.42
+        },
+        "Fisher": {
+          "mean_energy": 0.1203,
+          "share_pct": 35.58
+        }
+      },
+      "id": "rgb16_fisher_sphere",
+      "label": "9. RGB16 + Fisher (Doppia Sfera 1:1)",
+      "family": "multi_sphere",
+      "normalization": "multi_sphere_L2"
+    },
+    {
+      "d_minus": 948,
+      "d_plus": 7,
+      "n_witnesses": 439,
+      "bipolar_table_params": 419684,
+      "zscore_params": 1884,
+      "fisher_proj_params": 1044,
+      "total_stored_params": 422612,
+      "t_eff": 0.016536,
+      "mean_energy": 0.4086,
+      "syn2pre_ticks": 863,
+      "obj_auroc": 0.8555,
+      "obj_f1": 0.8106,
+      "obj_prec": 0.8265,
+      "obj_rec": 0.7954,
+      "cls_acc": 0.4593,
+      "cls_macro_f1": 0.3568,
+      "all7_acc": 0.5713,
+      "energy_shares": {
+        "RGB16": {
+          "mean_energy": 0.1614,
+          "share_pct": 38.74
+        },
+        "FM": {
+          "mean_energy": 0.11,
+          "share_pct": 28.95
+        },
+        "WS": {
+          "mean_energy": 0.0579,
+          "share_pct": 12.01
+        },
+        "Fisher": {
+          "mean_energy": 0.0792,
+          "share_pct": 20.3
+        }
+      },
+      "id": "rgb16_fm_ws_fisher_sphere",
+      "label": "10. RGB16 + FM + WS + Fisher (Quad-Sfera)",
+      "family": "multi_sphere",
+      "normalization": "multi_sphere_L2"
+    },
+    {
+      "d_minus": 372,
+      "d_plus": 7,
+      "n_witnesses": 439,
+      "bipolar_table_params": 166820,
+      "zscore_params": 732,
+      "fisher_proj_params": 1044,
+      "total_stored_params": 168596,
+      "t_eff": 0.016439,
+      "mean_energy": 0.3931,
+      "syn2pre_ticks": 863,
+      "obj_auroc": 0.8574,
+      "obj_f1": 0.8102,
+      "obj_prec": 0.8233,
+      "obj_rec": 0.7975,
+      "cls_acc": 0.4551,
+      "cls_macro_f1": 0.3546,
+      "all7_acc": 0.5689,
+      "energy_shares": {
+        "RGB8": {
+          "mean_energy": 0.1443,
+          "share_pct": 36.27
+        },
+        "FM": {
+          "mean_energy": 0.1108,
+          "share_pct": 30.15
+        },
+        "WS": {
+          "mean_energy": 0.0583,
+          "share_pct": 12.51
+        },
+        "Fisher": {
+          "mean_energy": 0.0798,
+          "share_pct": 21.08
+        }
+      },
+      "id": "rgb8_fm_ws_fisher_sphere",
+      "label": "11. RGB8 + FM + WS + Fisher (Compatta)",
+      "family": "multi_sphere",
+      "normalization": "multi_sphere_L2"
+    },
+    {
+      "d_minus": 1023,
+      "d_plus": 7,
+      "n_witnesses": 439,
+      "bipolar_table_params": 452609,
+      "zscore_params": 2034,
+      "fisher_proj_params": 1044,
+      "total_stored_params": 455687,
+      "t_eff": 0.017759,
+      "mean_energy": 0.6307,
+      "syn2pre_ticks": 863,
+      "obj_auroc": 0.864,
+      "obj_f1": 0.8203,
+      "obj_prec": 0.8308,
+      "obj_rec": 0.81,
+      "cls_acc": 0.4614,
+      "cls_macro_f1": 0.3653,
+      "all7_acc": 0.5678,
+      "energy_shares": {
+        "RGB16": {
+          "mean_energy": 0.1334,
+          "share_pct": 18.94
+        },
+        "FM": {
+          "mean_energy": 0.0944,
+          "share_pct": 13.43
+        },
+        "WS": {
+          "mean_energy": 0.0494,
+          "share_pct": 6.52
+        },
+        "Zernike": {
+          "mean_energy": 0.2797,
+          "share_pct": 50.56
+        },
+        "Fisher": {
+          "mean_energy": 0.0738,
+          "share_pct": 10.56
+        }
+      },
+      "id": "rgb16_fm_ws_zern_fisher_sphere",
+      "label": "12. RGB16+FM+WS+Zernike+Fisher (Penta)",
+      "family": "multi_sphere",
+      "normalization": "multi_sphere_L2"
+    }
+  ],
+  "rgb_weight_sweep": [
+    {
+      "w_rgb": 0.0,
+      "w_fm": 0.25,
+      "w_ws": 0.25,
+      "w_fisher": 0.5,
+      "obj_auroc": 0.8296,
+      "obj_f1": 0.8025,
+      "cls_acc": 0.4071,
+      "cls_macro_f1": 0.3151,
+      "all7_acc": 0.54
+    },
+    {
+      "w_rgb": 0.15,
+      "w_fm": 0.2125,
+      "w_ws": 0.2125,
+      "w_fisher": 0.425,
+      "obj_auroc": 0.8486,
+      "obj_f1": 0.8157,
+      "cls_acc": 0.4656,
+      "cls_macro_f1": 0.3537,
+      "all7_acc": 0.5736
+    },
+    {
+      "w_rgb": 0.25,
+      "w_fm": 0.1875,
+      "w_ws": 0.1875,
+      "w_fisher": 0.375,
+      "obj_auroc": 0.8547,
+      "obj_f1": 0.8119,
+      "cls_acc": 0.4718,
+      "cls_macro_f1": 0.3604,
+      "all7_acc": 0.5782
+    },
+    {
+      "w_rgb": 0.35,
+      "w_fm": 0.1625,
+      "w_ws": 0.1625,
+      "w_fisher": 0.325,
+      "obj_auroc": 0.8542,
+      "obj_f1": 0.811,
+      "cls_acc": 0.4823,
+      "cls_macro_f1": 0.3663,
+      "all7_acc": 0.5747
+    },
+    {
+      "w_rgb": 0.5,
+      "w_fm": 0.125,
+      "w_ws": 0.125,
+      "w_fisher": 0.25,
+      "obj_auroc": 0.8461,
+      "obj_f1": 0.797,
+      "cls_acc": 0.4551,
+      "cls_macro_f1": 0.3505,
+      "all7_acc": 0.5446
+    },
+    {
+      "w_rgb": 0.65,
+      "w_fm": 0.0875,
+      "w_ws": 0.0875,
+      "w_fisher": 0.175,
+      "obj_auroc": 0.836,
+      "obj_f1": 0.7866,
+      "cls_acc": 0.4468,
+      "cls_macro_f1": 0.3374,
+      "all7_acc": 0.5238
+    },
+    {
+      "w_rgb": 0.8,
+      "w_fm": 0.05,
+      "w_ws": 0.05,
+      "w_fisher": 0.1,
+      "obj_auroc": 0.826,
+      "obj_f1": 0.7849,
+      "cls_acc": 0.4342,
+      "cls_macro_f1": 0.327,
+      "all7_acc": 0.5098
+    },
+    {
+      "w_rgb": 1.0,
+      "w_fm": 0.0,
+      "w_ws": 0.0,
+      "w_fisher": 0.0,
+      "obj_auroc": 0.7138,
+      "obj_f1": 0.6806,
+      "cls_acc": 0.3758,
+      "cls_macro_f1": 0.268,
+      "all7_acc": 0.4183
+    }
+  ],
+  "color_robustness": {
+    "none": {
+      "only_rgb_16": {
+        "obj_auroc": 0.7138,
+        "cls_acc": 0.3758,
+        "cls_macro_f1": 0.268
+      },
+      "only_fisher": {
+        "obj_auroc": 0.7878,
+        "cls_acc": 0.405,
+        "cls_macro_f1": 0.3142
+      },
+      "rgb16_fm_ws_fisher_raw": {
+        "obj_auroc": 0.8396,
+        "cls_acc": 0.1461,
+        "cls_macro_f1": 0.1525
+      },
+      "rgb16_fm_ws_fisher_sphere": {
+        "obj_auroc": 0.8555,
+        "cls_acc": 0.4593,
+        "cls_macro_f1": 0.3568
+      }
+    },
+    "cool_tint": {
+      "only_rgb_16": {
+        "obj_auroc": 0.4333,
+        "cls_acc": 0.4363,
+        "cls_macro_f1": 0.2307
+      },
+      "only_fisher": {
+        "obj_auroc": 0.6864,
+        "cls_acc": 0.3173,
+        "cls_macro_f1": 0.2368
+      },
+      "rgb16_fm_ws_fisher_raw": {
+        "obj_auroc": 0.7403,
+        "cls_acc": 0.1587,
+        "cls_macro_f1": 0.1501
+      },
+      "rgb16_fm_ws_fisher_sphere": {
+        "obj_auroc": 0.799,
+        "cls_acc": 0.3361,
+        "cls_macro_f1": 0.2753
+      }
+    },
+    "hue_shift_120": {
+      "only_rgb_16": {
+        "obj_auroc": 0.6358,
+        "cls_acc": 0.4196,
+        "cls_macro_f1": 0.2812
+      },
+      "only_fisher": {
+        "obj_auroc": 0.7547,
+        "cls_acc": 0.3779,
+        "cls_macro_f1": 0.3042
+      },
+      "rgb16_fm_ws_fisher_raw": {
+        "obj_auroc": 0.7844,
+        "cls_acc": 0.1232,
+        "cls_macro_f1": 0.1345
+      },
+      "rgb16_fm_ws_fisher_sphere": {
+        "obj_auroc": 0.814,
+        "cls_acc": 0.4969,
+        "cls_macro_f1": 0.383
+      }
+    }
+  }
+}

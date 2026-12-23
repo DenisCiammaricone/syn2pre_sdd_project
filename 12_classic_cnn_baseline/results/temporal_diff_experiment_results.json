@@ -1,0 +1,94 @@
+{
+  "device": "cuda",
+  "dt_frames": 6,
+  "results": [
+    {
+      "name": "T1_3x3_tempdiff",
+      "rf_px": 41,
+      "in_ch": 4,
+      "dt_frames": 6,
+      "params": 66373,
+      "ms_gpu": 9.4,
+      "train_s": 113.5,
+      "n_hard_neg": 214,
+      "pre_ohem_best": {
+        "th": 0.68,
+        "global_auroc": 0.9453,
+        "tp": 43,
+        "fp": 41,
+        "fn": 60,
+        "precision": 0.5119,
+        "recall": 0.4175,
+        "f1": 0.4599,
+        "mean_iou": 0.4819
+      },
+      "ohem_th60": {
+        "th": 0.6,
+        "global_auroc": 0.9196,
+        "tp": 42,
+        "fp": 32,
+        "fn": 61,
+        "precision": 0.5676,
+        "recall": 0.4078,
+        "f1": 0.4746,
+        "mean_iou": 0.4537
+      },
+      "ohem_best": {
+        "th": 0.6,
+        "global_auroc": 0.9196,
+        "tp": 42,
+        "fp": 32,
+        "fn": 61,
+        "precision": 0.5676,
+        "recall": 0.4078,
+        "f1": 0.4746,
+        "mean_iou": 0.4537
+      },
+      "checkpoint": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\syn2pre_sdd_project\\12_classic_cnn_baseline\\results\\temporal_T1_3x3.pt"
+    },
+    {
+      "name": "T2_5x5_tempdiff",
+      "rf_px": 65,
+      "in_ch": 4,
+      "dt_frames": 6,
+      "params": 164677,
+      "ms_gpu": 12.35,
+      "train_s": 114.4,
+      "n_hard_neg": 297,
+      "pre_ohem_best": {
+        "th": 0.68,
+        "global_auroc": 0.9413,
+        "tp": 38,
+        "fp": 63,
+        "fn": 65,
+        "precision": 0.3762,
+        "recall": 0.3689,
+        "f1": 0.3725,
+        "mean_iou": 0.4644
+      },
+      "ohem_th60": {
+        "th": 0.6,
+        "global_auroc": 0.9235,
+        "tp": 36,
+        "fp": 52,
+        "fn": 67,
+        "precision": 0.4091,
+        "recall": 0.3495,
+        "f1": 0.377,
+        "mean_iou": 0.509
+      },
+      "ohem_best": {
+        "th": 0.5,
+        "global_auroc": 0.9235,
+        "tp": 53,
+        "fp": 85,
+        "fn": 50,
+        "precision": 0.3841,
+        "recall": 0.5146,
+        "f1": 0.4398,
+        "mean_iou": 0.4892
+      },
+      "checkpoint": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\syn2pre_sdd_project\\12_classic_cnn_baseline\\results\\temporal_T2_5x5.pt"
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+{
+  "synthetic_benchmark": {
+    "raw_rgb": {
+      "seen": {
+        "obj_f1": 1.0,
+        "obj_prec": 1.0,
+        "obj_rec": 1.0,
+        "cls_acc": 1.0,
+        "mean_pos_energy": 0.79
+      },
+      "unseen_vivid": {
+        "obj_f1": 0.9697,
+        "obj_prec": 0.9412,
+        "obj_rec": 1.0,
+        "cls_acc": 0.5,
+        "mean_pos_energy": 375.906
+      },
+      "unseen_isoluminant": {
+        "obj_f1": 0.6286,
+        "obj_prec": 1.0,
+        "obj_rec": 0.4583,
+        "cls_acc": 0.7708,
+        "mean_pos_energy": 151.682
+      },
+      "ood_energy_ratio_vivid": 475.83,
+      "ood_energy_ratio_iso": 192.003,
+      "elapsed_sec": 3.74
+    },
+    "luma_clahe": {
+      "seen": {
+        "obj_f1": 1.0,
+        "obj_prec": 1.0,
+        "obj_rec": 1.0,
+        "cls_acc": 1.0,
+        "mean_pos_energy": 0.264
+      },
+      "unseen_vivid": {
+        "obj_f1": 0.9091,
+        "obj_prec": 1.0,
+        "obj_rec": 0.8333,
+        "cls_acc": 0.7292,
+        "mean_pos_energy": 33.35
+      },
+      "unseen_isoluminant": {
+        "obj_f1": 0.0,
+        "obj_prec": 0.0,
+        "obj_rec": 0.0,
+        "cls_acc": 0.6042,
+        "mean_pos_energy": 9.722
+      },
+      "ood_energy_ratio_vivid": 126.326,
+      "ood_energy_ratio_iso": 36.826,
+      "elapsed_sec": 3.93
+    },
+    "retinex_gray_world": {
+      "seen": {
+        "obj_f1": 1.0,
+        "obj_prec": 1.0,
+        "obj_rec": 1.0,
+        "cls_acc": 1.0,
+        "mean_pos_energy": 0.618
+      },
+      "unseen_vivid": {
+        "obj_f1": 1.0,
+        "obj_prec": 1.0,
+        "obj_rec": 1.0,
+        "cls_acc": 0.5208,
+        "mean_pos_energy": 183.463
+      },
+      "unseen_isoluminant": {
+        "obj_f1": 0.8706,
+        "obj_prec": 1.0,
+        "obj_rec": 0.7708,
+        "cls_acc": 0.9167,
+        "mean_pos_energy": 124.931
+      },
+      "ood_energy_ratio_vivid": 296.866,
+      "ood_energy_ratio_iso": 202.154,
+      "elapsed_sec": 4.9
+    },
+    "opponent_invariant": {
+      "seen": {
+        "obj_f1": 1.0,
+        "obj_prec": 1.0,
+        "obj_rec": 1.0,
+        "cls_acc": 1.0,
+        "mean_pos_energy": 1.298
+      },
+      "unseen_vivid": {
+        "obj_f1": 0.9897,
+        "obj_prec": 0.9796,
+        "obj_rec": 1.0,
+        "cls_acc": 0.2083,
+        "mean_pos_energy": 302.448
+      },
+      "unseen_isoluminant": {
+        "obj_f1": 1.0,
+        "obj_prec": 1.0,
+        "obj_rec": 1.0,
+        "cls_acc": 0.2292,
+        "mean_pos_energy": 158.086
+      },
+      "ood_energy_ratio_vivid": 233.011,
+      "ood_energy_ratio_iso": 121.792,
+      "elapsed_sec": 4.23
+    },
+    "canonical_struct": {
+      "seen": {
+        "obj_f1": 1.0,
+        "obj_prec": 1.0,
+        "obj_rec": 1.0,
+        "cls_acc": 1.0,
+        "mean_pos_energy": 0.142
+      },
+      "unseen_vivid": {
+        "obj_f1": 1.0,
+        "obj_prec": 1.0,
+        "obj_rec": 1.0,
+        "cls_acc": 1.0,
+        "mean_pos_energy": 25.487
+      },
+      "unseen_isoluminant": {
+        "obj_f1": 1.0,
+        "obj_prec": 1.0,
+        "obj_rec": 1.0,
+        "cls_acc": 0.9792,
+        "mean_pos_energy": 21.93
+      },
+      "ood_energy_ratio_vivid": 179.486,
+      "ood_energy_ratio_iso": 154.437,
+      "elapsed_sec": 4.38
+    },
+    "lab_chroma_invariant": {
+      "seen": {
+        "obj_f1": 1.0,
+        "obj_prec": 1.0,
+        "obj_rec": 1.0,
+        "cls_acc": 1.0,
+        "mean_pos_energy": 1.765
+      },
+      "unseen_vivid": {
+        "obj_f1": 0.9897,
+        "obj_prec": 0.9796,
+        "obj_rec": 1.0,
+        "cls_acc": 0.2708,
+        "mean_pos_energy": 364.228
+      },
+      "unseen_isoluminant": {
+        "obj_f1": 0.9897,
+        "obj_prec": 0.9796,
+        "obj_rec": 1.0,
+        "cls_acc": 0.3125,
+        "mean_pos_energy": 156.812
+      },
+      "ood_energy_ratio_vivid": 206.361,
+      "ood_energy_ratio_iso": 88.845,
+      "elapsed_sec": 4.23
+    }
+  },
+  "real_sdd_benchmark": {},
+  "figure_path": "progetti\\sdd_video_annotator\\results\\color_invariance_synthetic\\color_invariance_comparison.png",
+  "forbidden_neural_modules": []
+}

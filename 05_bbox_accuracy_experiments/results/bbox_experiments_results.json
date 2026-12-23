@@ -1,0 +1,419 @@
+{
+  "experiment": "05_bbox_accuracy_experiments",
+  "exp_a_bbox_refinement": {
+    "n_train": 278,
+    "n_test": 179,
+    "n_test_shadow": 85,
+    "all_proposals": [
+      {
+        "method": "1. Proposta Grezza (Nessun Raffinamento)",
+        "n_boxes": 179,
+        "mean_iou": 0.574,
+        "median_iou": 0.5572,
+        "iou_ge_50": 0.7765,
+        "iou_ge_70": 0.1173,
+        "mean_center_err_px": 12.96,
+        "median_center_err_px": 10.87
+      },
+      {
+        "method": "2. Concat. Grezza 1-Step (Stretch)",
+        "n_boxes": 179,
+        "mean_iou": 0.6215,
+        "median_iou": 0.6304,
+        "iou_ge_50": 0.8268,
+        "iou_ge_70": 0.2961,
+        "mean_center_err_px": 10.76,
+        "median_center_err_px": 8.24
+      },
+      {
+        "method": "3. Doppia Sfera + Cue Bordi 1-Step (Stretch)",
+        "n_boxes": 179,
+        "mean_iou": 0.6224,
+        "median_iou": 0.6277,
+        "iou_ge_50": 0.838,
+        "iou_ge_70": 0.2737,
+        "mean_center_err_px": 10.55,
+        "median_center_err_px": 7.56
+      },
+      {
+        "method": "4. Sfera + Letterbox + Multi-Scala 1-Step",
+        "n_boxes": 179,
+        "mean_iou": 0.6114,
+        "median_iou": 0.6123,
+        "iou_ge_50": 0.7989,
+        "iou_ge_70": 0.2514,
+        "mean_center_err_px": 10.65,
+        "median_center_err_px": 7.55
+      },
+      {
+        "method": "5. Sfera + Letterbox + Multi-Scala 2-Step Iterativo",
+        "n_boxes": 179,
+        "mean_iou": 0.5753,
+        "median_iou": 0.5828,
+        "iou_ge_50": 0.6927,
+        "iou_ge_70": 0.2458,
+        "mean_center_err_px": 11.77,
+        "median_center_err_px": 8.58
+      },
+      {
+        "method": "6. Solo Regressore Coda d'Ombra (24 cue bordi)",
+        "n_boxes": 179,
+        "mean_iou": 0.6321,
+        "median_iou": 0.6567,
+        "iou_ge_50": 0.8268,
+        "iou_ge_70": 0.352,
+        "mean_center_err_px": 9.78,
+        "median_center_err_px": 6.97
+      }
+    ],
+    "shadow_subset": [
+      {
+        "method": "Proposta Grezza (Solo Code d'Ombra)",
+        "n_boxes": 85,
+        "mean_iou": 0.5358,
+        "median_iou": 0.533,
+        "iou_ge_50": 0.6824,
+        "iou_ge_70": 0.0118,
+        "mean_center_err_px": 13.94,
+        "median_center_err_px": 12.85
+      },
+      {
+        "method": "Regressore Coda d'Ombra (24 cue)",
+        "n_boxes": 85,
+        "mean_iou": 0.705,
+        "median_iou": 0.7106,
+        "iou_ge_50": 0.9765,
+        "iou_ge_70": 0.5647,
+        "mean_center_err_px": 6.54,
+        "median_center_err_px": 4.93
+      },
+      {
+        "method": "Sfera+Letterbox 2-Step (Solo Ombre)",
+        "n_boxes": 85,
+        "mean_iou": 0.6647,
+        "median_iou": 0.6798,
+        "iou_ge_50": 0.9059,
+        "iou_ge_70": 0.4235,
+        "mean_center_err_px": 8.88,
+        "median_center_err_px": 6.72
+      }
+    ],
+    "syn2pre_ticks": 895
+  },
+  "exp_b_multispace_spheres": {
+    "n_witnesses": 439,
+    "n_test": 863,
+    "models": [
+      {
+        "name": "1. Solo Immagine (z-score)",
+        "feature_dim": 768,
+        "obj_auroc": 0.6889,
+        "obj_f1": 0.7607,
+        "cls_acc": 0.119,
+        "cls_macro_f1": 0.1087,
+        "t_eff": 19.2
+      },
+      {
+        "name": "2. Solo Wavelet+Fisher+Sfera",
+        "feature_dim": 6,
+        "obj_auroc": 0.8156,
+        "obj_f1": 0.7855,
+        "cls_acc": 0.4405,
+        "cls_macro_f1": 0.3537,
+        "t_eff": 0.012
+      },
+      {
+        "name": "3. Solo Fourier–Mellin+Fisher+Sfera",
+        "feature_dim": 6,
+        "obj_auroc": 0.8056,
+        "obj_f1": 0.7714,
+        "cls_acc": 0.453,
+        "cls_macro_f1": 0.3435,
+        "t_eff": 0.012
+      },
+      {
+        "name": "4. Solo HOG+Fisher+Sfera",
+        "feature_dim": 6,
+        "obj_auroc": 0.794,
+        "obj_f1": 0.7489,
+        "cls_acc": 0.3716,
+        "cls_macro_f1": 0.2265,
+        "t_eff": 0.012
+      },
+      {
+        "name": "5. Doppia Sfera (Img + WS/Fisher)",
+        "feature_dim": 774,
+        "obj_auroc": 0.8502,
+        "obj_f1": 0.7966,
+        "cls_acc": 0.4468,
+        "cls_macro_f1": 0.3586,
+        "t_eff": 0.0146
+      },
+      {
+        "name": "6. Tripla Sfera (Img + FM/F + WS/F)",
+        "feature_dim": 780,
+        "obj_auroc": 0.8463,
+        "obj_f1": 0.7958,
+        "cls_acc": 0.4342,
+        "cls_macro_f1": 0.3591,
+        "t_eff": 0.016
+      },
+      {
+        "name": "7. Quadrupla Sfera (Img+FM+WS+HOG)",
+        "feature_dim": 786,
+        "obj_auroc": 0.8729,
+        "obj_f1": 0.8191,
+        "cls_acc": 0.4071,
+        "cls_macro_f1": 0.3217,
+        "t_eff": 0.017
+      }
+    ]
+  },
+  "exp_c_back_to_box": {
+    "train_canonical_wh_2360": {
+      "Pedestrian": [
+        43.5,
+        56.6
+      ],
+      "Biker": [
+        45.2,
+        60.4
+      ],
+      "Skater": [
+        43.5,
+        67.8
+      ],
+      "Cart": [
+        42.7,
+        66.8
+      ],
+      "Car": [
+        79.0,
+        73.1
+      ],
+      "Bus": [
+        152.1,
+        97.8
+      ]
+    },
+    "overall": [
+      {
+        "method": "1. Box Grezzi Annotatore Auto",
+        "n_boxes": 22312,
+        "mean_iou": 0.2579,
+        "median_iou": 0.2456,
+        "iou_ge_50": 0.0518,
+        "iou_ge_70": 0.0039,
+        "mean_center_err_px": 31.22,
+        "median_center_err_px": 29.0
+      },
+      {
+        "method": "2. Mediana Temporale + EMA",
+        "n_boxes": 22312,
+        "mean_iou": 0.2551,
+        "median_iou": 0.2429,
+        "iou_ge_50": 0.0463,
+        "iou_ge_70": 0.0026,
+        "mean_center_err_px": 31.86,
+        "median_center_err_px": 29.5
+      },
+      {
+        "method": "3. Filtro Velocità + Rigetto Salti Ombra",
+        "n_boxes": 22312,
+        "mean_iou": 0.2547,
+        "median_iou": 0.2426,
+        "iou_ge_50": 0.0464,
+        "iou_ge_70": 0.0026,
+        "mean_center_err_px": 32.04,
+        "median_center_err_px": 29.54
+      },
+      {
+        "method": "4. Feedback Back-to-Box (Taglia Canonica TRAIN)",
+        "n_boxes": 22312,
+        "mean_iou": 0.276,
+        "median_iou": 0.2712,
+        "iou_ge_50": 0.092,
+        "iou_ge_70": 0.0046,
+        "mean_center_err_px": 32.04,
+        "median_center_err_px": 29.54
+      }
+    ],
+    "per_video": {
+      "coupa/video0": {
+        "n_matched_boxes": 2450,
+        "raw": {
+          "method": "raw",
+          "n_boxes": 2450,
+          "mean_iou": 0.2457,
+          "median_iou": 0.22,
+          "iou_ge_50": 0.0249,
+          "iou_ge_70": 0.0024,
+          "mean_center_err_px": 13.84,
+          "median_center_err_px": 13.9
+        },
+        "smooth": {
+          "method": "smooth",
+          "n_boxes": 2450,
+          "mean_iou": 0.2425,
+          "median_iou": 0.2173,
+          "iou_ge_50": 0.0257,
+          "iou_ge_70": 0.0012,
+          "mean_center_err_px": 14.85,
+          "median_center_err_px": 14.74
+        },
+        "vel_gated": {
+          "method": "vel_gated",
+          "n_boxes": 2450,
+          "mean_iou": 0.2425,
+          "median_iou": 0.2173,
+          "iou_ge_50": 0.0257,
+          "iou_ge_70": 0.0012,
+          "mean_center_err_px": 14.85,
+          "median_center_err_px": 14.74
+        },
+        "class_prior": {
+          "method": "class_prior",
+          "n_boxes": 2450,
+          "mean_iou": 0.3399,
+          "median_iou": 0.3292,
+          "iou_ge_50": 0.0743,
+          "iou_ge_70": 0.0012,
+          "mean_center_err_px": 14.85,
+          "median_center_err_px": 14.74
+        }
+      },
+      "gates/video2": {
+        "n_matched_boxes": 1807,
+        "raw": {
+          "method": "raw",
+          "n_boxes": 1807,
+          "mean_iou": 0.2695,
+          "median_iou": 0.2361,
+          "iou_ge_50": 0.1146,
+          "iou_ge_70": 0.0238,
+          "mean_center_err_px": 20.42,
+          "median_center_err_px": 18.44
+        },
+        "smooth": {
+          "method": "smooth",
+          "n_boxes": 1807,
+          "mean_iou": 0.2695,
+          "median_iou": 0.2357,
+          "iou_ge_50": 0.119,
+          "iou_ge_70": 0.0227,
+          "mean_center_err_px": 21.06,
+          "median_center_err_px": 18.99
+        },
+        "vel_gated": {
+          "method": "vel_gated",
+          "n_boxes": 1807,
+          "mean_iou": 0.27,
+          "median_iou": 0.2358,
+          "iou_ge_50": 0.119,
+          "iou_ge_70": 0.0227,
+          "mean_center_err_px": 21.0,
+          "median_center_err_px": 18.96
+        },
+        "class_prior": {
+          "method": "class_prior",
+          "n_boxes": 1807,
+          "mean_iou": 0.3142,
+          "median_iou": 0.2858,
+          "iou_ge_50": 0.1644,
+          "iou_ge_70": 0.0194,
+          "mean_center_err_px": 21.0,
+          "median_center_err_px": 18.96
+        }
+      },
+      "little/video0": {
+        "n_matched_boxes": 17263,
+        "raw": {
+          "method": "raw",
+          "n_boxes": 17263,
+          "mean_iou": 0.2507,
+          "median_iou": 0.2441,
+          "iou_ge_50": 0.0399,
+          "iou_ge_70": 0.0022,
+          "mean_center_err_px": 35.88,
+          "median_center_err_px": 34.31
+        },
+        "smooth": {
+          "method": "smooth",
+          "n_boxes": 17263,
+          "mean_iou": 0.2476,
+          "median_iou": 0.242,
+          "iou_ge_50": 0.0327,
+          "iou_ge_70": 0.0008,
+          "mean_center_err_px": 36.49,
+          "median_center_err_px": 34.95
+        },
+        "vel_gated": {
+          "method": "vel_gated",
+          "n_boxes": 17263,
+          "mean_iou": 0.2471,
+          "median_iou": 0.2415,
+          "iou_ge_50": 0.0328,
+          "iou_ge_70": 0.0008,
+          "mean_center_err_px": 36.72,
+          "median_center_err_px": 35.0
+        },
+        "class_prior": {
+          "method": "class_prior",
+          "n_boxes": 17263,
+          "mean_iou": 0.2542,
+          "median_iou": 0.2416,
+          "iou_ge_50": 0.0736,
+          "iou_ge_70": 0.0037,
+          "mean_center_err_px": 36.72,
+          "median_center_err_px": 35.0
+        }
+      },
+      "nexus/video5": {
+        "n_matched_boxes": 792,
+        "raw": {
+          "method": "raw",
+          "n_boxes": 792,
+          "mean_iou": 0.4281,
+          "median_iou": 0.4307,
+          "iou_ge_50": 0.2525,
+          "iou_ge_70": 0.0,
+          "mean_center_err_px": 7.94,
+          "median_center_err_px": 6.8
+        },
+        "smooth": {
+          "method": "smooth",
+          "n_boxes": 792,
+          "mean_iou": 0.4245,
+          "median_iou": 0.4304,
+          "iou_ge_50": 0.2399,
+          "iou_ge_70": 0.0013,
+          "mean_center_err_px": 8.36,
+          "median_center_err_px": 7.21
+        },
+        "vel_gated": {
+          "method": "vel_gated",
+          "n_boxes": 792,
+          "mean_iou": 0.4244,
+          "median_iou": 0.4309,
+          "iou_ge_50": 0.2412,
+          "iou_ge_70": 0.0,
+          "mean_center_err_px": 8.37,
+          "median_center_err_px": 7.23
+        },
+        "class_prior": {
+          "method": "class_prior",
+          "n_boxes": 792,
+          "mean_iou": 0.4659,
+          "median_iou": 0.4727,
+          "iou_ge_50": 0.3838,
+          "iou_ge_70": 0.0,
+          "mean_center_err_px": 8.37,
+          "median_center_err_px": 7.23
+        }
+      }
+    }
+  },
+  "figure_path": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\syn2pre_sdd_project\\05_bbox_accuracy_experiments\\figures\\fig_bbox_accuracy_suite.png",
+  "elapsed_sec": 82.66,
+  "forbidden_neural_modules": []
+}

@@ -1,0 +1,598 @@
+{
+  "sdd_root": "/Users/denis/.cache/kagglehub/datasets/aryashah2k/stanford-drone-dataset/versions/2",
+  "num_scenes": 8,
+  "scenes": [
+    "bookstore",
+    "coupa",
+    "deathCircle",
+    "gates",
+    "hyang",
+    "little",
+    "nexus",
+    "quad"
+  ],
+  "total_videos": 60,
+  "total_rows": 10616256,
+  "total_tracks": 10300,
+  "class_tracks": {
+    "Biker": 4210,
+    "Pedestrian": 5232,
+    "Skater": 292,
+    "Cart": 174,
+    "Car": 316,
+    "Bus": 76
+  },
+  "class_rows": {
+    "Biker": 3636291,
+    "Pedestrian": 5936065,
+    "Skater": 161556,
+    "Cart": 102957,
+    "Car": 724311,
+    "Bus": 55076
+  },
+  "class_visible_rows": {
+    "Biker": 1699020,
+    "Pedestrian": 4094713,
+    "Skater": 83071,
+    "Cart": 63007,
+    "Car": 667719,
+    "Bus": 42513
+  },
+  "class_occ_rows": {
+    "Biker": 120484,
+    "Pedestrian": 321016,
+    "Skater": 5994,
+    "Car": 853,
+    "Bus": 70,
+    "Cart": 1634
+  },
+  "class_lost_rows": {
+    "Biker": 1937271,
+    "Pedestrian": 1841352,
+    "Skater": 78485,
+    "Cart": 39950,
+    "Car": 56592,
+    "Bus": 12563
+  },
+  "flags": {
+    "lost": {
+      "count": 3966213,
+      "pct_of_rows": 37.36
+    },
+    "generated": {
+      "count": 10445131,
+      "pct_of_rows": 98.388
+    },
+    "occluded": {
+      "count": 450051,
+      "pct_of_rows": 4.239
+    },
+    "lost_and_occluded": {
+      "count": 107597,
+      "pct_of_rows": 1.014
+    },
+    "visible_and_occluded": {
+      "count": 342454,
+      "pct_of_rows": 3.226
+    }
+  },
+  "tracks_with_any_occluded": {
+    "count": 2241,
+    "pct": 21.76
+  },
+  "tracks_with_visible_occluded": {
+    "count": 2115,
+    "pct": 20.53
+  },
+  "track_duration_frames_all": {
+    "mean": 1030.7,
+    "std": 990.16,
+    "min": 6,
+    "p25": 532.0,
+    "median": 928.0,
+    "p75": 1032.0,
+    "p95": 2057.0,
+    "max": 12272
+  },
+  "track_duration_frames_visible": {
+    "mean": 645.64,
+    "std": 964.89,
+    "min": 0,
+    "p25": 240.0,
+    "median": 446.5,
+    "p75": 729.0,
+    "p95": 1692.199999999997,
+    "max": 12272,
+    "ge_240_frames_8s": 7750
+  },
+  "visible_occluded_run_frames": {
+    "num_runs": 3013,
+    "mean": 113.66,
+    "median": 70.0,
+    "p75": 150.0,
+    "p95": 392.0,
+    "max": 2245
+  },
+  "scene_stats": {
+    "bookstore": {
+      "num_videos": 7,
+      "videos": [
+        "video0",
+        "video1",
+        "video2",
+        "video3",
+        "video4",
+        "video5",
+        "video6"
+      ],
+      "num_rows": 1644901,
+      "num_tracks": 1645,
+      "lost_rows": 678649,
+      "occluded_rows": 80741,
+      "lost_pct": 41.26,
+      "occluded_pct": 4.91,
+      "class_tracks": {
+        "Biker": 666,
+        "Pedestrian": 896,
+        "Skater": 50,
+        "Cart": 6,
+        "Car": 17,
+        "Bus": 10
+      },
+      "resolutions_sample": [
+        1424,
+        1088
+      ]
+    },
+    "coupa": {
+      "num_videos": 4,
+      "videos": [
+        "video0",
+        "video1",
+        "video2",
+        "video3"
+      ],
+      "num_rows": 603762,
+      "num_tracks": 425,
+      "lost_rows": 182028,
+      "occluded_rows": 16025,
+      "lost_pct": 30.15,
+      "occluded_pct": 2.65,
+      "class_tracks": {
+        "Biker": 122,
+        "Pedestrian": 297,
+        "Cart": 2,
+        "Car": 2,
+        "Skater": 2
+      },
+      "resolutions_sample": [
+        1980,
+        1093
+      ]
+    },
+    "deathCircle": {
+      "num_videos": 5,
+      "videos": [
+        "video0",
+        "video1",
+        "video2",
+        "video3",
+        "video4"
+      ],
+      "num_rows": 2398316,
+      "num_tracks": 2830,
+      "lost_rows": 1048929,
+      "occluded_rows": 87655,
+      "lost_pct": 43.74,
+      "occluded_pct": 3.65,
+      "class_tracks": {
+        "Pedestrian": 917,
+        "Biker": 1548,
+        "Skater": 107,
+        "Car": 108,
+        "Bus": 18,
+        "Cart": 132
+      },
+      "resolutions_sample": [
+        1630,
+        1948
+      ]
+    },
+    "gates": {
+      "num_videos": 9,
+      "videos": [
+        "video0",
+        "video1",
+        "video2",
+        "video3",
+        "video4",
+        "video5",
+        "video6",
+        "video7",
+        "video8"
+      ],
+      "num_rows": 1031759,
+      "num_tracks": 1249,
+      "lost_rows": 435184,
+      "occluded_rows": 102124,
+      "lost_pct": 42.18,
+      "occluded_pct": 9.9,
+      "class_tracks": {
+        "Biker": 666,
+        "Cart": 4,
+        "Skater": 51,
+        "Pedestrian": 510,
+        "Car": 10,
+        "Bus": 8
+      },
+      "resolutions_sample": [
+        1325,
+        1973
+      ]
+    },
+    "hyang": {
+      "num_videos": 15,
+      "videos": [
+        "video0",
+        "video1",
+        "video2",
+        "video3",
+        "video4",
+        "video5",
+        "video6",
+        "video7",
+        "video8",
+        "video9",
+        "video10",
+        "video11",
+        "video12",
+        "video13",
+        "video14"
+      ],
+      "num_rows": 2326629,
+      "num_tracks": 1980,
+      "lost_rows": 777376,
+      "occluded_rows": 70113,
+      "lost_pct": 33.41,
+      "occluded_pct": 3.01,
+      "class_tracks": {
+        "Pedestrian": 1233,
+        "Biker": 667,
+        "Cart": 17,
+        "Skater": 52,
+        "Car": 7,
+        "Bus": 4
+      },
+      "resolutions_sample": [
+        1455,
+        1925
+      ]
+    },
+    "little": {
+      "num_videos": 4,
+      "videos": [
+        "video0",
+        "video1",
+        "video2",
+        "video3"
+      ],
+      "num_rows": 606724,
+      "num_tracks": 656,
+      "lost_rows": 340196,
+      "occluded_rows": 29622,
+      "lost_pct": 56.07,
+      "occluded_pct": 4.88,
+      "class_tracks": {
+        "Pedestrian": 227,
+        "Biker": 419,
+        "Bus": 3,
+        "Skater": 6,
+        "Car": 1
+      },
+      "resolutions_sample": [
+        1417,
+        2019
+      ]
+    },
+    "nexus": {
+      "num_videos": 12,
+      "videos": [
+        "video0",
+        "video1",
+        "video2",
+        "video3",
+        "video4",
+        "video5",
+        "video6",
+        "video7",
+        "video8",
+        "video9",
+        "video10",
+        "video11"
+      ],
+      "num_rows": 1975634,
+      "num_tracks": 1456,
+      "lost_rows": 494098,
+      "occluded_rows": 63771,
+      "lost_pct": 25.01,
+      "occluded_pct": 3.23,
+      "class_tracks": {
+        "Pedestrian": 1101,
+        "Biker": 114,
+        "Cart": 13,
+        "Skater": 24,
+        "Car": 171,
+        "Bus": 33
+      },
+      "resolutions_sample": [
+        1330,
+        1947
+      ]
+    },
+    "quad": {
+      "num_videos": 4,
+      "videos": [
+        "video0",
+        "video1",
+        "video2",
+        "video3"
+      ],
+      "num_rows": 28531,
+      "num_tracks": 59,
+      "lost_rows": 9753,
+      "occluded_rows": 0,
+      "lost_pct": 34.18,
+      "occluded_pct": 0.0,
+      "class_tracks": {
+        "Pedestrian": 51,
+        "Biker": 8
+      },
+      "resolutions_sample": [
+        1983,
+        1088
+      ]
+    }
+  },
+  "video_resolutions": {
+    "bookstore_video0": [
+      1424,
+      1088
+    ],
+    "bookstore_video1": [
+      1422,
+      1079
+    ],
+    "bookstore_video2": [
+      1422,
+      1079
+    ],
+    "bookstore_video3": [
+      1322,
+      1079
+    ],
+    "bookstore_video4": [
+      1322,
+      1079
+    ],
+    "bookstore_video5": [
+      1322,
+      1079
+    ],
+    "bookstore_video6": [
+      1322,
+      1079
+    ],
+    "coupa_video0": [
+      1980,
+      1093
+    ],
+    "coupa_video1": [
+      1980,
+      1093
+    ],
+    "coupa_video2": [
+      1980,
+      1093
+    ],
+    "coupa_video3": [
+      1980,
+      1093
+    ],
+    "deathCircle_video0": [
+      1630,
+      1948
+    ],
+    "deathCircle_video1": [
+      1409,
+      1916
+    ],
+    "deathCircle_video2": [
+      1436,
+      1959
+    ],
+    "deathCircle_video3": [
+      1400,
+      1904
+    ],
+    "deathCircle_video4": [
+      1452,
+      1994
+    ],
+    "gates_video0": [
+      1325,
+      1973
+    ],
+    "gates_video1": [
+      1425,
+      1973
+    ],
+    "gates_video2": [
+      1325,
+      1973
+    ],
+    "gates_video3": [
+      1432,
+      2002
+    ],
+    "gates_video4": [
+      1434,
+      1982
+    ],
+    "gates_video5": [
+      1426,
+      2011
+    ],
+    "gates_video6": [
+      1326,
+      2011
+    ],
+    "gates_video7": [
+      1334,
+      1982
+    ],
+    "gates_video8": [
+      1334,
+      1982
+    ],
+    "hyang_video0": [
+      1455,
+      1925
+    ],
+    "hyang_video1": [
+      1445,
+      2002
+    ],
+    "hyang_video2": [
+      1433,
+      841
+    ],
+    "hyang_video3": [
+      1433,
+      741
+    ],
+    "hyang_video4": [
+      1340,
+      1730
+    ],
+    "hyang_video5": [
+      1454,
+      1991
+    ],
+    "hyang_video6": [
+      1416,
+      848
+    ],
+    "hyang_video7": [
+      1450,
+      1940
+    ],
+    "hyang_video8": [
+      1350,
+      1940
+    ],
+    "hyang_video9": [
+      1350,
+      1940
+    ],
+    "hyang_video10": [
+      1416,
+      748
+    ],
+    "hyang_video11": [
+      1416,
+      748
+    ],
+    "hyang_video12": [
+      1316,
+      848
+    ],
+    "hyang_video13": [
+      1316,
+      748
+    ],
+    "hyang_video14": [
+      1316,
+      748
+    ],
+    "little_video0": [
+      1417,
+      2019
+    ],
+    "little_video1": [
+      1322,
+      1945
+    ],
+    "little_video2": [
+      1322,
+      1945
+    ],
+    "little_video3": [
+      1422,
+      1945
+    ],
+    "nexus_video0": [
+      1330,
+      1947
+    ],
+    "nexus_video1": [
+      1430,
+      1947
+    ],
+    "nexus_video2": [
+      1330,
+      1947
+    ],
+    "nexus_video3": [
+      1184,
+      1759
+    ],
+    "nexus_video4": [
+      1284,
+      1759
+    ],
+    "nexus_video5": [
+      1184,
+      1759
+    ],
+    "nexus_video6": [
+      1331,
+      1962
+    ],
+    "nexus_video7": [
+      1431,
+      1962
+    ],
+    "nexus_video8": [
+      1331,
+      1962
+    ],
+    "nexus_video9": [
+      1411,
+      1980
+    ],
+    "nexus_video10": [
+      1311,
+      1980
+    ],
+    "nexus_video11": [
+      1311,
+      1980
+    ],
+    "quad_video0": [
+      1983,
+      1088
+    ],
+    "quad_video1": [
+      1983,
+      1088
+    ],
+    "quad_video2": [
+      1983,
+      1088
+    ],
+    "quad_video3": [
+      1983,
+      1088
+    ]
+  }
+}

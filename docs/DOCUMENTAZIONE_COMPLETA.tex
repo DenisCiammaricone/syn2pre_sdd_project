@@ -1,0 +1,802 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+  \defaultfontfeatures{Ligatures=TeX}
+\fi
+
+\usepackage[italian]{babel}
+\usepackage[margin=2.1cm, headheight=15pt]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{listings}
+\usepackage[hidelinks,colorlinks=true,linkcolor=NavyAccent,urlcolor=BlueAccent,citecolor=NavyAccent]{hyperref}
+
+% Palette accademica pulita
+\definecolor{NavyAccent}{HTML}{0F2C59}
+\definecolor{BlueAccent}{HTML}{1D4ED8}
+\definecolor{SoftBg}{HTML}{F3F6FB}
+\definecolor{CalloutBorder}{HTML}{1D4ED8}
+\definecolor{TableHead}{HTML}{0F172A}
+\definecolor{TableStripe}{HTML}{F8FAFC}
+\definecolor{CodeBg}{HTML}{F1F5F9}
+\definecolor{MutedText}{HTML}{475569}
+
+% Macro di comodità
+\newcommand{\synpre}{\textsc{Syn}$^2$\textsc{Pre}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\thead}[1]{\textcolor{white}{\textbf{#1}}}
+
+% Stile sezioni
+\titleformat{\section}{\Large\bfseries\color{NavyAccent}}{\thesection}{0.7em}{}[\vspace{2pt}\titlerule]
+\titleformat{\subsection}{\large\bfseries\color{NavyAccent}}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{BlueAccent}}{\thesubsubsection}{0.5em}{}
+
+% Header e footer
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{MutedText}\synpre{} sullo Stanford Drone Dataset --- Documentazione Unificata}
+\fancyhead[R]{\footnotesize\color{MutedText}\code{syn2pre\_sdd\_project}}
+\fancyfoot[C]{\footnotesize\color{MutedText}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Box callout
+\tcbset{
+  callout/.style={
+    colback=SoftBg,
+    colframe=CalloutBorder,
+    colbacktitle=NavyAccent,
+    coltitle=white,
+    boxrule=0pt,
+    leftrule=3.5pt,
+    arc=3pt,
+    left=10pt, right=10pt, top=7pt, bottom=7pt,
+    fonttitle=\bfseries\color{white},
+  }
+}
+
+% Stile codice / alberi directory
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  backgroundcolor=\color{CodeBg},
+  frame=single,
+  rulecolor=\color{black!15},
+  breaklines=true,
+  columns=fullflexible,
+  xleftmargin=6pt,
+  xrightmargin=6pt,
+  aboveskip=8pt,
+  belowskip=8pt,
+  showstringspaces=false,
+  literate={├}{|--}3 {└}{`--}3 {─}{-}1 {│}{|}1 {²}{$^2$}1 {→}{->}2 {—}{--}2
+}
+
+\captionsetup{
+  font=small,
+  labelfont={bf,color=NavyAccent},
+  margin=8pt
+}
+
+\setlist[itemize]{itemsep=3pt, topsep=4pt}
+\setlist[enumerate]{itemsep=3pt, topsep=4pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.12}
+
+\begin{document}
+
+% ==================== COPERTINA / FRONTESPIZIO ====================
+\thispagestyle{empty}
+\begin{center}
+  \vspace*{0.4cm}
+  {\small\bfseries\color{BlueAccent}\MakeUppercase{Documentazione Tecnica e Scientifica Unificata}}\\[0.5cm]
+  {\Huge\bfseries\color{NavyAccent} \synpre{} sullo Stanford Drone Dataset}\\[0.3cm]
+  {\Large\color{MutedText} Dal Ragionamento su Traiettorie all'Annotazione Video e ai Limiti Visivi}\\[0.8cm]
+  \rule{\textwidth}{1.2pt}\\[0.5cm]
+\end{center}
+
+\begin{tcolorbox}[callout, title={Scheda del Progetto Unificato}]
+\begin{tabularx}{\linewidth}{@{}l >{\raggedright\arraybackslash}X@{}}
+  \textbf{Directory Unificata:} & \code{progetti/syn2pre\_sdd\_project/} \\
+  \textbf{Moduli Integrati:} & \code{01\_trajectory\_reasoning} (ex \code{esame\_video\_annotator}), \code{02\_video\_annotator} (ex \code{sdd\_video\_annotator}), \code{03\_vision\_limits\_diagnostics} (ex \code{syn2pre\_vision\_limits}) \\
+  \textbf{Kernel Eseguito:} & \synpre{} (\code{Syn2Pre\_School\_04} / \code{Core 3 LF3}, CoreISA 0.1) \\
+  \textbf{Dataset di Riferimento:} & Stanford Drone Dataset (SDD --- 60 video aerei, 8 scene campus, 10,6 milioni di righe) \\
+  \textbf{Data:} & Dicembre 2026 \\
+\end{tabularx}
+\end{tcolorbox}
+
+\vspace{0.3cm}
+\tableofcontents
+\clearpage
+
+% ==================== SEZIONE 1 ====================
+\section{Sintesi Esecutiva: il Filo Conduttore del Progetto (``Chiudere il Cerchio'')}
+
+Questo documento raccoglie e unifica l'intero percorso sperimentale condotto sul kernel relazionale \textbf{\synpre{}} applicato allo \textbf{Stanford Drone Dataset (SDD)}, riorganizzando in un unico progetto coerente (\code{progetti/syn2pre\_sdd\_project/}) tre filoni strettamente collegati che rispondono a una domanda scientifica precisa: \emph{qual è il confine esatto tra ciò che \synpre{} sa fare in modo eccellente e ciò in cui invece fallisce strutturalmente nella comprensione di video reali?}
+
+Il percorso si articola in \textbf{tre atti consecutivi}, ciascuno nato dalle evidenze del precedente:
+
+\begin{enumerate}
+  \item \textbf{Atto I --- Ragionamento su Traiettorie e Occlusioni (\code{01\_trajectory\_reasoning}, ex \code{esame\_video\_annotator}):}
+  Partendo dalle traiettorie già estratte dallo Stanford Drone Dataset, abbiamo costruito \textbf{una singola architettura relazionale unificata su \synpre{}} per risolvere congiuntamente riconoscimento di classe e manovra, forecasting del futuro, riempimento (\emph{infilling}) di occlusioni e query inverse. I risultati sono \textbf{molto solidi}: senza mai vedere una sola occlusione in fase di addestramento (\emph{zero-shot}), \synpre{} supera nettamente reti neurali (MLP e BiGRU) quando la forma dell'occlusione cambia rispetto al training, offre \textbf{forecasting multimodale nativo} ($\text{minADE}_{20} = 9{,}50\text{ px}$ sui pedoni), esegue \textbf{inferenza bidirezionale} e rileva \textbf{contraddizioni logiche} in meno di $5\text{ ms}$ per query su CPU.
+
+  \item \textbf{Atto II --- Tentativo di Chiudere la Pipeline sui Video Grezzi (\code{02\_video\_annotator}, ex \code{sdd\_video\_annotator}):}
+  Il limite più evidente dell'Atto I era la dipendenza dalle annotazioni umane (\code{annotations.txt}) a monte. Ci siamo quindi chiesti: \emph{possiamo eliminare l'oracolo umano e generare \code{annotations.txt} direttamente dai file \code{.mov} usando esclusivamente \synpre{} (zero reti neurali)?} Abbiamo progettato una pipeline completa e testato sistematicamente \textbf{sette famiglie di miglioramenti} (sottrazione di sfondo + saliency \code{single\_frame}, differenziazione netta su 3 frame \code{sharp\_diff}, filtri fisici anti-ombra e gate binario, scansione a tasselli/chunk paralleli, pre-processing invariante al colore, scaling a 45 video / $286.141$ campioni, plasticità LF3 e descrittori spettrali). Sebbene su video sintetici controllati la pipeline funzioni bene (\textbf{78,9\% F1}), sui \textbf{video reali SDD mai visti} le prestazioni incontrano un tetto basso e ostinato (\textbf{F1 tipicamente tra 15\% e 39\%} sugli oggetti in movimento, \textbf{0\% sugli oggetti fermi}, \textbf{MOTA negativo} quasi ovunque). Eppure, collegando questo annotatore rumoroso al modulo cinematico dell'Atto I (\emph{ponte End-to-End}), emerge una scoperta notevole: il solo ragionamento cinematico di \synpre{} \textbf{corregge drasticamente gli errori di classificazione visiva}, portando l'accuratezza di classe dal \textbf{44,6\% all'83,7\%}.
+
+  \item \textbf{Atto III --- Diagnosi Scientifica dei Limiti Visivi (\code{03\_vision\_limits\_diagnostics}, ex \code{syn2pre\_vision\_limits}):}
+  Per non fermarci a un risultato empirico negativo senza spiegazione, abbiamo progettato \textbf{7 esperimenti diagnostici controllati} che dimostrano \emph{perché} \synpre{} fatica sui pixel naturali. Le basse performance di \code{02\_video\_annotator} \textbf{non dipendono da soglie calibrate male o da carenza di dati}, ma da quattro limiti strutturali del confronto diretto su immagini ad alta variabilità (concentrazione delle distanze, assenza di invarianza spaziale/fotometrica, dipendenza da scorciatoie geometriche e sovrapposizione delle classi nello spazio dei pixel). L'ultimo esperimento (Exp 7) dimostra inoltre che trasformare prima l'immagine in uno spazio armonico invariante (\emph{Fourier--Mellin 2D} o \emph{Wavelet Scattering 2D}, analogo 2D dello spettrogramma audio) produce un enorme salto di qualità sui ritagli isolati (accuratezza pura da \textbf{11,9\% a 44,0\%}), chiarendo esattamente \textbf{fin dove può arrivare una trasformazione matematica fissa} e dove invece serve un front-end percettivo appreso.
+\end{enumerate}
+
+\begin{tcolorbox}[callout, title={Conclusione di fondo del cerchio chiuso}]
+\synpre{} è \textbf{strutturalmente inadatto} a sostituire un detector visivo su pixel grezzi, ma è \textbf{straordinariamente efficace} come motore relazionale e cinematico su rappresentazioni compatte e semanticamente allineate. Il risultato del progetto non è ``\synpre{} non funziona'', bensì la dimostrazione sperimentale precisa del \textbf{perché va usato in un'architettura ibrida}: un front-end percettivo leggero estrae le tracce dai pixel, mentre \synpre{} governa il ragionamento robusto alle occlusioni, la correzione cinematica, la previsione multimodale e la verifica di coerenza.
+\end{tcolorbox}
+
+% ==================== SEZIONE 2 ====================
+\section{Come Funziona \synpre{} in Parole Semplici (Senza Eccessivo Formalismo)}
+
+Per leggere tutto il resto del documento non occorre addentrarsi nei dettagli matematici del kernel \code{CoreISA 0.1}. Basta avere chiari \textbf{cinque meccanismi intuitivi} che spiegano sia i successi dell'Atto I sia i fallimenti dell'Atto II:
+
+\begin{enumerate}
+  \item \textbf{Memoria di esempi (\emph{Witness}):} invece di addestrare per ore milioni di pesi tramite discesa del gradiente come una rete neurale, \synpre{} memorizza una tabella (chiamata \code{Instruction}) composta da $N$ esempi reali completi, detti \textbf{witness} (testimoni). Ogni esempio ha due lati collegati tra loro: un lato \emph{osservativo} $R^-$ (es.\ la traiettoria o le caratteristiche visive) e un lato \emph{semantico} $R^+$ (es.\ la classe dell'oggetto e la sua manovra).
+  \item \textbf{Confronto diretto per somiglianza e peso di Boltzmann:} quando arriva una nuova richiesta (query), il kernel (\code{Core.execute}) misura quanto questa è vicina a ciascuno degli $N$ esempi in memoria sommando gli scarti quadratici coordinata per coordinata. Gli esempi più vicini ricevono un peso alto, quelli lontani un peso trascurabile. La risposta finale è una media pesata (oppure l'esempio più probabile, o l'intera distribuzione dei pesi per generare più ipotesi plausibili).
+  \item \textbf{Gestione nativa dei dati mancanti (\code{None}):} è la forza più potente di \synpre{}. Se alcune coordinate della query mancano (perché l'oggetto è dietro un albero, oppure perché vogliamo prevedere il futuro), vengono semplicemente passate come \code{None} e \textbf{ignorate nel calcolo della distanza}. Non bisogna ``inventare'' zeri o valori fittizi di imputazione, e non serve addestrare il modello sulle possibili forme di buco: qualsiasi combinazione di dati mancanti funziona \emph{zero-shot}.
+  \item \textbf{Temperatura $T$ (quanto ``largo'' è il confronto):} un singolo parametro scalare $T$ regola quanto la decisione sia concentrata sui pochissimi esempi vicinissimi ($T$ piccola) oppure mediata su un quartiere più ampio ($T$ grande). Se mancano molte coordinate, conviene scalare $T$ in proporzione alle coordinate effettivamente osservate (\emph{temperatura adattiva}), così da non ``annacquare'' troppo la somiglianza.
+  \item \textbf{Bidirezionalità e vincoli esatti (\code{hard=True}):} poiché $R^-$ e $R^+$ vivono nella stessa memoria relazionale, il sistema può essere interrogato in entrambe le direzioni: dati i movimenti $\to$ inferisci classe, manovra e futuro; oppure data una richiesta semantica (es.\ \emph{``mostrami un ciclista che svolta a sinistra''}) con \code{hard=True} $\to$ filtra gli esempi compatibili e sintetizza il prototipo cinematico medio. Se nessun esempio soddisfa i vincoli (es.\ \emph{``un autobus che fa inversione a U''}), \synpre{} non allucina una risposta: restituisce formalmente \code{status = 'contradiction'}.
+\end{enumerate}
+
+Questa stessa semplicità --- \textbf{confronto diretto coordinata per coordinata tra un vettore nuovo e gli esempi memorizzati} --- è il motivo per cui \synpre{} \textbf{brilla} quando le coordinate rappresentano grandezze fisiche allineate (posizioni, velocità, dimensioni del box) e \textbf{va in crisi} quando le coordinate sono migliaia di pixel fotografici soggetti a spostamenti, cambi di sfondo e ombre.
+
+% ==================== SEZIONE 3 ====================
+\section[Parte I --- \code{01\_trajectory\_reasoning}: Ragionamento su Traiettorie e Occlusioni]{Parte I --- \code{01\_trajectory\_reasoning} (ex \code{esame\_video\_annotator}): Ragionamento su Traiettorie, Occlusioni e Ponte End-to-End}
+
+\subsection{Il Problema e l'Analisi Esplorativa Reale di SDD}
+
+Nei sistemi di monitoraggio da drone e guida autonoma, gli agenti presenti nella scena (pedoni, ciclisti, skateboarder, golf cart, auto, autobus) scompaiono spesso parzialmente o completamente dietro alberi, tetti o altri veicoli. I modelli neurali classici soffrono due problemi pratici in questo scenario:
+\begin{itemize}
+  \item vengono addestrati su un singolo compito fisso (ad esempio solo forecasting degli ultimi 12 passi), per cui non sanno fare contemporaneamente classificazione precoce, riempimento di occlusioni centrali e query inverse;
+  \item se vengono addestrati su un tipo specifico di maschera (es.\ occultamento della fine della traiettoria), \textbf{degradano bruscamente} quando a test compare un'occlusione con geometria diversa (es.\ all'inizio, al centro o un'occlusione naturale reale).
+\end{itemize}
+
+Abbiamo testato \synpre{} sull'intero \textbf{Stanford Drone Dataset (SDD)}, ispezionando tutti i \textbf{60 file \code{annotations.txt}} distribuiti su \textbf{8 scene campus} (\code{01\_eda\_sdd.py}):
+\begin{itemize}
+  \item \textbf{Volume reale:} \textbf{10.616.256 righe} a 30 fps (risoluzione nativa $\sim 1400\times 1900\text{ px}$) corrispondenti a \textbf{10.300 tracce distinte}.
+  \item \textbf{6 Classi molto sbilanciate:} \code{Pedestrian} (\textbf{50,8\%}, 5.232 tracce) e \code{Biker} (\textbf{40,9\%}, 4.210 tracce) coprono oltre il 91\% delle tracce, mentre \code{Car} (3,1\%), \code{Skater} (2,8\%), \code{Cart} (1,7\%) e \code{Bus} (0,7\%) sono molto minoritarie.
+  \item \textbf{Flag critici dei dati grezzi:} \code{lost=1} nel \textbf{37,36\%} delle righe (oggetto fuori inquadratura, da filtrare rigidamente); \code{generated=1} nel \textbf{98,39\%} delle righe (annotazioni in larga parte interpolate tra keyframe manuali); \code{occluded=1} (con \code{lost=0}) nel \textbf{3,23\%} delle righe, ma distribuito sul \textbf{20,53\% delle tracce} (\textbf{2.115 tracce}, \textbf{3.013 blocchi contigui} di occlusione reale, durata mediana \textbf{2,33 secondi} e media \textbf{3,79 secondi}). Le occlusioni colpiscono quindi 1 agente su 5.
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth,height=0.38\textheight,keepaspectratio]{../01_trajectory_reasoning/figures/fig1_eda_sdd.png}
+  \caption{Analisi esplorativa reale dello Stanford Drone Dataset (60 video, 8 scene campus, 10,6 milioni di annotazioni).}
+  \label{fig:eda}
+\end{figure}
+
+\subsection{Preprocessing Rigoroso, Zero Data Leakage e Rappresentazione}
+
+L'intera pipeline (\code{02\_preprocess\_sdd.py} e \code{sdd\_features.py}) è stata progettata per escludere qualunque forma di \emph{data leakage}:
+
+\begin{itemize}
+  \item \textbf{Protocollo standard SDD a 2,5 Hz:} dopo aver scartato tutte le righe con \code{lost=1}, ogni segmento visibile contiguo viene campionato ogni 12 frame ($\Delta t = 0{,}4\text{ s}$) e suddiviso in finestre \textbf{non sovrapposte} di \textbf{20 timestep (8,0 s)}: i primi \textbf{8 step (3,2 s)} sono la storia osservata standard, i successivi \textbf{12 step (4,8 s)} l'orizzonte futuro. Eliminare la sovrapposizione evita l'autocorrelazione artificiale tra campioni contigui.
+  \item \textbf{Split video-disgiunto standard TrajNet/PECNet:} nessuna traccia e nessun video sono condivisi tra Train, Validation e Test; inoltre due intere scene campus (\code{little} e \code{quad}) non vengono mai viste in training (Tabella~\ref{tab:split}).
+\end{itemize}
+
+\begin{table}[htbp]
+  \centering
+  \footnotesize
+  \caption{Partizione video-disgiunta dello Stanford Drone Dataset (split standard TrajNet/PECNet).}
+  \label{tab:split}
+  \begin{tabularx}{\textwidth}{@{}l r r r r r r X@{}}
+    \toprule
+    \rowcolor{TableHead}
+    \thead{Split} & \thead{Video} & \thead{Tracce} & \thead{Finestre} & \thead{Pulite} & \thead{Occl.\ Reali} & \thead{Interne} & \thead{Ruolo} \\
+    \midrule
+    \textbf{Train} & 37 & 5.003 & \textbf{16.019} & 14.498 & 1.137 & 357 & Unica memoria witness \& fit scaler \\
+    \rowcolor{TableStripe}
+    \textbf{Val} & 6 & 1.460 & \textbf{3.272} & 2.970 & 188 & 39 & 1 video per scena (scelta iperparametri) \\
+    \textbf{Test} & 17 & 1.395 & \textbf{3.969} & 3.680 & \textbf{217} & \textbf{57} & Split TrajNet (\code{little}, \code{quad} unseen) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{5 Manovre Cinematiche Deterministiche:} oltre alle 6 classi originali SDD, ogni finestra di 8 secondi viene etichettata in modo trasparente e deterministico in base a distanza percorsa, rettilineità e angolo di svolta tra prima e seconda metà della traiettoria: \code{static} (percorso $<25\text{ px}$), \code{u\_turn} (inversione $\ge 120^\circ$ o ritorno marcato), \code{turn\_left} ($\le -25^\circ$), \code{turn\_right} ($\ge +25^\circ$) e \code{straight}.
+  \item \textbf{Rappresentazione Geometrica Invertibile (\code{rot\_bbox\_bal}, $d_- = 116$, $d_+ = 11$):} ogni traiettoria viene centrata sul punto iniziale $p_0$ e \textbf{ruotata} secondo la direzione iniziale del moto (così che due agenti che svoltano a sinistra da orientamenti diversi risultino vicini nello spazio euclideo di \synpre{}). L'angolo iniziale è stimato \textbf{solo dai frame osservati}; quando $t=0$ è occluso (\code{start\_25}/\code{start\_50}), l'origine $p_0$ non è nota e tutte le 38 posizioni relative sono messe a \code{None} (zero leakage), lasciando inferire solo da velocità osservate e dimensioni del box. Il vettore $R^-$ contiene 38 posizioni relative, 38 velocità e 40 dimensioni del box $(w, h)$ pesate con $0{,}35$; $R^+$ codifica 6 classi + 5 manovre. La trasformazione inversa riporta le predizioni in pixel nativi con errore verificato di $2{,}27\times 10^{-13}\text{ px}$.
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.96\textwidth,height=0.38\textheight,keepaspectratio]{../01_trajectory_reasoning/figures/fig0_pipeline.png}
+  \caption{Architettura e pipeline sperimentale completa del modulo \code{01\_trajectory\_reasoning}.}
+  \label{fig:pipeline}
+\end{figure}
+
+\subsection{Scelte Architetturali Validate (Ablation Study)}
+
+Tutte le scelte sono state fissate \textbf{esclusivamente sul Validation Set ($N_{\text{val}} = 3.272$)} prima di toccare il Test Set (\code{03\_ablations\_val.py}), verificando l'accordo numerico con il kernel live \code{Core.execute()} fino alla precisione di macchina ($4{,}44\times 10^{-16}$):
+
+\begin{enumerate}
+  \item \textbf{Rappresentazione:} l'allineamento rotazionale abbatte l'errore di infilling \code{center\_50} del \textbf{$-$19,7\%} ($30{,}45 \to 24{,}45\text{ px}$). Aggiungere 40 dimensioni di bounding box con peso pieno ($1{,}00$) danneggia la cinematica ($57{,}50\text{ px}$ nel forecasting), perché 40 copie quasi costanti della taglia del box schiacciano la distanza euclidea; attenuarle con peso \textbf{$0{,}35$ (\code{rot\_bbox\_bal})} recupera la precisione cinematica guadagnando sul riconoscimento di classe ($86{,}09\%$).
+  \item \textbf{Temperatura Adattiva ($T_0^* = 1{,}0$):} scalare la temperatura in proporzione alla frazione di coordinate osservate ($T_{\text{eff}} = T_0 \cdot |M|/d$) riduce l'errore di forecasting da $56{,}61$ a \textbf{$52{,}95\text{ px}$} ($-3{,}66\text{ px}$) e di \code{center\_50} da $26{,}90$ a \textbf{$24{,}77\text{ px}$} ($-2{,}13\text{ px}$).
+  \item \textbf{Memoria vs Latenza reale:} aumentando i witness da $500$ a \textbf{$16.019$}, l'errore scende monotonicamente ($\text{minADE}_{20}$: $32{,}93 \to 25{,}82\text{ px}$; \code{center\_50}: $33{,}11 \to 24{,}77\text{ px}$) mentre la latenza reale di \code{Core.execute()} scala linearmente da \textbf{$0{,}22\text{ ms}$} a \textbf{$4{,}76\text{ ms/query}$} su CPU ($\sim 210$ inferenze/s su singolo core).
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth,height=0.35\textheight,keepaspectratio]{../01_trajectory_reasoning/figures/fig4_ablations.png}
+  \caption{Ablation study sul Validation Set: rappresentazione geometrica, temperatura adattiva e dimensione della memoria vs latenza reale.}
+  \label{fig:ablations}
+\end{figure}
+
+\subsection{Risultati sui Tre Compiti (83.825 Chiamate Live al Kernel)}
+
+Sul Test Set TrajNet ($N_{\text{test}} = 3.969$) tutte le predizioni di \synpre{} sono prodotte da \textbf{83.825 chiamate live reali a \code{Core.execute(mode='exact')}} (\code{04\_eval\_syn2pre\_test.py}), confrontate a parità di split, feature e 11 maschere con \textbf{9 baseline locali} (\code{05\_eval\_baselines.py}): \code{CV} (\emph{last-step} e \emph{smooth 3-step}), \code{Linear}/\code{Cubic Spline}, \code{1-NN}/\code{5-NN (obs)}, \code{MLP}/\code{BiGRU Clean} (addestrate su dati completi con imputazione a zero) e \code{MLP}/\code{BiGRU End-Mask} (addestrate con input \code{[x, mask]} sulle maschere finali/forecasting per isolare il passaggio ID $\to$ OOD).
+
+\subsubsection{Task A --- Riconoscimento di Classe (6) e Manovra (5) sotto 11 Geometrie di Occlusione}
+
+\begin{table}[htbp]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{4pt}
+  \caption{Task A: accuratezza (\%) di Classe / Manovra sul Test Set TrajNet ($N=3.969$) in regime In-Distribution (End/Early) e Out-of-Distribution (Start/Center/Real).}
+  \label{tab:task_a}
+  \begin{tabularx}{\textwidth}{@{}X r r r r r@{}}
+    \toprule
+    \rowcolor{TableHead}
+    \thead{Modello} & \thead{Full Cls/Man} & \thead{ID Avg} & \thead{OOD Avg} & \thead{Start 50\%} & \thead{Real Occ ($N=217$)} \\
+    \midrule
+    \textbf{\synpre{} (Adap $T$, ZS)} & 87,6 / 88,6 & 87,0 / 83,1 & \textbf{88,1 / 85,7} & \textbf{86,8 / 83,9} & 91,7 / 79,3 \\
+    \rowcolor{TableStripe}
+    \textbf{\synpre{} (Fixed $T$, ZS)} & 87,6 / 88,6 & 88,3 / 83,0 & \textbf{89,3 / 84,8} & \textbf{88,7 / 83,4} & \textbf{92,6} / 78,3 \\
+    5-NN (obs) & 86,7 / 92,2 & 85,0 / 84,4 & 87,4 / \textbf{89,3} & 85,5 / 85,3 & 91,2 / 86,2 \\
+    \rowcolor{TableStripe}
+    MLP Clean (\emph{imp}) & 87,7 / 96,2 & 88,1 / \textbf{68,1} & 90,1 / \textbf{76,3} & 88,8 / 71,3 & 93,6 / 82,0 \\
+    MLP End-Mask (\emph{ID/OOD}) & 87,0 / 95,9 & 86,2 / 86,9 & \textbf{79,5 / 81,2} & \textbf{69,5 / 63,2} & \textbf{81,6} / 88,9 \\
+    \rowcolor{TableStripe}
+    BiGRU Clean (\emph{imp}) & \textbf{88,2 / 97,2} & \textbf{89,0} / \textbf{69,4} & \textbf{90,6} / \textbf{76,8} & 89,5 / 71,2 & 93,1 / 83,9 \\
+    BiGRU End-Mask (\emph{ID/OOD}) & 87,5 / 95,1 & 86,8 / \textbf{87,6} & \textbf{84,3} / 87,4 & \textbf{81,0} / 84,1 & 87,1 / \textbf{89,9} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{Crollo dei modelli neurali \emph{Clean} sulle manovre:} \code{MLP Clean} e \code{BiGRU Clean} superano il 96--97\% su traiettorie complete, ma l'imputazione a zero sui blocchi mancanti li fa precipitare al \textbf{68--69\%} ($-28\text{ pp}$). \synpre{} \emph{zero-shot} li supera di \textbf{$+12{,}0$ / $+12{,}2\text{ pp}$} sulle maschere OOD ($p < 10^{-200}$).
+  \item \textbf{Overfitting alle maschere nei modelli \emph{End-Mask}:} vincono in-distribution sulle maschere finali, ma \textbf{crollano quando la maschera cambia geometria} (\code{Start 50\%}: \code{MLP End-Mask} scende a \textbf{69,5\% classe / 63,2\% manovra}; \code{Real Occ}: \textbf{81,6\% classe}). \synpre{} mantiene un profilo pressoché piatto su tutte le 11 maschere (\textbf{$+8{,}23\text{ pp}$} classe e \textbf{$+7{,}85\text{ pp}$} manovra su \code{MLP End-Mask} OOD, $p < 10^{-119}$; \textbf{$+3{,}56\text{ pp}$} classe su \code{BiGRU End-Mask} OOD, $p = 1{,}2\times 10^{-56}$).
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth,height=0.36\textheight,keepaspectratio]{../01_trajectory_reasoning/figures/fig2_task_a_occlusion_robustness.png}
+  \caption{Robustezza al riconoscimento di classe e manovra sotto 11 geometrie di occlusione (zona ID vs zona OOD).}
+  \label{fig:task_a}
+\end{figure}
+
+\subsubsection{Task B1 --- Forecasting Standard SDD ($8 \to 12$ step, 4,8 s, pixel nativi)}
+
+\begin{table}[htbp]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{4pt}
+  \caption{Task B1: errori di forecasting ADE/FDE in pixel nativi sullo split TrajNet.}
+  \label{tab:task_b1}
+  \begin{tabularx}{\textwidth}{@{}X l r r r r@{}}
+    \toprule
+    \rowcolor{TableHead}
+    \thead{Modello} & \thead{Modalità} & \thead{All ADE/FDE} & \thead{Ped ADE/FDE} & \thead{Biker ADE} & \thead{Svolte TL/TR} \\
+    \midrule
+    \textbf{\synpre{} \code{mean} (anc.\ $t_7$)} & Det.\ ($K=1$) & 30,38 / 63,12 & 19,22 / 37,35 & 66,61 & 75,15 / 83,17 \\
+    \rowcolor{TableStripe}
+    \textbf{\synpre{} \code{Top-20} (da $w_i$)} & \textbf{Multim.\ ($K=20$)} & \textbf{14,25 / 25,02} & \textbf{9,50 / 15,49} & 29,45 & \textbf{35,90 / 40,14} \\
+    \textbf{\synpre{} \code{Div-20} (da $w_i$)} & \textbf{Multim.\ ($K=20$)} & 14,72 / \textbf{24,49} & 10,36 / 16,42 & \textbf{28,70} & --- \\
+    \rowcolor{TableStripe}
+    \textbf{CV (smooth 3-step)} & Det.\ ($K=1$) & \textbf{25,69 / 54,79} & \textbf{16,13 / 32,35} & 57,17 & 70,64 / 88,55 \\
+    BiGRU End-Mask (\emph{ID}) & Det.\ ($K=1$) & 25,70 / 55,40 & 16,36 / 33,13 & \textbf{56,46} & 62,57 / 75,10 \\
+    \rowcolor{TableStripe}
+    MLP / BiGRU Clean (\emph{imp}) & Det.\ ($K=1$) & 83,94 / 119,13 & 49,67 / 73,67 & 202 / 277 & --- \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Sul deterministico ($K=1$), \code{CV smooth} e \code{BiGRU End-Mask} vincono sui tratti rettilinei (69\% del test set), confermando Schöller et al.\ (2020), mentre \synpre{} \code{mean} batte di 3--4$\times$ le reti \emph{Clean}. Sulle svolte, tuttavia, ogni predittore unimodale media strade incompatibili (\code{CV}: $70{,}6$--$88{,}6\text{ px}$); estraendo direttamente i Top-20 testimoni dai pesi $w_i$ del kernel, \synpre{} \textbf{dimezza l'errore sulle svolte} ($35{,}9$--$40{,}1\text{ px}$, $-49\%$/$-55\%$ vs CV) e porta l'errore sui pedoni a \textbf{$9{,}50 / 15{,}49\text{ px}$} ($-41{,}1\%$/$-52{,}1\%$ vs CV, $p < 10^{-253}$).
+
+\subsubsection{Task B2 --- Trajectory Infilling (Occlusioni Centrali e Naturali \code{occluded=1})}
+
+\begin{table}[htbp]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{4pt}
+  \caption{Task B2: errore ADE (px) di ricostruzione dei soli frame occlusi su occlusioni centrali e reali naturali.}
+  \label{tab:task_b2}
+  \begin{tabularx}{\textwidth}{@{}X r r r@{}}
+    \toprule
+    \rowcolor{TableHead}
+    \thead{Modello} & \thead{Center-25\% ADE (px)} & \thead{Center-50\% ADE (px)} & \thead{Real Interior ($N=57$) ADE (px)} \\
+    \midrule
+    \textbf{Linear / Cubic Spline Interp.} & \textbf{3,96 / 3,83} & \textbf{7,89 / 6,99} & \textbf{9,60 / 11,99} \\
+    \rowcolor{TableStripe}
+    5-NN (obs) & 11,57 & 14,33 & 28,64 \\
+    \textbf{\synpre{} (Adap $T$, ZS) \code{mean}} & \textbf{13,94} & \textbf{16,79} & \textbf{33,19} \\
+    \rowcolor{TableStripe}
+    MLP End-Mask (\emph{OOD}) & 13,80 & 19,99 & 43,58 \\
+    BiGRU End-Mask (\emph{OOD}) & 11,83 & 21,43 & 44,60 \\
+    \rowcolor{TableStripe}
+    MLP / BiGRU Clean (\emph{imp}) & 46,83 / 69,12 & 80,37 / 86,33 & 105,49 / 143,64 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Tra i modelli predittivi/apprendimento, \synpre{} \emph{zero-shot} supera tutte le reti neurali su \code{center\_50} ($-16{,}0\%$/$-21{,}7\%$ vs \code{MLP/BiGRU End-Mask}, $p \le 2{,}1\times 10^{-43}$; oltre $4\times$ meglio dei modelli \emph{Clean}) e sulle \textbf{occlusioni reali naturali} (\textbf{33,19 px} vs $43{,}58/44{,}60\text{ px}$, $-23{,}8\%$/$-25{,}6\%$, $p = 0{,}041$ vs BiGRU). Con onestà, quando entrambi gli estremi della lacuna sono noti e puliti, l'interpolazione lineare/spline ($3{,}83$--$9{,}60\text{ px}$) resta superiore perché impone continuità esatta ai bordi, pur non potendo eseguire forecasting né classificazione.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth,height=0.35\textheight,keepaspectratio]{../01_trajectory_reasoning/figures/fig3_task_b_forecast_infill.png}
+  \caption{Confronto quantitativo su Forecasting $8\to 12$ e Occlusion Infilling (centrali e reali).}
+  \label{fig:task_b}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth,height=0.35\textheight,keepaspectratio]{../01_trajectory_reasoning/figures/fig5_qualitative_trajectories.png}
+  \caption{Esempi qualitativi di traiettorie ricostruite su SDD (forecasting, infilling centrale e occlusioni reali).}
+  \label{fig:qualitative}
+\end{figure}
+
+\subsubsection{Task C --- Inferenza Bidirezionale e Query Inverse Esatte (\code{hard=True})}
+
+Nella \textbf{stessa singola chiamata \code{Core.execute()}}, \synpre{} produce classe, manovra, traiettoria media, testimone MAP e ventaglio multimodale. In direzione inversa (\code{minus=None}, \code{hard=True}), sintetizza prototipi cinematici perfettamente interpretabili --- con gerarchia fisica delle velocità da \code{Car} ($3{,}0\text{ px/s}$, molte auto parcheggiate) $\to$ \code{Bus} ($11{,}5$) $\to$ \code{Pedestrian} ($19{,}8$) $\to$ \code{Cart} ($32{,}4$) $\to$ \code{Skater} ($55{,}5$) $\to$ \code{Biker} (\textbf{$71{,}4\text{ px/s}$}) e geometria simmetrica delle 5 manovre (\code{turn\_left} $-50{,}0^\circ$, \code{turn\_right} $+44{,}5^\circ$, \code{u\_turn} $-175{,}5^\circ$) --- rilevando formalmente le contraddizioni (\code{Bus} $\land$ \code{u\_turn}, \code{Pedestrian} $\land$ \code{Biker} $\to$ \code{status='contradiction'}).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth,height=0.35\textheight,keepaspectratio]{../01_trajectory_reasoning/figures/fig6_task_c_inverse_queries.png}
+  \caption{Prototipi cinematici canonici estratti tramite query inverse esatte (\code{hard=True}) e rilevamento di contraddizioni.}
+  \label{fig:inverse}
+\end{figure}
+
+\subsection{Confronto Critico con la Letteratura e Limiti del Solo Ragionamento Cinematico}
+
+In ordine di grandezza su SDD ($8\to 12$ step, pixel nativi), il $\text{minADE}_{20}/\text{minFDE}_{20}$ sui pedoni di \synpre{} ($9{,}50 / 15{,}49\text{ px}$) si colloca nella fascia di modelli generativi deep learning senza mappe RGB come \textbf{PECNet} ($9{,}96 / 15{,}88\text{ px}$) e \textbf{MID} ($9{,}73 / 15{,}32\text{ px}$), mentre i modelli scene-aware con mappe semantiche RGB e interazioni sociali (\textbf{Y-Net} $7{,}85/11{,}85\text{ px}$, \textbf{LED} $8{,}48/11{,}66\text{ px}$, \textbf{Trajectron++} $8{,}98/11{,}43\text{ px}$) restano superiori. Abbiamo documentato esplicitamente le cinque differenze di protocollo (finestre non sovrapposte con 17,6\% di pedoni statici, strato All-Class oltre a Pedestrian-Only, singolo agente senza mappa RGB né interazioni sociali) e i limiti residui (latenza lineare $O(N\cdot d)$, sbilanciamento delle masse $m_i$ sulla Macro-F1, assenza di \emph{clamping} ai bordi nell'infilling). Soprattutto, però, \code{01\_trajectory\_reasoning} dipendeva da un presupposto forte: \textbf{le traiettorie in ingresso (\code{annotations.txt}) erano fornite da annotatori umani (Oracolo GT)}.
+
+\subsection[Il Ponte End-to-End: Oracolo Umano (GT) vs Annotatore Automatico]{Il Ponte End-to-End: Oracolo Umano (GT) vs Annotatore Automatico (\code{sdd\_video\_annotator})}
+
+Per testare cosa accade \textbf{togliendo l'oracolo umano}, abbiamo sviluppato sia un benchmark accoppiato rigoroso (\code{compare\_gt\_vs\_annotator.py}) sia una \textbf{GUI web live} (\code{syn2pre\_video\_gui.py}) che confronta sui video \code{.mov} di SDD l'input Oracolo (\code{GT} $\to$ \code{esame}) contro la catena 100\% \synpre{} (\code{sdd\_video\_annotator} $\to$ \code{esame}), usando lo stesso identico modello cinematico ($N=16.019$ testimoni, 564 tick live). Su 4 video di test TrajNet (\code{coupa/video0}, \code{gates/video2}, \code{little/video0}, \code{nexus/video5}), su 203 finestre GT mobili nello span, l'annotatore automatico riesce ad agganciarne \textbf{92} nei primi 8 step osservati (errore medio centro input \textbf{42,72 px}, IoU medio osservato \textbf{0,20}):
+
+\begin{table}[htbp]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{4pt}
+  \caption{Benchmark End-to-End accoppiato (92 finestre) contro il vero Ground Truth futuro e le etichette umane.}
+  \label{tab:e2e}
+  \begin{tabularx}{\textwidth}{@{}X r r r r r r@{}}
+    \toprule
+    \rowcolor{TableHead}
+    \thead{Input fornito a \code{esame} \synpre{}} & \thead{Cls Acc} & \thead{Cls F1} & \thead{Man Acc} & \thead{ADE@1} & \thead{Top-20} & \thead{Div-20} \\
+    \midrule
+    Solo visual \code{sdd\_video\_annotator} & \textbf{44,57\%} & 22,11\% & --- & --- & --- & --- \\
+    \rowcolor{TableStripe}
+    \textbf{\code{sdd\_video\_annotator} $\to$ \code{esame} (Auto)} & \textbf{83,70\%} & \textbf{41,87\%} & \textbf{64,13\%} & \textbf{107,32} & \textbf{56,76} & \textbf{51,00} \\
+    Human GT $\to$ \code{esame} (\emph{Oracolo}) & 88,04\% & 58,51\% & 70,65\% & 66,15 & 31,07 & 29,65 \\
+    \rowcolor{TableStripe}
+    \textbf{Delta (\code{Auto} $-$ \code{Oracolo})} & \textbf{$-$4,34 pp} & $-$16,64 pp & $-$6,52 pp & \textbf{+41,17 px} & +25,69 px & +21,35 px \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{enumerate}
+  \item \textbf{Correzione cinematica degli errori visivi:} la sola classe visiva dell'annotatore si ferma al \textbf{44,57\%} ($19{,}1\%$ su \code{coupa/video0}, $50{,}0\%$ su \code{gates/video2}); appena il modulo cinematico \synpre{} osserva il movimento di quelle stesse tracce rumorose, l'accuratezza di classe balza all'\textbf{83,70\% (+39,13 pp!)}, arrivando a soli $4{,}34\text{ pp}$ dall'Oracolo ($85{,}7\%$ su \code{coupa/video0}, $100\%$ su \code{gates/video2} e \code{nexus/video5}). Anche oscurando il 50\% della storia (\code{Occ50}), il sistema mantiene il $73{,}3\%$ di classe e il $72{,}0\%$ di manovra.
+  \item \textbf{Collo di bottiglia spaziale a monte:} l'errore di $42{,}72\text{ px}$ nei box in ingresso si amplifica sul forecasting (\code{ADE@1} $+41{,}2\text{ px}$, \code{Top-20 ADE} $+25{,}7\text{ px}$) e oltre metà delle tracce mobili (e tutte le tracce ferme) non viene catturata dall'annotatore.
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth,height=0.36\textheight,keepaspectratio]{../01_trajectory_reasoning/figures/fig_gt_vs_annotator_comparison.png}
+  \caption{Confronto End-to-End tra input Oracolo GT e annotatore automatico \code{sdd\_video\_annotator} sul medesimo modello cinematico \synpre{}.}
+  \label{fig:e2e}
+\end{figure}
+
+% ==================== SEZIONE 4 ====================
+\section[Parte II --- \code{02\_video\_annotator}: Annotazione Video 100\% Pure \synpre{}]{Parte II --- \code{02\_video\_annotator} (ex \code{sdd\_video\_annotator}): Annotazione Video 100\% Pure \synpre{} (Zero Reti Neurali)}
+
+\subsection{Obiettivo e Vincolo Sperimentale}
+
+L'obiettivo di \code{02\_video\_annotator} era costruire una pipeline completa \textbf{\code{video.mov} grezzo $\to$ \code{annotations.txt} (formato esatto SDD a 10 colonne) $\to$ video annotato} capace di rilevare sia \textbf{oggetti in movimento} sia \textbf{oggetti fermi}, imponendo il vincolo ferreo di \textbf{zero reti neurali} (nessun import di PyTorch, TensorFlow, YOLO o scikit-learn, controllato automaticamente da \code{verify\_no\_neural\_libraries() == []}). Ogni decisione di classificazione, gating, raffinamento box, Non-Maximum Suppression (\code{Core.choose}) e tracking passa dal kernel nativo \code{synpre} (\code{BipolarOS}, \code{Core}, \code{Instruction} e plasticità residua \code{LF3}).
+
+\subsection{Architettura della Pipeline di Annotazione}
+
+La pipeline in \code{02\_video\_annotator/src/} si articola in cinque stadi:
+\begin{enumerate}
+  \item \textbf{Pre-processing e feature visive non neurali} (\code{visual\_features.py}, \code{sharp\_change.py}, \code{color\_preprocess.py}): banco filtri Conv2D bipolare + Patch Bank live su \code{BipolarOS}; tensore di cambiamento netto su 3 frame \code{[S\_rgb, S\_edge, S\_coh]} con allineamento sub-pixel anti-jitter del drone; cinque pre-processori cromatici tra cui \code{canonical\_struct} (struttura di bordo e contrasto invariante a colore/luce).
+  \item \textbf{Generatori di proposte candidate} (\code{proposals.py}, \code{chunk\_scanner.py}): modalità \code{motion} (sottrazione sfondo mediano), \code{single\_frame} (salienza multi-scala \emph{center-vs-surround} senza uso del tempo, con coordinate di moto passate come \code{None} a \synpre{}), \code{hybrid}, e \textbf{scansione parallela a chunk} ($32\times 32$..$256\times 256$) con \emph{smart stitching} ai bordi.
+  \item \textbf{Detector, Gate Binario e NMS su \synpre{}} (\code{syn2pre\_models.py}): \code{visual\_detector} (Background + 6 classi SDD + raffinamento box), gate binario \code{objectness\_gate} con soglia di energia OOD, e NMS tramite \code{Core.choose}.
+  \item \textbf{Tracker cinematico e filtri fisici} (\code{tracker.py}, \code{abruptness.py}): predizione cinematica \synpre{}, anti-ghosting, \textbf{taglio direzionale della coda d'ombra (\emph{directional shadow-tail trimming})} e indice di bruscheria $\mathcal{B}\in[0,1]$ regolabile via slider $\alpha$ nelle GUI (\code{annotator\_gui.py}, \code{web\_gui.py}, \code{chunk\_web\_viewer.py}).
+  \item \textbf{Varianti avanzate} (\code{parallel\_educate.py}, \code{spectral\_syn2pre.py}): educazione parallela fino al 75\% di SDD (45 video a 1 FPS) e adattamento ai descrittori spettrali/armonici 2D.
+\end{enumerate}
+
+\subsection{Cronistoria Completa degli Esperimenti e dei Risultati}
+
+Non ci siamo fermati al primo risultato negativo: abbiamo condotto \textbf{sette iterazioni sperimentali sistematiche} per capire se le basse performance sui video reali dipendessero da errori ingegneristici risolvibili.
+
+\subsubsection{Fase 1 --- Benchmark Sintetico Controllato (\code{synthetic\_benchmark})}
+Su un dataset sintetico costruito ad hoc con oggetti in movimento, oggetti fermi e occlusione da albero (test unseen \code{synth\_test/video0}), la pipeline \textbf{funziona pienamente}: \code{hybrid} raggiunge \textbf{78,9\% F1}, \textbf{100\% Cls Acc}, \textbf{88,0\% Moving Recall}, \textbf{66,7\% Stationary Recall} e \textbf{100\% Occlusion Recall} (\code{motion}: 69,5\% F1 ma 0,0\% su oggetti fermi; \code{single\_frame}: 42,7\% F1 ma 64,9\% su oggetti fermi). \emph{Questo dimostra che il software è corretto: il crollo emerge esclusivamente nel passaggio alle immagini naturali reali di SDD.}
+
+\subsubsection{Fase 2 --- Primo Impatto sui Video Reali Unseen (\code{little/video0}, \code{nexus/video5}, \code{quad/video2})}
+Addestrando su \code{bookstore/video0..3} e testando su 3 scene mai viste: \code{single\_frame} crolla a \textbf{0,5\% F1} su \code{little/video0} (0,6\% Recall) e \textbf{0,0\% F1} su \code{quad/video2}, con \textbf{Stationary Recall = 0,0\% ovunque}. \code{motion} e \code{hybrid} base restano al $2{,}6$--$16{,}2\%$ F1 con MOTA fortemente negativo ($-67\%$ fino a $-489\%$). L'introduzione di \code{sharp\_diff} (3 frame) migliora \code{little/video0} ($13{,}7\% \to 22{,}8\%$ F1) e \code{nexus/video5} ($16{,}2\% \to 23{,}7\%$ F1) dimezzando i tempi ($\sim 480\text{ ms/frame}$), ma \code{quad/video2} resta al $2{,}2\%$ e gli oggetti fermi restano invisibili ($0{,}0$--$2{,}6\%$).
+
+\subsubsection{Fase 3 --- Ablation Anti-FP, Shadow Trimming, Pareto Sweep e Plasticità LF3}
+Con anti-ghosting, vincoli fisici, gate binario, sweep di soglie (\code{exp2\_pareto}), lag temporale $\Delta\in\{6,12,20\}$ (\code{exp3\_lag\_delta}) e taglio direzionale delle ombre (\code{strict\_v2}):
+\begin{itemize}
+  \item Su \code{little/video0}: \code{S3\_strict\_v2\_d06} sale fino a \textbf{34,1\% F1} (37,0\% Prec / 31,6\% Rec), ma MOTA resta negativo ($-22{,}7\%$) e il $48{,}3\%$ delle predizioni in \code{fp\_anatomy} sono \emph{near-miss} spostati dalle ombre.
+  \item Su \code{nexus/video5}: la Precision sale al \textbf{98,5--100,0\%} (MOTA $+11{,}3\%$), ma al prezzo di un \textbf{Recall dell'11,1--11,3\%} (si perde quasi il 90\% degli oggetti).
+  \item Su \code{quad/video2}: i pedoni piccolissimi e in gran parte fermi vengono azzerati dai filtri whole-frame (\textbf{0,0--2,2\% F1}).
+  \item \textbf{\code{compat} vs \code{LF3}:} la plasticità residua \code{LF3} non migliora il quadro ($20{,}3$--$21{,}8\%$ F1 vs $24{,}6$--$27{,}9\%$ su \code{little}; $9{,}3$--$19{,}3\%$ vs $12{,}2$--$22{,}8\%$ su \code{nexus}), confermando che il collo di bottiglia non è l'aggiornamento della memoria.
+\end{itemize}
+
+\subsubsection{Fase 4 --- Scansione a Chunk Parallela (\code{chunk\_benchmark})}
+Dividere il frame in tasselli ($32$..$256\text{ px}$) con \emph{smart stitching} e 8 processi paralleli (speedup $2{,}46\times$) produce i migliori risultati video complessivi: \code{chunk\_256\_stitched} porta \code{little/video0} a \textbf{39,4\% F1} (45,8\% Recall, $1.276\text{ ms/frame}$) e \code{chunk\_128\_stitched} sblocca \code{quad/video2} da \textbf{0,0\% a 16,4\% F1} (46,4\% Prec, 74,5\% Cls Acc). Chunk più piccoli ($32$/$64\text{ px}$) esplodono invece in falsi positivi (MOTA fino a $-1126\%$) e fino a $567.000$ tick del kernel su 25 frame.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth,height=0.34\textheight,keepaspectratio]{../02_video_annotator/results/chunk_benchmark_comparison.png}
+  \caption{Confronto della scansione a chunk parallela con \emph{smart stitching} su SDD reale.}
+  \label{fig:chunks}
+\end{figure}
+
+\subsubsection{Fase 5 --- Pre-elaborazione Invariante al Colore (\code{color\_invariance\_benchmark})}
+Sui ritagli isolati di \code{little/video0}, \code{canonical\_struct} è nettamente efficace: sotto \code{Cool Tint}, \code{raw\_rgb} crolla da $69{,}0\%$ a \textbf{26,0\% F1}, mentre \code{canonical\_struct} resta stabile al \textbf{76,2--77,1\% F1} su tutte le alterazioni (Hue $+120^\circ$, Swap GBR, Cool Tint, Gamma Dark). Nel video completo a chunk ($128\times 128$) senza filtro di movimento stretto, però, la Precision crolla all'\textbf{1,1--2,6\%} ($\text{F1} \le 4{,}8\%$): rimuovere il colore non impedisce a rami, tetti e ombre di somigliare a piccoli oggetti aerei.
+
+\subsubsection{Fase 6 --- Scaling Massivo al 75\% di SDD a 1 FPS (\code{data\_scaling\_1fps})}
+Per confutare l'ipotesi ``pochi dati'', abbiamo estratto in parallelo \textbf{45 video SDD a 1 FPS} (\textbf{13.726 frame}, \textbf{286.141 campioni}, $9{,}16$ milioni di tick live) portando i witness visivi da $800$ a $3.600$ (Tabella~\ref{tab:scaling}).
+
+\begin{table}[htbp]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{3.5pt}
+  \caption{Esperimento di scaling 65$\times$ (fino al 75\% di SDD a 1 FPS): leggero plateau sui crop, calo drastico sui video completi.}
+  \label{tab:scaling}
+  \begin{tabularx}{\textwidth}{@{}X r r r r r r r r@{}}
+    \toprule
+    \rowcolor{TableHead}
+    \thead{Modello} & \thead{Vid} & \thead{Campioni} & \thead{W\_vis/Gate} & \thead{AUROC} & \thead{6-Cls} & \thead{little} & \thead{nexus} & \thead{Media 3 Vid} \\
+    \midrule
+    \code{M0\_baseline\_5vid} & 5 & 4.417 & 806 / 700 & 65,6\% & 33,1\% & \textbf{31,3\%} & \textbf{28,3\%} & \textbf{26,3\%} \\
+    \rowcolor{TableStripe}
+    \code{M2\_1fps\_20vid\_W800} & 20 & 137.994 & 798 / 700 & 70,8\% & 39,3\% & 29,2\% & 8,3\% & 20,0\% \\
+    \code{M4\_1fps\_45vid\_W2000} & 45 & 286.141 & 1998 / 1200 & \textbf{73,8\%} & 38,8\% & 30,9\% & 6,8\% & 15,8\% \\
+    \rowcolor{TableStripe}
+    \code{M5\_1fps\_45vid\_W3600} & 45 & 286.141 & 3600 / 1600 & 73,3\% & \textbf{41,4\%} & 22,9\% & 6,6\% & \textbf{11,8\%} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\textbf{Risultato decisivo:} moltiplicare i dati di \textbf{65$\times$} produce solo un modesto plateau sui crop ($65{,}6\% \to 73{,}8\%$ AUROC) e \textbf{dimezza la F1 media sui video reali dal 26,3\% all'11,8\%}.
+
+\subsubsection{Fase 7 --- Spazi Spettrali e Armonici nei Video (\code{spectral\_benchmark})}
+Portando i descrittori armonici (\code{Fourier-Mellin 2D}, \code{Wavelet Scattering 2D}, \code{Harmonic Fisher}) nel detector video completo, \code{quad/video2} (chunk 128) sale da $16{,}4\%$ a \textbf{26,1--26,5\% F1} (IoU medio $0{,}48$--$0{,}52$, Recall raddoppiato al $20$--$23\%$), ma su \code{little/video0} e \code{nexus/video5} il Recall resta molto basso ($2{,}1$--$17{,}0\%$) e la latenza sale a \textbf{$3{,}6$--$12{,}1\text{ s/frame}$}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth,height=0.34\textheight,keepaspectratio]{../02_video_annotator/results/spectral_annotations_comparison.png}
+  \caption{Confronto delle annotazioni video ottenute in spazi spettrali/armonici 2D rispetto ai descrittori su pixel.}
+  \label{fig:spectral_video}
+\end{figure}
+
+\subsection{Bilancio Prestazionale: il Tetto Invalicabile sui Video Reali}
+
+La Tabella~\ref{tab:annotator_ceiling} riassume il tetto prestazionale incontrato attraverso tutte e sette le fasi sperimentali di \code{02\_video\_annotator} sui video SDD reali mai visti, evidenziando come il limite osservato non sia risolvibile con il solo tuning di soglie o l'aumento dei dati.
+
+\begin{table}[H]
+  \centering
+  \footnotesize
+  \caption{Sintesi del tetto prestazionale raggiunto in \code{02\_video\_annotator} sui video SDD reali unseen.}
+  \label{tab:annotator_ceiling}
+  \begin{tabularx}{\textwidth}{@{}l l X@{}}
+    \toprule
+    \rowcolor{TableHead}
+    \thead{Scenario Video SDD} & \thead{Miglior Risultato (100\% \synpre{})} & \thead{Problema Residuo Irreversibile} \\
+    \midrule
+    Scena dinamica (\code{little/video0}) & \textbf{39,4\% F1} (\code{chunk\_256}), \textbf{34,1\%} (\code{strict\_v2}) & $\sim 50\%$ errori da ombre/localizzazione; MOTA negativo \\
+    \rowcolor{TableStripe}
+    Alta precisione (\code{nexus/video5}) & \textbf{98,5--100\% Prec} (\code{strict\_v2} / \code{P1}) & Recall crolla all'\textbf{11\%} (persi $\sim 9$ oggetti su 10) \\
+    Oggetti piccoli (\code{quad/video2}) & \textbf{26,5\% F1} (\code{wavelet\_scattering} ch.\ 128) & Whole-frame a 0\%; classificazione instabile; $>9\text{ s/frame}$ \\
+    \rowcolor{TableStripe}
+    \textbf{Oggetti Fermi (Stationary)} & \textbf{0,0\% Recall} su tutti i video reali & Completamente cieco senza l'aiuto del movimento \\
+    \textbf{Single-Frame (senza moto)} & \textbf{0,5\% F1} (\code{little}), \textbf{0,0\%} (\code{quad}) & \textbf{94,8\%} delle predizioni sono falsi positivi di sfondo \\
+    \rowcolor{TableStripe}
+    Scaling 75\% SDD (286k campioni) & F1 media cala \textbf{26,3\% $\to$ 11,8\%} & Saturazione sui crop e collasso del Recall nei video \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% ==================== SEZIONE 5 ====================
+\section[Parte III --- \code{03\_vision\_limits\_diagnostics}: Perché \synpre{} Fatica sulle Immagini]{Parte III --- \code{03\_vision\_limits\_diagnostics} (ex \code{syn2pre\_vision\_limits}): Perché \synpre{} Fatica sulle Immagini Naturali}
+
+Per motivare scientificamente il tetto riscontrato nella Parte II, abbiamo eseguito \textbf{7 esperimenti diagnostici controllati} (\code{diagnostics/exp01..exp07}), addestrando sempre su 4 scene SDD (\code{bookstore}, \code{coupa}, \code{deathCircle}, \code{gates}) e testando su \textbf{3 scene mai viste} (\code{little/video0}, \code{nexus/video5}, \code{quad/video2}), con 100\% puro kernel \code{synpre} e zero reti neurali.
+
+\subsection{Causa 1 --- Più pixel non aiutano: appiattimento delle distanze (Exp 1)}
+
+Al crescere della risoluzione del ritaglio da $4\times 4$ (48 numeri) a $64\times 64$ (12.288 numeri, \textbf{256$\times$ più dettaglio}), le distanze euclidee verso tutti i witness si appiattiscono (\emph{concentrazione delle distanze}: l'escursione relativa $(p_{90}-p_{10})/p_{50}$ scende da $1{,}127$ a $0{,}920$). L'accuratezza sulle 6 classi resta inchiodata al \textbf{9,0--10,2\%} (peggio del caso puro $16{,}7\%$), e anche moltiplicando i witness su $16\times 16$ fino a $\sim 700$ resta al $13{,}3\%$. Il dettaglio extra diventa rumore ad alta dimensione invece che informazione semantica.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth,height=0.33\textheight,keepaspectratio]{../03_vision_limits_diagnostics/figures/fig01_curse_of_dimensionality.png}
+  \caption{Esperimento 1: concentrazione delle distanze al crescere della risoluzione e plateau dell'accuratezza su pixel grezzi.}
+  \label{fig:exp01}
+\end{figure}
+
+\subsection{Causa 2 --- Fragilità a spostamenti minimi, rotazioni, sfondi e luci (Exp 2)}
+
+In un laboratorio pulito (4 classi su asfalto grigio) \synpre{} raggiunge il \textbf{98,3--100\%} sugli oggetti centrati, ma crolla immediatamente sotto perturbazioni impercettibili per l'occhio umano (Tabella~\ref{tab:exp02}).
+
+\begin{table}[htbp]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{4pt}
+  \caption{Esperimento 2: stress test di invarianza su pixel grezzi e sui 33 filtri manuali di \code{02\_video\_annotator}.}
+  \label{tab:exp02}
+  \begin{tabularx}{\textwidth}{@{}X r r r@{}}
+    \toprule
+    \rowcolor{TableHead}
+    \thead{Trasformazione applicata} & \thead{\synpre{} Pixel Grezzi} & \thead{\synpre{} + 33 Filtri} & \thead{Aumento Distanza (Pixel)} \\
+    \midrule
+    \textbf{Originale centrato} & \textbf{98,3\%} & \textbf{100,0\%} & $1{,}0\times$ \\
+    \rowcolor{TableStripe}
+    Spostamento di soli \textbf{+4 pixel} & \textbf{53,3\%} & 75,0\% & $12{,}4\times$ \\
+    Spostamento di \textbf{+6 pixel} & \textbf{21,7\%} (\emph{sotto il caso!}) & 58,3\% & $50{,}9\times$ \\
+    \rowcolor{TableStripe}
+    Rotazione \textbf{90$^\circ$} & \textbf{48,3\%} & 91,7\% & $100{,}0\times$ \\
+    Rimpicciolimento \textbf{0,75$\times$} & \textbf{33,3\%} & \textbf{48,3\%} & $1{,}04\times$ \\
+    \rowcolor{TableStripe}
+    \textbf{Cambio sfondo $\to$ Erba verde} & \textbf{25,0\%} (\emph{caso puro}) & \textbf{38,3\%} & \textbf{$2.289\times$} \\
+    \textbf{Cambio sfondo $\to$ Ombra scura} & \textbf{16,7\%} (\emph{peggio del caso}) & \textbf{25,0\%} (\emph{caso puro}) & \textbf{$3.289\times$} \\
+    \rowcolor{TableStripe}
+    \textbf{Luce fredda (tinta bluastra)} & \textbf{28,3\%} & 83,3\% & \textbf{$1.137\times$} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Questo spiega direttamente il contrasto tra il successo sul sintetico (78,9\% F1) e il crollo sui video reali SDD: un disallineamento di 6 pixel o il passaggio da asfalto a ombra moltiplica la distanza energetica di migliaia di volte perché \synpre{} non dispone di filtri convoluzionali condivisi né di astrazione gerarchica.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth,height=0.33\textheight,keepaspectratio]{../03_vision_limits_diagnostics/figures/fig02_invariance_stress_test.png}
+  \caption{Esperimento 2: crollo dell'accuratezza sotto minime traslazioni, rotazioni, scala, cambi di sfondo e tinta.}
+  \label{fig:exp02}
+\end{figure}
+
+\subsection{Causa 3 --- Il ``test degli occhi bendati'': scorciatoie invece di visione (Exp 3)}
+
+Sui ritagli reali delle 3 scene unseen ($863$ ritagli di test), l'Esperimento 3 fornisce la ``pistola fumante'' (\emph{shortcut learning}, Tabella~\ref{tab:exp03}).
+
+\begin{table}[htbp]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{4pt}
+  \caption{Esperimento 3: confronto tra soli pixel, solo aspetto, sola geometria del box (zero pixel!) e combinazioni.}
+  \label{tab:exp03}
+  \begin{tabularx}{\textwidth}{@{}X r r r@{}}
+    \toprule
+    \rowcolor{TableHead}
+    \thead{Informazione fornita a \synpre{}} & \thead{AUROC Obj/Bg} & \thead{6-Class Acc} & \thead{Macro-F1} \\
+    \midrule
+    1.\ \textbf{Solo Pixel Grezzi} ($16\times 16$ RGB, 768 numeri) & 68,5\% & \textbf{11,1\%} & 10,2\% \\
+    \rowcolor{TableStripe}
+    2.\ \textbf{Solo Aspetto Visivo} (33 filtri, senza taglia box) & 72,6\% & \textbf{19,2\%} & 19,5\% \\
+    3.\ \textbf{SOLO Taglia del Rettangolo} (4 numeri, \textbf{ZERO PIXEL!}) & \textbf{72,8\%} & \textbf{38,2\%} & \textbf{26,2\%} \\
+    \rowcolor{TableStripe}
+    4.\ \textbf{Aspetto RGB + Taglia del Rettangolo} (37 numeri) & 69,8\% & \textbf{24,0\%} (\emph{peggiora!}) & 22,9\% \\
+    5.\ \textbf{\code{canonical\_struct} + Taglia Box} (37 numeri) & 84,8\% & \textbf{39,9\%} & 31,2\% \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\textbf{Bendando gli occhi} a \synpre{} (dandogli solo larghezza, altezza, area e proporzioni del box, zero pixel) ottiene il \textbf{38,2\%}; appena \textbf{gli apriamo gli occhi} aggiungendo i 33 descrittori RGB, l'accuratezza \textbf{scende al 24,0\%}! Anche con \code{canonical\_struct}, guardare l'immagine aggiunge appena $+1{,}7\text{ pp}$ rispetto a non guardarla affatto. Ecco perché nei video reali la classificazione visiva dipendeva quasi solo dalla taglia del box e dal rilevatore di movimento, ed ecco perché la cinematica di \code{01\_trajectory\_reasoning} l'ha potuta correggere dal 44,6\% all'83,7\%.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth,height=0.33\textheight,keepaspectratio]{../03_vision_limits_diagnostics/figures/fig03_ablation_and_shortcuts.png}
+  \caption{Esperimento 3: ablation delle feature e ``test degli occhi bendati'' su scene SDD mai viste.}
+  \label{fig:exp03}
+\end{figure}
+
+\subsection{Causa 4 --- Sovrapposizione delle classi e confidenza fuorviante (Exp 4)}
+
+Non è un problema di soglia scelta male:
+\begin{itemize}
+  \item \textbf{Classi fisicamente mescolate:} sui pixel grezzi il rapporto tra distanza media \emph{dentro la stessa classe} ($41{,}33$) e \emph{tra classi diverse} ($41{,}54$) è \textbf{0,995} (praticamente $1{,}00$!). Anche con 33 filtri + geometria resta \textbf{0,911}, e la proiezione 2D mostra Sfondo, Pedoni e Ciclisti in un'unica nuvola sovrapposta.
+  \item \textbf{Confidenza mal calibrata ($\text{ECE} = 23{,}0\%$):} quando \synpre{} dichiara il 75\% di confidenza, ha ragione solo nel 38\% dei casi; l'energia OOD su scene nuove non separa veri oggetti da sfondi sconosciuti ($\text{AUROC} = 30{,}2\%$ su RGB statico, $\sim 51\%$ su \code{sharp\_diff}).
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth,height=0.33\textheight,keepaspectratio]{../03_vision_limits_diagnostics/figures/fig04_pr_curves_and_geometry.png}
+  \caption{Esperimento 4: curve Precision--Recall complete, calibrazione ECE e sovrapposizione nello spazio dei witness.}
+  \label{fig:exp04}
+\end{figure}
+
+\subsection{Causa 5 --- Anatomia degli errori sui video reali: sfondo, ombre e cecità sul fermo (Exp 5)}
+
+Scomponendo in stile TIDE ogni predizione dei file \code{annotations.txt} sui video reali:
+\begin{itemize}
+  \item \textbf{Senza movimento (\code{single\_frame}), il 94,8\% delle predizioni è puro sfondo} ($0{,}1\%$ esatte, $0{,}6\%$ Recall);
+  \item \textbf{Cecità totale sugli oggetti fermi (\code{0,0\%} ovunque):} su \code{quad/video2} (1.052 occorrenze ferme) e \code{nexus/video5} (201 occorrenze ferme), zero oggetti fermi trovati;
+  \item \textbf{Ombre proiettate a terra:} su \code{little/video0} il \textbf{50--54\%} delle predizioni è sfalsato dalle ombre che si muovono solidalmente con i pedoni, trascinando il box fuori centro.
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth,height=0.33\textheight,keepaspectratio]{../03_vision_limits_diagnostics/figures/fig05_error_anatomy_tide.png}
+  \caption{Esperimento 5: anatomia degli errori stile TIDE sui video reali SDD e confronto Recall Movimento vs Oggetti Fermi.}
+  \label{fig:exp05}
+\end{figure}
+
+\subsection{Causa 6 --- Saturazione con 65$\times$ più dati e svantaggio rispetto a un modello lineare (Exp 6)}
+
+Con 45 scene diverse (286.141 campioni), i witness della classe ``Sfondo'' (estremamente eterogenea: tetti, panchine, alberi, ombre, auto parcheggiate) riempiono ogni angolo dello spazio di confronto e soffocano il Recall (F1 video $26{,}3\% \to 11{,}8\%$). Contemporaneamente, sugli \textbf{stessi identici ritagli reali}, una banalissima \textbf{regressione lineare regolarizzata (zero reti neurali)} domina \synpre{} su ogni metrica (Tabella~\ref{tab:exp06}), mentre portare la memoria di \synpre{} a $10.000$ witness su $16\times 16$ fa esplodere il costo a \textbf{166 ms/ritaglio} ($>33\text{ s/frame}$ su 200 chunk).
+
+\begin{table}[htbp]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{4pt}
+  \caption{Esperimento 6: frontiera di Pareto su ritagli reali SDD unseen (tutti i modelli con zero reti neurali).}
+  \label{tab:exp06}
+  \begin{tabularx}{\textwidth}{@{}X r r r@{}}
+    \toprule
+    \rowcolor{TableHead}
+    \thead{Modello (zero reti neurali)} & \thead{AUROC Obj/Bg} & \thead{6-Class Acc} & \thead{Tempo / ritaglio} \\
+    \midrule
+    \textbf{\synpre{} su Pixel Grezzi $16\times 16$} & 68,9\% & \textbf{11,9\%} & $5{,}578\text{ ms}$ \\
+    \rowcolor{TableStripe}
+    \textbf{\synpre{} su Filtri + Taglia Box} & 69,8\% & \textbf{24,0\%} & $5{,}454\text{ ms}$ \\
+    Modello Lineare su Pixel Grezzi $16\times 16$ & 67,9\% & \textbf{34,9\%} ($3\times$) & \textbf{$0{,}002\text{ ms}$} ($\sim 2.800\times$) \\
+    \rowcolor{TableStripe}
+    Modello Lineare su HOG + Taglia Box & \textbf{81,0\%} & \textbf{31,3\%} & \textbf{$0{,}180\text{ ms}$} ($30\times$) \\
+    \textbf{Modello Lineare sugli STESSI Filtri + Box} & \textbf{89,1\%} ($+19{,}3$ pts) & \textbf{41,3\%} ($+17{,}3$ pts) & \textbf{$0{,}0001\text{ ms}$} ($>10.000\times$) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth,height=0.33\textheight,keepaspectratio]{../03_vision_limits_diagnostics/figures/fig06_scaling_and_pareto.png}
+  \caption{Esperimento 6: crescita lineare della latenza $O(W\cdot D)$, frontiera di Pareto vs modelli lineari/HOG e plateau sul 75\% di SDD.}
+  \label{fig:exp06}
+\end{figure}
+
+\subsection{Causa 7 (e Parziale Via d'Uscita) --- Cambiare Spazio: Fourier--Mellin 2D e Wavelet Scattering (Exp 7)}
+
+Nell'audio non si confronta la forma d'onda grezza istante per istante, ma si passa allo spazio delle frequenze (spettrogramma di Fourier/Mel), invariante agli spostamenti temporali. Portando le immagini (con \code{canonical\_struct} e normalizzazione sulla sfera unitaria) nei corrispondenti spazi armonici 2D (\textbf{Fourier--Mellin 2D} e \textbf{Wavelet Scattering 2D} di Mallat + proiezione classica di Fisher, zero reti neurali), \synpre{} fa un balzo enorme (Tabella~\ref{tab:exp07}):
+
+\begin{table}[htbp]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{4pt}
+  \caption{Esperimento 7: confronto tra spazi di rappresentazione 2D dentro \synpre{} (SDD reale valutato \emph{solo sull'immagine}, senza taglia box).}
+  \label{tab:exp07}
+  \begin{tabularx}{\textwidth}{@{}X r r r@{}}
+    \toprule
+    \rowcolor{TableHead}
+    \thead{Spazio di Rappresentazione (dentro \synpre{})} & \thead{Tenuta 9 Perturb.} & \thead{SDD AUROC} & \thead{SDD 6-Cls / F1} \\
+    \midrule
+    Pixel Grezzi (spazio originale) & 37,4\% (+6px: 21,7\%) & 68,9\% & \textbf{11,9\%} / 10,9\% \\
+    \rowcolor{TableStripe}
+    DCT-2D (tipo JPEG) & 70,4\% & 81,7\% & 1,9\% / 3,7\% \\
+    Momenti Ortogonali di Zernike & 70,7\% & 77,0\% & 29,8\% / 22,7\% \\
+    \rowcolor{TableStripe}
+    \textbf{Fourier--Mellin 2D} (\emph{100\% non sup.}) & \textbf{92,8\%} (+6px/Rot90: \textbf{100\%}) & 81,6\% & \textbf{39,2\%} / \textbf{30,3\%} \\
+    \textbf{Wavelet Scattering 2D + Sfera} (\emph{non sup.}) & 50,4\% (Rot90: \textbf{100\%}) & \textbf{86,2\%} ($+17{,}3$ pts) & 29,0\% / 29,5\% \\
+    \rowcolor{TableStripe}
+    \textbf{Wavelet Scattering 2D + Fisher + Sfera} & \textbf{90,7\%} (+6px/Rot90: \textbf{100\%}) & 81,6\% & \textbf{44,0\%} / \textbf{35,4\%} \\
+    (\emph{Riferimento ``occhi bendati'': solo taglia box}) & --- & (\emph{73,1\%}) & (\emph{38,8\% / 26,0\%}) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\textbf{La controprova definitiva:} il problema non è che \synpre{} ``non funzioni'', ma lo spazio in cui vivono i dati. In \code{Fourier-Mellin 2D} la tenuta alle perturbazioni sale da \textbf{37,4\% a 92,8\%} (100\% esatto su $+6$/$+8\text{ px}$ e rotazione $90^\circ$) e su SDD reale \textbf{senza conoscere la taglia del box} l'accuratezza sulle 6 classi quasi quadruplica (\textbf{11,9\% $\to$ 44,0\%} con Scattering+Fisher, AUROC \textbf{86,2\%}), battendo finalmente il test ``occhi bendati'' ($38{,}8\%$). Tuttavia, resta il confine definitivo di ogni trasformata matematica fissa: \textbf{separare semanticamente un pedone dalla propria ombra o da un ramo che lo copre non è una simmetria geometrica fissa}, e richiede gerarchie visive apprese dai dati.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth,height=0.34\textheight,keepaspectratio]{../03_vision_limits_diagnostics/figures/fig07_spectral_harmonic_spaces.png}
+  \caption{Esperimento 7: salto prestazionale di \synpre{} negli spazi armonici 2D (Fourier--Mellin e Wavelet Scattering).}
+  \label{fig:exp07}
+\end{figure}
+
+% ==================== SEZIONE 6 ====================
+\section{Sintesi Finale: Dove \synpre{} Eccelle, Dove Fallisce e Proposta Architetturale}
+
+\begin{table}[H]
+  \centering
+  \footnotesize
+  \caption{Quadro sinottico comparativo: spazio cinematico/relazionale vs spazio visivo grezzo.}
+  \label{tab:final_compare}
+  \begin{tabularx}{\textwidth}{@{}l X X@{}}
+    \toprule
+    \rowcolor{TableHead}
+    \thead{Dimensione} & \thead{Atto I: Spazio Cinematico (\code{01})} & \thead{Atto II \& III: Spazio Visivo (\code{02}+\code{03})} \\
+    \midrule
+    \textbf{Natura coordinate} & Compatte ($d_- = 116$), fisicamente allineate (posizioni ruotate, velocità, scala box) & Alta dimensione (fino a 12.288 pixel), non allineate, dominate da sfondo/luce/ombre \\
+    \rowcolor{TableStripe}
+    \textbf{Geometria witness} & Classi e manovre strutturate; vicinanza euclidea $\approx$ somiglianza fisica & Classi mescolate (rapporto intra/inter $= 0{,}995$ su pixel, $0{,}911$ su filtri) \\
+    \textbf{Invarianza} & Garantita dal riferimento cinematico centrato e ruotato zero-leakage & Assente ($98\%\to 21{,}7\%$ a $+6\text{ px}$; $100\%\to 25\%$ cambio sfondo); recuperabile solo in parte con Fourier--Mellin / Scattering \\
+    \rowcolor{TableStripe}
+    \textbf{Esito su SDD reale} & \textbf{Eccellente:} batte MLP/BiGRU su OOD ($+8{,}2\text{ pp}$ / $-25{,}6\%$ ADE), $\text{minADE}_{20}=9{,}50\text{ px}$, contraddizioni esatte, correzione classe $44{,}6\%\to 83{,}7\%$ & \textbf{Debole:} F1 $15$--$39\%$ (solo moto), $0\%$ oggetti fermi, $94{,}8\%$ FP sfondo in \code{single\_frame}, peggiora scalando al 75\% SDD ($26{,}3\%\to 11{,}8\%$) \\
+    \textbf{Latenza \& Scaling} & \textbf{4,76 ms/query} ($N=16.019$, 210 q/s CPU) & 1--12 s/frame su chunk; $166\text{ ms/crop}$ a 10k witness; $>10.000\times$ più lento di un modello lineare \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{tcolorbox}[callout, title={Proposta Architetturale: Pipeline Ibrida Neuro-Relazionale a 2 Stadi}]
+Non ha senso forzare \synpre{} a fare il lavoro di una rete convoluzionale sui pixel grezzi, né rinunciare alle sue proprietà uniche nel ragionamento relazionale. La combinazione scientificamente naturale è una \textbf{pipeline ibrida a due stadi}:
+\begin{enumerate}
+  \item \textbf{Stadio 1 --- Front-end percettivo leggero (pixel $\to$ stato strutturato):} un detector/tracker visivo leggero (o un estrattore di embedding invarianti pre-addestrato) risolve separazione figura/sfondo, ombre e oggetti fermi, producendo bounding box e tracce pulite.
+  \item \textbf{Stadio 2 --- Back-end relazionale/cinematico su \synpre{} (stato $\to$ ragionamento robusto):} sulle tracce estratte, una singola \code{Instruction} garantisce invarianza \emph{zero-shot} alle occlusioni OOD, \textbf{correzione cinematica delle classi visive rumorose ($44{,}6\%\to 83{,}7\%$)}, forecasting multimodale interpretabile (\code{Top-20}) e rilevamento formale di contraddizioni (\code{hard=True}).
+\end{enumerate}
+\end{tcolorbox}
+
+\subsection*{Spunti Chiave per il Colloquio con il Docente}
+\begin{enumerate}
+  \item \textbf{Validazione del confine di dominio di \synpre{}:} la metrica euclidea isotropa di \synpre{} richiede rappresentazioni già semanticamente e geometricamente allineate.
+  \item \textbf{Integrazione ibrida (Backbone/Embedding $\to$ \synpre{}):} testare un front-end percettivo leggero a monte di \code{01\_trajectory\_reasoning} per unire alta detection (anche su oggetti fermi) e invarianza \emph{zero-shot} alle occlusioni.
+  \item \textbf{Estensioni sul lato cinematico:} \emph{boundary-anchored infilling} (per colmare il divario con le spline sui gap interni), calibrazione delle masse $m_i$ per migliorare la Macro-F1 sulle classi rare (\code{Bus}, \code{Cart}, \code{Skater}) e contesto multi-agente/mappa.
+  \item \textbf{Ruolo delle trasformate armoniche (Exp 7):} \code{Fourier-Mellin 2D} e \code{Wavelet Scattering 2D} separano in modo pulito ciò che è simmetria geometrica (risolvibile senza apprendimento) da ciò che è separazione semantica figura--sfondo/ombra.
+\end{enumerate}
+
+% ==================== SEZIONE 7 ====================
+\section{Struttura del Progetto Unificato e Guida alla Riproduzione}
+
+I tre progetti originali (\code{esame\_video\_annotator}, \code{sdd\_video\_annotator}, \code{syn2pre\_vision\_limits}) sono ora consolidati in un'unica directory modulare con percorsi interni già aggiornati e verificati:
+
+\begin{lstlisting}
+progetti/syn2pre_sdd_project/
+|-- README.md                              # Guida rapida e mappa dei comandi
+|-- docs/
+|   |-- DOCUMENTAZIONE_COMPLETA.md         # Sorgente Markdown della documentazione
+|   |-- DOCUMENTAZIONE_COMPLETA.tex / .pdf # Versione LaTeX e PDF compilato
+|   |-- PRESENTAZIONE_4_5_MIN.md / .html   # Slide 4-5 minuti (Marp + HTML 16:9)
+|   `-- build_presentation_html.py         # Generatore della presentazione HTML
+|-- 01_trajectory_reasoning/               # Ex progetti/esame_video_annotator
+|   |-- run_pipeline.py                    # Orchestratore (27 artefatti verificati)
+|   |-- syn2pre_video_gui.py               # GUI Web live: Auto vs Oracolo GT
+|   |-- src/, auto_annotations/, results/, figures/
+|-- 02_video_annotator/                    # Ex progetti/sdd_video_annotator
+|   |-- educate.py, annotate_video.py, annotate_chunked.py, evaluate.py
+|   |-- run_*.py, validate_strict_v2.py, *_gui.py, chunk_web_viewer.py
+|   |-- src/, tests/ (18/18 OK), checkpoints/, results/
+`-- 03_vision_limits_diagnostics/          # Ex progetti/syn2pre_vision_limits
+    |-- run_all_experiments.py             # Esegue exp01..exp07 in sequenza
+    `-- diagnostics/, results/, figures/
+\end{lstlisting}
+
+\subsection*{Comandi Rapidi di Verifica e Riproduzione (dalla root del workspace)}
+\begin{lstlisting}
+# 1. Verificare tutti i 27 artefatti di 01_trajectory_reasoning
+python progetti\syn2pre_sdd_project\01_trajectory_reasoning\run_pipeline.py --verify-only
+
+# 2. Avviare la GUI Web live End-to-End (Auto Annotator vs Oracolo GT)
+python progetti\syn2pre_sdd_project\01_trajectory_reasoning\syn2pre_video_gui.py --port 8765
+
+# 3. Eseguire la suite completa dei 18 test di 02_video_annotator (zero NN)
+python -m unittest discover -s progetti\syn2pre_sdd_project\02_video_annotator\tests -v
+
+# 4. Avviare il visualizzatore Web interattivo chunk + spettrale
+python progetti\syn2pre_sdd_project\02_video_annotator\chunk_web_viewer.py --port 8795
+
+# 5. Rieseguire i 7 esperimenti diagnostici di 03_vision_limits_diagnostics
+python -u progetti\syn2pre_sdd_project\03_vision_limits_diagnostics\run_all_experiments.py
+\end{lstlisting}
+
+\end{document}

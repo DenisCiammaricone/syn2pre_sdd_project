@@ -1,0 +1,306 @@
+{
+  "education": {
+    "videos_used": [
+      "bookstore/video0",
+      "bookstore/video1",
+      "coupa/video0",
+      "coupa/video2",
+      "deathCircle/video0",
+      "deathCircle/video1",
+      "gates/video0",
+      "gates/video8",
+      "hyang/video4",
+      "hyang/video10",
+      "nexus/video0",
+      "nexus/video1"
+    ],
+    "n_samples": 6220,
+    "extract_sec": 120.39,
+    "total_sec": 144.93,
+    "models": {
+      "fourier_mellin": {
+        "spectral_mode": "fourier_mellin",
+        "witnesses": 1180,
+        "projected_dim": 48,
+        "class_counts": {
+          "Background": 616,
+          "Pedestrian": 130,
+          "Biker": 130,
+          "Skater": 72,
+          "Cart": 60,
+          "Car": 130,
+          "Bus": 42
+        },
+        "pos_energy_p95": 1.2562,
+        "kinematic": {
+          "witnesses": 900,
+          "dt": 0.2002002002002002
+        }
+      },
+      "wavelet_scattering": {
+        "spectral_mode": "wavelet_scattering",
+        "witnesses": 1180,
+        "projected_dim": 48,
+        "class_counts": {
+          "Background": 616,
+          "Pedestrian": 130,
+          "Biker": 130,
+          "Skater": 72,
+          "Cart": 60,
+          "Car": 130,
+          "Bus": 42
+        },
+        "pos_energy_p95": 1.24,
+        "kinematic": {
+          "witnesses": 900,
+          "dt": 0.2002002002002002
+        }
+      },
+      "harmonic_fisher": {
+        "spectral_mode": "harmonic_fisher",
+        "witnesses": 1180,
+        "projected_dim": 16,
+        "class_counts": {
+          "Background": 616,
+          "Pedestrian": 130,
+          "Biker": 130,
+          "Skater": 72,
+          "Cart": 60,
+          "Car": 130,
+          "Bus": 42
+        },
+        "pos_energy_p95": 0.4995,
+        "kinematic": {
+          "witnesses": 900,
+          "dt": 0.2002002002002002
+        }
+      }
+    }
+  },
+  "checkpoints": {
+    "fourier_mellin": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\sdd_video_annotator\\checkpoints\\spectral_fourier_mellin.json",
+    "wavelet_scattering": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\sdd_video_annotator\\checkpoints\\spectral_wavelet_scattering.json",
+    "harmonic_fisher": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\sdd_video_annotator\\checkpoints\\spectral_harmonic_fisher.json"
+  },
+  "figure": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\sdd_video_annotator\\results\\spectral_annotations_comparison.png",
+  "total_elapsed_sec": 1888.25,
+  "forbidden_neural_modules": [],
+  "videos": {
+    "little/video0": {
+      "pixel_strict_baseline": {
+        "f1": 0.3126,
+        "precision": 0.3237,
+        "recall": 0.3022,
+        "class_acc": 0.505,
+        "mean_iou": 0.3553,
+        "mota": -0.3332,
+        "tracks": 21,
+        "annotations_path": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\sdd_video_annotator\\results\\spectral_benchmark_little_video0\\mode_pixel_strict_baseline\\annotations.txt"
+      },
+      "pixel_chunk256_baseline": {
+        "f1": 0.3728,
+        "precision": 0.3264,
+        "recall": 0.4346,
+        "class_acc": 0.4656,
+        "mean_iou": 0.3843,
+        "mota": -0.465,
+        "tracks": 66,
+        "annotations_path": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\sdd_video_annotator\\results\\spectral_benchmark_little_video0\\mode_pixel_chunk256_baseline\\annotations.txt"
+      },
+      "spectral_fourier_mellin": {
+        "f1": 0.0405,
+        "precision": 0.4038,
+        "recall": 0.0213,
+        "class_acc": 0.0,
+        "mean_iou": 0.3476,
+        "mota": -0.0101,
+        "tracks": 4,
+        "annotations_path": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\sdd_video_annotator\\results\\spectral_benchmark_little_video0\\mode_spectral_fourier_mellin\\annotations.txt"
+      },
+      "spectral_wavelet_scattering": {
+        "f1": 0.0469,
+        "precision": 0.4153,
+        "recall": 0.0248,
+        "class_acc": 0.4694,
+        "mean_iou": 0.3839,
+        "mota": -0.0101,
+        "tracks": 3,
+        "annotations_path": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\sdd_video_annotator\\results\\spectral_benchmark_little_video0\\mode_spectral_wavelet_scattering\\annotations.txt"
+      },
+      "spectral_harmonic_fisher": {
+        "f1": 0.0545,
+        "precision": 0.3073,
+        "recall": 0.0299,
+        "class_acc": 0.1017,
+        "mean_iou": 0.3955,
+        "mota": -0.038,
+        "tracks": 7,
+        "annotations_path": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\sdd_video_annotator\\results\\spectral_benchmark_little_video0\\mode_spectral_harmonic_fisher\\annotations.txt"
+      },
+      "spectral_harmonic_fisher_chunk256": {
+        "f1": 0.1895,
+        "precision": 0.2133,
+        "recall": 0.1704,
+        "class_acc": 0.0238,
+        "mean_iou": 0.4423,
+        "mota": -0.4599,
+        "tracks": 50,
+        "annotations_path": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\sdd_video_annotator\\results\\spectral_benchmark_little_video0\\mode_spectral_harmonic_fisher_chunk256\\annotations.txt"
+      },
+      "pixel_chunk256_raw_normal": {
+        "f1": 0.3819,
+        "precision": 0.3271,
+        "recall": 0.4589,
+        "class_acc": 0.3425,
+        "mean_iou": 0.3918,
+        "mota": -0.4873,
+        "tracks": 77,
+        "annotations_path": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\sdd_video_annotator\\results\\spectral_benchmark_little_video0\\mode_pixel_chunk256_raw_normal\\annotations.txt"
+      },
+      "pixel_chunk256_raw_cool_tint": {
+        "f1": 0.3837,
+        "precision": 0.3293,
+        "recall": 0.4594,
+        "class_acc": 0.3366,
+        "mean_iou": 0.3924,
+        "mota": -0.4787,
+        "tracks": 76,
+        "annotations_path": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\sdd_video_annotator\\results\\spectral_benchmark_little_video0\\mode_pixel_chunk256_raw_cool_tint\\annotations.txt"
+      },
+      "spectral_harmonic_fisher_cool_tint": {
+        "f1": 0.0471,
+        "precision": 0.2194,
+        "recall": 0.0264,
+        "class_acc": 0.0385,
+        "mean_iou": 0.4704,
+        "mota": -0.068,
+        "tracks": 7,
+        "annotations_path": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\sdd_video_annotator\\results\\spectral_benchmark_little_video0\\mode_spectral_harmonic_fisher_cool_tint\\annotations.txt"
+      },
+      "pixel_chunk256_raw_hue120": {
+        "f1": 0.3513,
+        "precision": 0.2997,
+        "recall": 0.4244,
+        "class_acc": 0.3405,
+        "mean_iou": 0.3957,
+        "mota": -0.571,
+        "tracks": 73,
+        "annotations_path": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\sdd_video_annotator\\results\\spectral_benchmark_little_video0\\mode_pixel_chunk256_raw_hue120\\annotations.txt"
+      },
+      "spectral_harmonic_fisher_hue120": {
+        "f1": 0.0634,
+        "precision": 0.2954,
+        "recall": 0.0355,
+        "class_acc": 0.7714,
+        "mean_iou": 0.4172,
+        "mota": -0.0502,
+        "tracks": 7,
+        "annotations_path": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\sdd_video_annotator\\results\\spectral_benchmark_little_video0\\mode_spectral_harmonic_fisher_hue120\\annotations.txt"
+      }
+    },
+    "nexus/video5": {
+      "pixel_strict_baseline": {
+        "f1": 0.2831,
+        "precision": 0.9661,
+        "recall": 0.1658,
+        "class_acc": 0.9549,
+        "mean_iou": 0.4513,
+        "mota": 0.1594,
+        "tracks": 7,
+        "annotations_path": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\sdd_video_annotator\\results\\spectral_benchmark_nexus_video5\\mode_pixel_strict_baseline\\annotations.txt"
+      },
+      "spectral_fourier_mellin": {
+        "f1": 0.1025,
+        "precision": 0.8349,
+        "recall": 0.0546,
+        "class_acc": 0.0,
+        "mean_iou": 0.4124,
+        "mota": 0.0436,
+        "tracks": 5,
+        "annotations_path": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\sdd_video_annotator\\results\\spectral_benchmark_nexus_video5\\mode_spectral_fourier_mellin\\annotations.txt"
+      },
+      "spectral_wavelet_scattering": {
+        "f1": 0.168,
+        "precision": 0.9271,
+        "recall": 0.0924,
+        "class_acc": 0.1371,
+        "mean_iou": 0.4168,
+        "mota": 0.0851,
+        "tracks": 5,
+        "annotations_path": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\sdd_video_annotator\\results\\spectral_benchmark_nexus_video5\\mode_spectral_wavelet_scattering\\annotations.txt"
+      },
+      "spectral_harmonic_fisher": {
+        "f1": 0.1551,
+        "precision": 0.7962,
+        "recall": 0.0859,
+        "class_acc": 0.3164,
+        "mean_iou": 0.3829,
+        "mota": 0.0639,
+        "tracks": 5,
+        "annotations_path": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\sdd_video_annotator\\results\\spectral_benchmark_nexus_video5\\mode_spectral_harmonic_fisher\\annotations.txt"
+      },
+      "spectral_harmonic_fisher_chunk256": {
+        "f1": 0.1897,
+        "precision": 0.3092,
+        "recall": 0.1368,
+        "class_acc": 0.3141,
+        "mean_iou": 0.4336,
+        "mota": -0.1694,
+        "tracks": 51,
+        "annotations_path": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\sdd_video_annotator\\results\\spectral_benchmark_nexus_video5\\mode_spectral_harmonic_fisher_chunk256\\annotations.txt"
+      }
+    },
+    "quad/video2": {
+      "pixel_whole_frame_baseline": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "class_acc": 0.0,
+        "mean_iou": 0.0,
+        "mota": 0.0,
+        "tracks": 0,
+        "annotations_path": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\sdd_video_annotator\\results\\spectral_benchmark_quad_video2\\mode_pixel_whole_frame_baseline\\annotations.txt"
+      },
+      "pixel_chunk128_baseline": {
+        "f1": 0.164,
+        "precision": 0.4636,
+        "recall": 0.0996,
+        "class_acc": 0.7451,
+        "mean_iou": 0.4814,
+        "mota": -0.0166,
+        "tracks": 10,
+        "annotations_path": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\sdd_video_annotator\\results\\spectral_benchmark_quad_video2\\mode_pixel_chunk128_baseline\\annotations.txt"
+      },
+      "spectral_fourier_mellin_chunk128": {
+        "f1": 0.2605,
+        "precision": 0.3038,
+        "recall": 0.228,
+        "class_acc": 0.0021,
+        "mean_iou": 0.5152,
+        "mota": -0.2988,
+        "tracks": 32,
+        "annotations_path": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\sdd_video_annotator\\results\\spectral_benchmark_quad_video2\\mode_spectral_fourier_mellin_chunk128\\annotations.txt"
+      },
+      "spectral_wavelet_scattering_chunk128": {
+        "f1": 0.2647,
+        "precision": 0.3925,
+        "recall": 0.1997,
+        "class_acc": 0.0,
+        "mean_iou": 0.4809,
+        "mota": -0.1133,
+        "tracks": 22,
+        "annotations_path": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\sdd_video_annotator\\results\\spectral_benchmark_quad_video2\\mode_spectral_wavelet_scattering_chunk128\\annotations.txt"
+      },
+      "spectral_harmonic_fisher_chunk128": {
+        "f1": 0.0947,
+        "precision": 0.056,
+        "recall": 0.3066,
+        "class_acc": 0.0701,
+        "mean_iou": 0.5036,
+        "mota": -4.8682,
+        "tracks": 186,
+        "annotations_path": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\sdd_video_annotator\\results\\spectral_benchmark_quad_video2\\mode_spectral_harmonic_fisher_chunk128\\annotations.txt"
+      }
+    }
+  }
+}

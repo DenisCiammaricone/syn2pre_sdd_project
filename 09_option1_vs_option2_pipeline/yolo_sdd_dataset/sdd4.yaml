@@ -1,0 +1,10 @@
+path: H:/MachineLearning/Syn2Pre_Core3_LF3/progetti/syn2pre_sdd_project/09_option1_vs_option2_pipeline/yolo_sdd_dataset
+train: images/train
+val: images/val
+names:
+  0: Pedestrian
+  1: Biker
+  2: Skater
+  3: Cart
+  4: Car
+  5: Bus

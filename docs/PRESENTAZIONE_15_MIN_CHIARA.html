@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Syn²Pre su Stanford Drone Dataset — Presentazione Chiara (15 Minuti)</title>
+<style>
+  :root {
+    --bg: #0b1020;
+    --surface: #ffffff;
+    --surface-soft: #f5f7fb;
+    --ink: #0f172a;
+    --muted: #475569;
+    --accent: #1d4ed8;
+    --accent-soft: #dbeafe;
+    --accent-2: #0f766e;
+    --warn: #b91c1c;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%;
+    background: var(--bg); color: var(--ink);
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+    overflow: hidden;
+  }
+  #stage {
+    width: 100vw; height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    padding: 16px 16px 56px 16px;
+  }
+  .slide {
+    display: none;
+    width: min(1280px, 96vw);
+    aspect-ratio: 16 / 9;
+    max-height: calc(100vh - 72px);
+    background: var(--surface);
+    border-radius: 16px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+    padding: 26px 38px 14px 38px;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+  }
+  .slide.active { display: flex; }
+  .slide.cover {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #1d4ed8 100%);
+    color: #f8fafc;
+    padding: 48px 58px 24px 58px;
+  }
+  .slide.cover .slide-footer { color: rgba(248, 250, 252, 0.72); border-top-color: rgba(255,255,255,0.16); }
+  .cover-badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #bfdbfe;
+    font-size: 12px; font-weight: 700; letter-spacing: 0.08em;
+    padding: 6px 14px; border-radius: 999px; margin-bottom: 18px;
+  }
+  .slide.cover h1 {
+    font-size: 42px; line-height: 1.12; margin: 0 0 10px 0; color: #ffffff;
+  }
+  .slide.cover h2 {
+    font-size: 21px; font-weight: 400; line-height: 1.35; margin: 0 0 24px 0; color: #cbd5e1;
+  }
+  .slide.cover p { font-size: 16px; color: #e2e8f0; margin: 0 0 14px 0; }
+  .slide.cover ul { margin: 8px 0 0 0; padding-left: 22px; }
+  .slide.cover li { font-size: 17px; line-height: 1.55; margin-bottom: 9px; color: #f1f5f9; }
+  .slide.cover code { background: rgba(255,255,255,0.14); color: #93c5fd; padding: 2px 6px; border-radius: 5px; font-size: 0.9em; }
+
+  .slide-inner { flex: 1; display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+  .slide-head { flex-shrink: 0; }
+  .slide-head h2 {
+    font-size: 22px; line-height: 1.2; margin: 0 0 10px 0;
+    color: var(--ink);
+    border-left: 5px solid var(--accent);
+    padding-left: 12px;
+  }
+  h3 {
+    font-size: 15.5px; margin: 10px 0 5px 0; color: var(--accent);
+    text-transform: uppercase; letter-spacing: 0.03em;
+  }
+  p { font-size: 14.5px; line-height: 1.4; margin: 3px 0 7px 0; color: var(--ink); }
+  ul, ol { margin: 3px 0 7px 0; padding-left: 20px; }
+  ul ul, ol ul, ul ol, ol ol { margin: 2px 0 3px 0; padding-left: 18px; }
+  li { font-size: 14px; line-height: 1.38; margin-bottom: 5px; color: var(--ink); }
+  code {
+    background: #eef2ff; color: #1e3a8a;
+    padding: 1px 5px; border-radius: 4px; font-size: 0.9em;
+    font-family: Consolas, "Cascadia Code", monospace;
+  }
+  strong { color: #0b132b; }
+  .slide.cover strong { color: #ffffff; }
+
+  .stack-with-fig {
+    flex: 1; display: flex; flex-direction: column;
+    gap: 10px; min-height: 0; overflow: hidden;
+  }
+  .text-top { flex-shrink: 0; }
+  .fig-bottom {
+    flex: 1; min-height: 150px; display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .stack-with-fig.has-table .text-top p,
+  .stack-with-fig.has-table .text-top li { font-size: 12.6px; line-height: 1.3; margin-bottom: 3px; }
+  .stack-with-fig.has-table .text-top table { font-size: 11.8px; }
+  .stack-with-fig.has-table .text-top th,
+  .stack-with-fig.has-table .text-top td { padding: 4px 7px; }
+  .stack-with-fig.has-table .fig-bottom { min-height: 165px; }
+  .single-col {
+    flex: 1; display: flex; flex-direction: column; justify-content: center;
+    min-height: 0; overflow: hidden;
+  }
+  .single-col p { font-size: 15px; line-height: 1.44; margin: 4px 0 8px 0; }
+  .single-col li { font-size: 14.5px; line-height: 1.42; margin-bottom: 6px; }
+  .fig-card {
+    width: 100%; height: 100%;
+    background: var(--surface-soft); border: 1px solid var(--border);
+    border-radius: 10px; padding: 6px;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .fig-card img {
+    max-width: 100%; max-height: 100%; width: auto; height: auto;
+    object-fit: contain; border-radius: 5px;
+  }
+  .table-wrap { margin: 4px 0 7px 0; overflow-x: auto; }
+  table {
+    width: 100%; border-collapse: collapse; font-size: 13px;
+    border-radius: 8px; overflow: hidden; border: 1px solid var(--border);
+  }
+  th {
+    background: #0f172a; color: #ffffff; text-align: left;
+    padding: 6px 8px; font-weight: 600;
+  }
+  td {
+    padding: 5px 8px; border-top: 1px solid var(--border); color: var(--ink);
+  }
+  tbody tr:nth-child(even) { background: #f8fafc; }
+  .callout {
+    background: #eff6ff; border-left: 4px solid var(--accent);
+    padding: 8px 12px; border-radius: 0 8px 8px 0;
+    font-size: 14px; margin-top: 6px; color: #1e3a8a;
+  }
+  .slide-footer {
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid var(--border);
+    padding-top: 8px; margin-top: 10px;
+    font-size: 12px; color: var(--muted);
+  }
+  .footer-right { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+  .time-pill {
+    background: var(--accent-soft); color: var(--accent);
+    padding: 2px 8px; border-radius: 999px; font-size: 11.5px;
+  }
+  .slide.cover .time-pill { background: rgba(255,255,255,0.16); color: #e0f2fe; }
+
+  /* Bottom HUD toolbar */
+  #hud {
+    position: fixed; bottom: 0; left: 0; right: 0; height: 48px;
+    background: rgba(15, 23, 42, 0.94); border-top: 1px solid rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 20px; color: #cbd5e1; font-size: 13px; z-index: 30;
+  }
+  .hud-group { display: flex; align-items: center; gap: 8px; }
+  .hud-btn {
+    background: rgba(255,255,255,0.1); color: #f8fafc;
+    border: 1px solid rgba(255,255,255,0.16); border-radius: 7px;
+    padding: 5px 11px; cursor: pointer; font-size: 12.5px; font-weight: 600;
+  }
+  .hud-btn:hover { background: rgba(59,130,246,0.35); }
+  #progress {
+    position: fixed; bottom: 48px; left: 0; height: 3px;
+    background: #3b82f6; transition: width 0.25s ease; z-index: 31;
+  }
+  #timer {
+    font-family: Consolas, monospace; font-size: 14px; font-weight: 700;
+    color: #34d399; padding: 3px 9px; border-radius: 6px;
+    background: rgba(16, 185, 129, 0.14);
+  }
+  #timer.warn { color: #fbbf24; background: rgba(245, 158, 11, 0.18); }
+  #timer.over { color: #f87171; background: rgba(239, 68, 68, 0.2); }
+
+  /* Speaker notes drawer */
+  #notes-panel {
+    position: fixed; bottom: 56px; right: 20px; width: min(560px, 92vw);
+    background: rgba(15, 23, 42, 0.96); color: #e2e8f0;
+    border: 1px solid rgba(148, 163, 184, 0.35); border-radius: 12px;
+    padding: 14px 18px; box-shadow: 0 18px 40px rgba(0,0,0,0.5);
+    display: none; z-index: 40;
+  }
+  #notes-panel.open { display: block; }
+  #notes-panel h4 { margin: 0 0 6px 0; font-size: 12px; text-transform: uppercase; color: #93c5fd; letter-spacing: 0.06em; }
+  #notes-text { margin: 0; font-size: 14px; line-height: 1.5; white-space: pre-wrap; }
+
+  @media print {
+    html, body { overflow: visible; background: #fff; }
+    #hud, #progress, #notes-panel { display: none !important; }
+    #stage { display: block; padding: 0; width: auto; height: auto; }
+    .slide {
+      display: flex !important; width: 100%; height: 100vh; max-height: none;
+      border-radius: 0; box-shadow: none; page-break-after: always;
+    }
+  }
+</style>
+</head>
+<body>
+  <div id="stage">
+    
+            <section class="slide cover" data-index="0">
+              <div class="slide-inner">
+                <div class="cover-badge">PROGETTO UNIFICATO · STANFORD DRONE DATASET · PRESENTAZIONE 15 MIN (SENZA SIGLE)</div><h1>Syn²Pre sullo Stanford Drone Dataset</h1><h2>Dove Funziona Benissimo, Dove Fatica e Perché</h2><div class="cover-body"><p><strong>Un percorso sperimentale completo in tre atti per capire i confini reali di Syn²Pre</strong></p><ul><li><strong>Atto primo — Ragionamento sulle traiettorie:</strong> partiamo da percorsi già tracciati e gestiamo occlusioni, previsioni e richieste inverse.</li><li><strong>Atto secondo — Annotazione automatica dei video grezzi:</strong> proviamo a fare tutto da zero, senza reti neurali, partendo dai filmati originali.</li><li><strong>Atto terzo — Indagine controllata sui limiti visivi:</strong> sette esperimenti mirati per spiegare <em>perché</em> i pixel grezzi mettono in difficoltà il confronto diretto.</li><li><strong>Punto di arrivo:</strong> proposta di una <strong>soluzione mista a due stadi</strong> (uno stadio percettivo leggero trova i riquadri, poi Syn²Pre ragiona sul movimento).</li></ul></div>
+              </div>
+              <footer class="slide-footer">
+                <span>Syn²Pre · Stanford Drone Dataset · Progetto Unificato</span>
+                <span class="footer-right"><span class="time-pill">⏱ 0:35</span><span>1 / 17</span></span>
+              </footer>
+            </section>
+            
+            <section class="slide" data-index="1">
+              <div class="slide-inner">
+                <div class="slide-head"><h2>1. Come Funziona Syn²Pre in Parole Semplici</h2></div><div class="single-col"><p>Non servono formule complesse per capire tutti i risultati che seguiranno. Bastano <strong>cinque meccanismi intuitivi</strong>:</p><ol><li><strong>Memoria di esempi completi (<em>testimoni</em>):</strong> invece di addestrare milioni di pesi per ore, Syn²Pre salva in una tabella esempi reali già osservati. Ogni riga collega due metà: <em>ciò che osserviamo</em> (per esempio la traiettoria o l&#x27;aspetto del ritaglio) e <em>ciò che vogliamo sapere</em> (classe dell&#x27;oggetto e manovra).</li><li><strong>Confronto diretto coordinata per coordinata:</strong> quando arriva un caso nuovo, il motore calcola quanto dista da ogni esempio memorizzato sommando gli scarti al quadrato su ogni singola coordinata. Gli esempi più vicini pesano di più; quelli lontani quasi nulla.</li><li><strong>Gestione nativa dei dati mancanti:</strong> se una persona scompare dietro un albero o vogliamo prevedere il futuro, le coordinate mancanti vengono semplicemente lasciate vuote e <strong>ignorate nel calcolo della distanza</strong>. Non bisogna inventare valori fittizi e non serve addestrare il sistema sulle diverse forme di buco.</li><li><strong>Temperatura di confronto:</strong> un unico numero decide se ascoltare solo i pochissimi esempi vicinissimi oppure fare una media più larga. Quando mancano molte coordinate, la scaliamo in proporzione a ciò che è rimasto osservabile (<em>temperatura adattiva</em>).</li><li><strong>Interrogazione nei due sensi e contraddizioni:</strong> possiamo dare il movimento e chiedere classe e futuro, oppure dare un vincolo esatto (per esempio <em>&quot;mostrami un autobus che fa inversione a U&quot;</em>) e lasciare che il motore verifichi se esistono esempi compatibili. Se non ne esistono, dichiara apertamente una <strong>contraddizione</strong>.</li></ol></div>
+              </div>
+              <footer class="slide-footer">
+                <span>Syn²Pre · Stanford Drone Dataset · Progetto Unificato</span>
+                <span class="footer-right"><span class="time-pill">⏱ 0:55</span><span>2 / 17</span></span>
+              </footer>
+            </section>
+            
+            <section class="slide" data-index="2">
+              <div class="slide-inner">
+                <div class="slide-head"><h2>2. Quali Dati Abbiamo Usato e Quali Tre Compiti Distinti</h2></div><div class="single-col"><p>Per evitare qualsiasi equivoco, teniamo sempre separati i <strong>tre compiti diversi</strong> e le <strong>porzioni esatte dello Stanford Drone Dataset</strong> (che contiene <strong>60 video</strong> aerei distribuiti su <strong>8 scene universitarie</strong>, per oltre <strong>10 milioni e mezzo</strong> di righe annotate a mano):</p><div class="table-wrap"><table><thead><tr><th>Modulo del progetto</th><th>Qual è esattamente il compito?</th><th>Porzione dei 60 video usata (mai mescolando addestramento e prova)</th></tr></thead><tbody><tr><td><strong>Modulo 1 — Ragionamento sulle traiettorie</strong></td><td>Dati i punti di percorso già noti, riconoscere classe e manovra, prevedere il futuro e riempire buchi</td><td><strong>Tutti i 60 video (100%):</strong> 37 per la memoria (16.019 finestre), 6 per le scelte di taratura, <strong>17 per la prova finale</strong> (secondo la suddivisione standard internazionale <em>TrajNet</em>, con le intere scene <em>little</em> e <em>quad</em> mai viste)</td></tr><tr><td><strong>Modulo 2 — Annotatore video automatico</strong></td><td>Partire dal <strong>video grezzo</strong> e <strong>trovare i riquadri</strong> attorno agli oggetti, seguirli nel tempo e classificarli</td><td>Fino a <strong>45 video (75% del dataset)</strong> campionati a 1 fotogramma al secondo (286.141 campioni); prova sempre su <strong>3 scene mai viste</strong> (<em>little/video0</em>, <em>nexus/video5</em>, <em>quad/video2</em>)</td></tr><tr><td><strong>Modulo 3 — Indagine sui limiti visivi</strong></td><td><strong>Classificare una singola fototessera già ritagliata</strong> (escluso un esperimento che esamina i video interi)</td><td><strong>4 scene di addestramento</strong> (1.315 ritagli reali) e <strong>3 scene di prova mai viste</strong> (863 ritagli reali), più immagini sintetiche controllate</td></tr></tbody></table></div><ul><li><strong>Zero contaminazione tra memoria e prova:</strong> in ogni esperimento le scene e le tracce di prova sono completamente separate da quelle usate per educare il motore.</li><li><strong>Scelta trasparente dello split:</strong> i 17 video di prova sulle traiettorie non sono scelti a piacere, ma coincidono con la suddivisione standard usata nei principali articoli scientifici su questo dataset.</li></ul></div>
+              </div>
+              <footer class="slide-footer">
+                <span>Syn²Pre · Stanford Drone Dataset · Progetto Unificato</span>
+                <span class="footer-right"><span class="time-pill">⏱ 0:55</span><span>3 / 17</span></span>
+              </footer>
+            </section>
+            
+            <section class="slide" data-index="3">
+              <div class="slide-inner">
+                <div class="slide-head"><h2>3. Atto I — Che Cos&#x27;è il Modulo Cinematico, i 2,5 Campioni/Secondo e le 116 Variabili</h2></div><div class="single-col"><p>Nel primo modulo Syn²Pre lavora come un <strong>radar</strong>: non guarda immagini, colori né sfondi. Osserva soltanto il <strong>movimento</strong> degli oggetti (<em>cinematica</em>).</p><ul><li><strong>Perché 2,5 campioni al secondo?</strong> Il video originale registra <strong>30 fotogrammi al secondo</strong>: tra un fotogramma e il successivo una persona si sposta di circa un solo pixel. Seguendo lo standard internazionale su questo dataset, prendiamo <strong>un fotogramma ogni 12</strong>, ottenendo <strong>un punto ogni 0,4 secondi</strong> (cioè <strong>2,5 punti al secondo</strong>).</li><li><strong>Una finestra da 8 secondi = 20 istanti:</strong> i primi <strong>8 istanti (3,2 secondi)</strong> sono il passato osservato; i successivi <strong>12 istanti (4,8 secondi)</strong> sono il futuro da prevedere.</li><li><strong>Come si arriva a 116 variabili numeriche?</strong> Non diamo informazioni magiche, ma solo <strong>tre coppie di numeri ripetute lungo i 20 istanti</strong>:</li></ul><div class="table-wrap"><table><thead><tr><th>Grandezza osservata</th><th>Istanti inclusi</th><th>Numeri per istante</th><th>Totale coordinate</th></tr></thead><tbody><tr><td><strong>Posizione relativa</strong> (spostamento lungo i due assi rispetto al punto di partenza)</td><td>19 istanti (da 1 a 19)</td><td>2</td><td><strong>38</strong></td></tr><tr><td><strong>Velocità</strong> (spostamento tra un istante e il successivo)</td><td>19 istanti (da 1 a 19)</td><td>2</td><td><strong>38</strong></td></tr><tr><td><strong>Grandezza del riquadro</strong> (larghezza e altezza, attenuate con peso 0,35)</td><td>20 istanti (da 0 a 19)</td><td>2</td><td><strong>40</strong></td></tr><tr><td><strong>Totale lato osservazione</strong></td><td>—</td><td>—</td><td><strong>116</strong></td></tr></tbody></table></div><ul><li><strong>Lato semantico (11 numeri):</strong> 6 posizioni per la classe (<em>pedone, ciclista, pattinatore, carrello, auto, autobus</em>) e 5 per la manovra (<em>fermo, dritto, svolta a sinistra, svolta a destra, inversione a U</em>).</li></ul></div>
+              </div>
+              <footer class="slide-footer">
+                <span>Syn²Pre · Stanford Drone Dataset · Progetto Unificato</span>
+                <span class="footer-right"><span class="time-pill">⏱ 1:00</span><span>4 / 17</span></span>
+              </footer>
+            </section>
+            
+            <section class="slide" data-index="4">
+              <div class="slide-inner">
+                <div class="slide-head"><h2>4. Atto I — Scelte Validate Prima della Prova Finale</h2></div><div class="stack-with-fig"><div class="text-top"><p>Tutte le scelte progettuali sono state decise <strong>solo sui 6 video di taratura</strong> (3.272 finestre), senza mai toccare i 17 video di prova finale. Abbiamo anche verificato che il calcolo veloce corrisponda al motore reale fino alla precisione numerica del calcolatore.</p><ol><li><strong>Allineamento rotazionale senza fughe d&#x27;informazione:</strong> ruotiamo ogni percorso rispetto alla direzione iniziale del moto, stimata <em>solo dai punti effettivamente visibili</em>. Così due pedoni che svoltano a sinistra partendo da orientamenti diversi appaiono subito simili. Quando il primissimo istante è coperto, annulliamo tutte le posizioni relative e lasciamo solo velocità e dimensione del riquadro.</li><ul><li><em>Effetto misurato:</em> l&#x27;errore di riempimento su metà traiettoria nascosta scende del <strong>19,7%</strong> (da 30,45 a 24,45 pixel).</li></ul><li><strong>Bilanciamento della taglia del riquadro (peso 0,35):</strong> usare larghezza e altezza con peso pieno peggiorava la previsione di oltre 5 pixel perché 40 copie quasi costanti schiacciavano il confronto del movimento.</li><li><strong>Temperatura adattiva e velocità reale:</strong> scalare la temperatura sui soli punti visibili riduce l&#x27;errore di previsione di <strong>3,66 pixel</strong>; con tutti i <strong>16.019 testimoni</strong> in memoria, una chiamata reale impiega <strong>4,76 millisecondi</strong> sul processore (circa <strong>210 risposte al secondo</strong>).</li></ol></div><div class="fig-bottom"><div class="fig-card"><img src="../01_trajectory_reasoning/figures/fig4_ablations.png" alt="Figure"></div></div></div>
+              </div>
+              <footer class="slide-footer">
+                <span>Syn²Pre · Stanford Drone Dataset · Progetto Unificato</span>
+                <span class="footer-right"><span class="time-pill">⏱ 0:55</span><span>5 / 17</span></span>
+              </footer>
+            </section>
+            
+            <section class="slide" data-index="5">
+              <div class="slide-inner">
+                <div class="slide-head"><h2>5. Atto I — Risultati su Occlusioni Mai Viste, Previsioni Multiple e Richieste Inverse</h2></div><div class="stack-with-fig has-table"><div class="text-top"><p>Tutte le prove sul test finale (3.969 finestre su 17 video) sono state eseguite chiamando davvero il motore <strong>83.825 volte</strong>, confrontandolo con modelli fisici, ricerche di vicini e <strong>due famiglie di reti neurali</strong> (una rete a strati densi e una rete ricorrente bidirezionale):</p><div class="table-wrap"><table><thead><tr><th>Prova sul test finale (17 video, 2 scene mai viste)</th><th>Risultato di Syn²Pre (senza mai vedere occlusioni in memoria)</th><th>Confronto diretto</th></tr></thead><tbody><tr><td><strong>Riconoscere classe e manovra sotto occlusioni di forma nuova</strong> <em>(inizio, centro, occlusioni naturali)</em></td><td><strong>88,1% classe / 85,7% manovra</strong> (curva quasi piatta su 11 forme di buco)</td><td>Supera la rete neurale addestrata su maschere finali di <strong>+8,2 punti percentuali</strong> sulla classe e <strong>+7,9</strong> sulla manovra</td></tr><tr><td><strong>Previsione dei 4,8 secondi futuri</strong> <em>(migliori 20 testimoni pesati dal motore)</em></td><td><strong>9,50 pixel di errore medio</strong> sui pedoni (<strong>15,49</strong> sull&#x27;ultimo punto)</td><td>Riduce del <strong>41%</strong> l&#x27;errore della velocità costante e <strong>dimezza l&#x27;errore sulle svolte</strong>, senza reti generative</td></tr><tr><td><strong>Riempimento di occlusioni naturali reali</strong> <em>(57 casi reali)</em></td><td><strong>33,19 pixel di errore medio</strong></td><td><strong>−23,8% / −25,6%</strong> di errore rispetto alle reti neurali addestrate su maschere finali</td></tr><tr><td><strong>Richieste inverse esatte</strong> <em>(vincolo forte)</em></td><td>Ricostruisce le curve tipiche di ogni classe e manovra</td><td>Segnala <strong>contraddizione</strong> su richieste impossibili (come <em>autobus che fa inversione a U</em>)</td></tr></tbody></table></div><ul><li><strong>Limiti onesti già in questa fase:</strong> se si chiede <em>una sola</em> previsione su tratti dritti vince la velocità costante (25,7 contro 30,4 pixel); se entrambi i bordi del buco sono visibili e puliti vincono le interpolazioni geometriche classiche (3,8–9,6 pixel). Nessuna di queste però unifica classificazione, previsione, buchi aperti e verifiche inverse.</li></ul></div><div class="fig-bottom"><div class="fig-card"><img src="../01_trajectory_reasoning/figures/fig2_task_a_occlusion_robustness.png" alt="Figure"></div></div></div>
+              </div>
+              <footer class="slide-footer">
+                <span>Syn²Pre · Stanford Drone Dataset · Progetto Unificato</span>
+                <span class="footer-right"><span class="time-pill">⏱ 1:00</span><span>6 / 17</span></span>
+              </footer>
+            </section>
+            
+            <section class="slide" data-index="6">
+              <div class="slide-inner">
+                <div class="slide-head"><h2>6. Il Ponte tra i Due Moduli: Togliere le Annotazioni Umane</h2></div><div class="stack-with-fig has-table"><div class="text-top"><p>Nel primo modulo esisteva un aiuto enorme: le traiettorie arrivavano da <strong>annotazioni umane di riferimento</strong>. Per chiudere il cerchio abbiamo collegato il nostro annotatore video automatico al modulo cinematico su <strong>4 video di prova</strong> (<em>coupa/video0</em>, <em>gates/video2</em>, <em>little/video0</em>, <em>nexus/video5</em>):</p><ul><li>Nell&#x27;interfaccia web, la modalità <strong>&quot;Automatico + annotazioni umane&quot;</strong> mostra le annotazioni vere sopra il risultato automatico <strong>solo come metro di paragone visivo</strong> — il modello non le vede mai durante l&#x27;esecuzione.</li><li>Su <strong>203 traiettorie umane in movimento</strong>, l&#x27;annotatore automatico riesce ad agganciarne <strong>92</strong> nei primi 8 istanti.</li></ul><div class="table-wrap"><table><thead><tr><th>Dati passati al modulo cinematico (92 percorsi accoppiati)</th><th>Accuratezza classe</th><th>Accuratezza manovra</th><th>Errore previsione singola</th><th>Errore migliori 20</th></tr></thead><tbody><tr><td>Solo etichetta visiva dell&#x27;annotatore automatico</td><td><strong>44,6%</strong></td><td>—</td><td>—</td><td>—</td></tr><tr><td><strong>Annotatore automatico → modulo cinematico</strong></td><td><strong>83,7%</strong></td><td><strong>64,1%</strong></td><td><strong>107,3 pixel</strong></td><td><strong>56,8 pixel</strong></td></tr><tr><td>Annotazioni umane di riferimento → modulo cinematico</td><td>88,0%</td><td>70,7%</td><td>66,2 pixel</td><td>31,1 pixel</td></tr></tbody></table></div><ul><li><strong>La scoperta positiva:</strong> osservando il solo movimento, il modulo cinematico <strong>corregge quasi tutti gli errori di etichetta visiva</strong> (<strong>dal 44,6% all&#x27;83,7%</strong>, quasi pari all&#x27;uso delle annotazioni umane!).</li><li><strong>Cosa intendiamo per &quot;riquadri rumorosi a monte&quot;?</strong> Lo stadio visivo che sta <em>prima</em> produce rettangoli imprecisi e ballerini che spesso inglobano anche l&#x27;ombra: il centro è spostato in media di <strong>42,7 pixel</strong> (sovrapposizione media di appena <strong>0,20</strong>). La previsione parte quindi già storta e l&#x27;errore cresce di <strong>+41 pixel</strong>.</li></ul></div><div class="fig-bottom"><div class="fig-card"><img src="../01_trajectory_reasoning/figures/fig_gt_vs_annotator_comparison.png" alt="Figure"></div></div></div>
+              </div>
+              <footer class="slide-footer">
+                <span>Syn²Pre · Stanford Drone Dataset · Progetto Unificato</span>
+                <span class="footer-right"><span class="time-pill">⏱ 1:00</span><span>7 / 17</span></span>
+              </footer>
+            </section>
+            
+            <section class="slide" data-index="7">
+              <div class="slide-inner">
+                <div class="slide-head"><h2>7. Atto II — Annotatore Video 100% Syn²Pre (Senza Reti Neurali)</h2></div><div class="single-col"><p>L&#x27;obiettivo del secondo modulo era costruire una catena completa dal <strong>video grezzo</strong> al file di <strong>annotazioni a 10 colonne</strong>, usando <strong>solo</strong> il motore Syn²Pre (con controllo automatico che vieta l&#x27;importazione di qualsiasi libreria di reti neurali).</p><ul><li><strong>Come è costruito:</strong> estrae caratteristiche semplici (contrasto, bordi e campioni visivi) → propone possibili oggetti → verifica e raffina il riquadro con Syn²Pre → elimina i riquadri doppi sovrapposti → segue gli oggetti nel tempo con un filtro anti-movimenti bruschi e un taglio direzionale della coda d&#x27;ombra.</li><li><strong>Tre modalità di ricerca dei riquadri:</strong></li><ol><li><strong>Solo movimento:</strong> confronta il fotogramma con lo sfondo mediano; più pulita, ma <strong>ignora qualsiasi oggetto fermo</strong>.</li><li><strong>Singolo fotogramma:</strong> guarda un&#x27;immagine alla volta <em>senza usare il tempo</em>, cercando zone che spiccano rispetto a ciò che le circonda, per provare a trovare anche <strong>auto parcheggiate o persone ferme</strong>.</li><li><strong>Modalità mista:</strong> esegue la ricerca per movimento a ogni passo e lancia periodicamente quella su singolo fotogramma nelle aree rimaste vuote <em>(attenzione: qui è ancora tutto Syn²Pre, nessuna rete neurale)</em>.</li></ol></ul></div>
+              </div>
+              <footer class="slide-footer">
+                <span>Syn²Pre · Stanford Drone Dataset · Progetto Unificato</span>
+                <span class="footer-right"><span class="time-pill">⏱ 0:55</span><span>8 / 17</span></span>
+              </footer>
+            </section>
+            
+            <section class="slide" data-index="8">
+              <div class="slide-inner">
+                <div class="slide-head"><h2>8. Atto II — Verifica sul Video Sintetico vs Impatto sui Video Reali</h2></div><div class="single-col"><p>Prima di concludere qualsiasi cosa sui limiti del motore, abbiamo verificato la correttezza del nostro codice su un <strong>video sintetico controllato</strong> (con oggetti in movimento, oggetti fermi e un&#x27;occlusione dietro un albero, su una scena di prova non vista in memoria):</p><div class="table-wrap"><table><thead><tr><th>Modalità sul video sintetico di controllo</th><th>Equilibrio precisione/copertura</th><th>Accuratezza classe</th><th>Oggetti in movimento trovati</th><th><strong>Oggetti fermi trovati</strong></th></tr></thead><tbody><tr><td>Solo movimento</td><td>69,5%</td><td>91,6%</td><td>85,9%</td><td><strong>0,0%</strong></td></tr><tr><td>Singolo fotogramma (senza tempo)</td><td>42,7%</td><td>91,7%</td><td>54,1%</td><td><strong>64,9%</strong></td></tr><tr><td><strong>Modalità mista</strong></td><td><strong>78,9%</strong></td><td><strong>100,0%</strong></td><td><strong>88,0%</strong></td><td><strong>66,7%</strong></td></tr></tbody></table></div><ul><li><strong>Il codice è sano:</strong> quando lo sfondo è pulito e i colori sono regolari, la catena funziona benissimo e trova anche due terzi degli oggetti fermi.</li><li><strong>Impatto sui video reali mai visti (<em>little/video0</em>, <em>nexus/video5</em>, <em>quad/video2</em>):</strong></li><ul><li><strong>Singolo fotogramma</strong> crolla allo <strong>0,5%</strong> su <em>little/video0</em> e allo <strong>0,0%</strong> su <em>quad/video2</em>.</li><li><strong>Oggetti fermi trovati:</strong> <strong>0,0%</strong> su tutti i video reali pratici.</li><li><strong>Solo movimento e modalità mista di base:</strong> equilibrio tra precisione e copertura bloccato tra <strong>2,6% e 16,2%</strong>, con moltissimi falsi allarmi sullo sfondo.</li></ul></ul></div>
+              </div>
+              <footer class="slide-footer">
+                <span>Syn²Pre · Stanford Drone Dataset · Progetto Unificato</span>
+                <span class="footer-right"><span class="time-pill">⏱ 0:55</span><span>9 / 17</span></span>
+              </footer>
+            </section>
+            
+            <section class="slide" data-index="9">
+              <div class="slide-inner">
+                <div class="slide-head"><h2>9. Atto II — Tutti i Sette Tentativi Fatti per Migliorare i Video Reali</h2></div><div class="stack-with-fig"><div class="text-top"><p>Non ci siamo arresi al primo risultato negativo: abbiamo provato <strong>sette interventi successivi</strong> sui filmati reali:</p><ol><li><strong>Differenza netta su tre fotogrammi consecutivi:</strong> riduce scie e vibrazioni del drone; fa salire <em>little/video0</em> al <strong>22,8%</strong> e <em>nexus/video5</em> al <strong>23,7%</strong>, ma lascia <em>quad/video2</em> al <strong>2,2%</strong>.</li><li><strong>Taglio direzionale della coda d&#x27;ombra e filtri severi:</strong> su <em>little/video0</em> arriva al <strong>34,1%</strong> (ma quasi metà dei falsi allarmi resta sfalsata dalle ombre); su <em>nexus/video5</em> la precisione tocca il <strong>98,5–100%</strong>, ma si perde quasi il <strong>90%</strong> degli oggetti reali.</li><li><strong>Modalità adattiva sperimentale del motore (ramo di plasticità avanzato):</strong> invece di dare lo stesso peso a tutte le coordinate, aggiorna un coefficiente di importanza per ciascuna coordinata durante l&#x27;apprendimento. <strong>Risultato:</strong> non migliora i risultati rispetto alla modalità standard (<strong>20,3–21,8%</strong> contro <strong>24,6–27,9%</strong> su <em>little/video0</em>; <strong>9,3–19,3%</strong> contro <strong>12,2–22,8%</strong> su <em>nexus/video5</em>).</li><li><strong>Scansione a tasselli paralleli con ricucitura ai bordi:</strong> miglior risultato video assoluto — <strong>39,4%</strong> su <em>little/video0</em> (tasselli da 256 pixel) e <strong>16,4%</strong> su <em>quad/video2</em> (tasselli da 128 pixel), ma oltre 1 secondo per fotogramma.</li><li><strong>Pre-elaborazione invariante ai colori:</strong> eccezionale sui ritagli isolati (stabile al <strong>76–77%</strong> anche con luce fredda, mentre il colore grezzo scende al <strong>26%</strong>), ma sul video intero a tasselli senza filtro di movimento stretto non supera il <strong>4,8%</strong>.</li><li><strong>Moltiplicare i dati per 65 volte — 45 video (75% dell&#x27;intero dataset) a 1 fotogramma al secondo (286.141 campioni):</strong> sui ritagli isolati si satura subito (da <strong>65,6%</strong> a <strong>73,8%</strong> di separazione oggetto/sfondo), mentre <strong>nei video reali la media complessiva scende dal 26,3% all&#x27;11,8%!</strong></li></ol></div><div class="fig-bottom"><div class="fig-card"><img src="../02_video_annotator/results/chunk_benchmark_comparison.png" alt="Figure"></div></div></div>
+              </div>
+              <footer class="slide-footer">
+                <span>Syn²Pre · Stanford Drone Dataset · Progetto Unificato</span>
+                <span class="footer-right"><span class="time-pill">⏱ 0:55</span><span>10 / 17</span></span>
+              </footer>
+            </section>
+            
+            <section class="slide" data-index="10">
+              <div class="slide-inner">
+                <div class="slide-head"><h2>10. L&#x27;Intuizione in 10 Secondi: Nero su Bianco contro Bianco su Nero</h2></div><div class="stack-with-fig"><div class="text-top"><p>Prima di guardare i sette esperimenti diagnostici, basta un esempio su <strong>una griglia 8×8 (64 pixel, dove 0 = nero e 1 = bianco)</strong>:</p><ul><li><strong>Immagine A:</strong> sagoma di un pedone <strong>nero su fondo bianco</strong>.</li><li><strong>Immagine B:</strong> la <strong>stessa identica sagoma</strong>, invertita (<strong>bianco su fondo nero</strong>).</li><li><strong>Immagine C:</strong> un quadrato <strong>grigio piatto</strong> (valore 0,5 ovunque — <strong>nessun oggetto presente</strong>).</li></ul><p><strong>Che distanza misura Syn²Pre</strong> sommando gli scarti al quadrato pixel per pixel?</p><ul><li><strong>Tra A e B</strong> <em>(stesso pedone, solo colori invertiti)</em>: <strong>energia = 64</strong> (distanza 8) — la <strong>massima distanza possibile</strong>!</li><li><strong>Tra A e C</strong> <em>(pedone contro <strong>il nulla</strong>)</em>: <strong>energia = 16</strong> (distanza 4) — <strong>4 volte più vicino in energia!</strong></li><li>Nei video reali succede la stessa cosa quando un pedone fa un passo laterale o entra in un&#x27;ombra: i pixel cambiano segno o luminosità e trasformano lo stesso oggetto in uno sconosciuto.</li></ul></div><div class="fig-bottom"><div class="fig-card"><img src="fig_bw_vs_wb_intuition.png" alt="Figure"></div></div></div>
+              </div>
+              <footer class="slide-footer">
+                <span>Syn²Pre · Stanford Drone Dataset · Progetto Unificato</span>
+                <span class="footer-right"><span class="time-pill">⏱ 0:50</span><span>11 / 17</span></span>
+              </footer>
+            </section>
+            
+            <section class="slide" data-index="11">
+              <div class="slide-inner">
+                <div class="slide-head"><h2>11. Atto III — Diagnosi (Parte 1): Risoluzione, Micro-Perturbazioni e &quot;Test degli Occhi Bendati&quot;</h2></div><div class="stack-with-fig"><div class="text-top"><p>Nel terzo modulo studiamo il compito più pulito possibile: <strong>classificare singole fototessere già ritagliate</strong> (1.315 ritagli da 4 scene per la memoria, 863 ritagli da 3 scene <em>mai viste</em> per la prova).</p><ol><li><strong>Esperimento 1 — Più pixel non aiutano:</strong> passando da ritagli <strong>4×4</strong> a <strong>64×64</strong> (<strong>256 volte più dettaglio</strong>), tutte le distanze si appiattiscono (<em>concentrazione delle distanze</em>) e l&#x27;accuratezza sulle 6 classi resta inchiodata al <strong>9–10%</strong> — peggio che tirare a caso tra 6 classi (<strong>16,7%</strong>).</li><li><strong>Esperimento 2 — Fragilità a cambiamenti minimi:</strong> in un laboratorio sintetico pulito Syn²Pre tocca il <strong>98,3–100%</strong>. Basta spostare la stessa sagoma di <strong>soli 6 pixel</strong> per crollare al <strong>21,7%</strong>; cambiare lo sfondo da asfalto a <strong>erba o ombra</strong> fa esplodere la distanza di <strong>2.300–3.300 volte</strong> e porta anche la versione con 33 filtri manuali al <strong>25%</strong>.</li><li><strong>Esperimento 3 — Il &quot;test degli occhi bendati&quot;:</strong></li><ul><li><strong>Dando solo 4 numeri della taglia del riquadro</strong> (<em>larghezza, altezza, area, proporzioni</em> — <strong>zero pixel!</strong>): <strong>38,2%</strong> sulle 6 classi.</li><li><strong>Aggiungendo i 33 descrittori visivi a colori:</strong> l&#x27;accuratezza <strong>scende al 24,0%</strong>! <em>(Guardare i pixel a colori peggiora di oltre 14 punti perché confonde il confronto.)</em></li></ul></ol></div><div class="fig-bottom"><div class="fig-card"><img src="../03_vision_limits_diagnostics/figures/fig03_ablation_and_shortcuts.png" alt="Figure"></div></div></div>
+              </div>
+              <footer class="slide-footer">
+                <span>Syn²Pre · Stanford Drone Dataset · Progetto Unificato</span>
+                <span class="footer-right"><span class="time-pill">⏱ 1:00</span><span>12 / 17</span></span>
+              </footer>
+            </section>
+            
+            <section class="slide" data-index="12">
+              <div class="slide-inner">
+                <div class="slide-head"><h2>12. Atto III — Diagnosi (Parte 2): Nuvole Sovrapposte, Errori Reali e Confronto con un Modello Lineare</h2></div><div class="stack-with-fig"><div class="text-top"><ol><li><strong>Esperimento 4 — Non è colpa della soglia:</strong> sui pixel grezzi il rapporto tra la distanza media <em>dentro la stessa classe</em> e la distanza <em>tra classi diverse</em> è <strong>0,995</strong> (praticamente 1,00: due pedoni distano tra loro quanto un pedone e un pezzo d&#x27;asfalto). Anche con tutti i filtri resta <strong>0,911</strong>. La confidenza stimata è inoltre mal calibrata (quando dichiara <strong>75%</strong> di sicurezza ha ragione solo nel <strong>38%</strong> dei casi).</li><li><strong>Esperimento 5 — Dove sbaglia davvero nei filmati interi:</strong> senza il movimento il <strong>94,8%</strong> delle segnalazioni cade sullo sfondo; con il movimento il <strong>50–54%</strong> degli errori su <em>little/video0</em> dipende dalle <strong>ombre</strong>; sugli oggetti fermi trova <strong>zero casi</strong>.</li><li><strong>Esperimento 6 — Perché 45 video peggiorano e confronto con un modello lineare:</strong> con 45 scene diverse, gli esempi di <em>sfondo</em> (tetti, alberi, panchine, strisce, ombre) riempiono ogni angolo dello spazio soffocando il riconoscimento. Sugli <strong>stessi identici ritagli e filtri</strong>, una <strong>semplicissima regressione lineare (zero reti neurali!)</strong> supera nettamente Syn²Pre:</li><ul><li><strong>Separazione oggetto/sfondo (indipendente dalla soglia):</strong> lineare <strong>89,1%</strong> contro Syn²Pre <strong>69,8%</strong>.</li><li><strong>Accuratezza sulle 6 classi:</strong> lineare <strong>41,3%</strong> contro Syn²Pre <strong>24,0%</strong>.</li><li><strong>Tempo per ritaglio:</strong> lineare <strong>0,0001 millisecondi</strong> contro Syn²Pre <strong>5,45 millisecondi</strong> (<strong>oltre 10.000 volte più veloce</strong>).</li></ul></ol></div><div class="fig-bottom"><div class="fig-card"><img src="../03_vision_limits_diagnostics/figures/fig06_scaling_and_pareto.png" alt="Figure"></div></div></div>
+              </div>
+              <footer class="slide-footer">
+                <span>Syn²Pre · Stanford Drone Dataset · Progetto Unificato</span>
+                <span class="footer-right"><span class="time-pill">⏱ 1:00</span><span>13 / 17</span></span>
+              </footer>
+            </section>
+            
+            <section class="slide" data-index="13">
+              <div class="slide-inner">
+                <div class="slide-head"><h2>13. Come Funzionano gli Spazi Matematici Alternativi (Come nel Suono)</h2></div><div class="single-col"><p>Nell&#x27;audio non si confronta mai l&#x27;onda grezza istante per istante, ma si passa allo <strong>spazio delle frequenze</strong>, insensibile agli spostamenti nel tempo. Nell&#x27;Esperimento 7 abbiamo costruito <strong>quattro trasformazioni matematiche senza reti neurali</strong>, abbinate alla <strong>sfera unitaria</strong> e alla <strong>proiezione di Fisher</strong>:</p><ol><li><strong>Trasformata coseno bidimensionale (tipo compressione delle fotografie):</strong> tiene solo le basse frequenze globali dell&#x27;immagine, ma <strong>conserva ancora la posizione</strong> — quindi continua a soffrire se l&#x27;oggetto si sposta.</li><li><strong>Trasformata radiale-angolare di Fourier–Mellin:</strong> prende il modulo della trasformata di Fourier (che <strong>cancella la posizione e la traslazione</strong>) e lo misura su anelli concentrici e armonici circolari lungo l&#x27;angolo (che <strong>cancellano anche la rotazione completa di 360 gradi</strong>), preservando se la forma è rotonda come un pedone o allungata come un&#x27;auto.</li><li><strong>Momenti ortogonali di Zernike:</strong> descrivono la sagoma dentro un cerchio centrato tramite funzioni circolari ordinate, offrendo una descrizione compatta della forma e della simmetria.</li><li><strong>Trasformata a onde localizzate (Wavelet Scattering di Stéphane Mallat):</strong> usa piccole onde localizzate a più scale e orientamenti, calcolando anche il <strong>secondo ordine</strong> (capace di distinguere angoli netti da curve morbide).</li><li><strong>Perché proiettiamo sulla &quot;sfera unitaria&quot;?</strong> Ogni vettore di numeri viene scalato in modo da avere <strong>lunghezza esattamente uguale a 1</strong>. Così la distanza di Syn²Pre diventa di fatto una <strong>distanza angolare (orientamento)</strong> e non si altera più quando cambia il contrasto o l&#x27;intensità della luce.</li><li><strong>Cos&#x27;è la proiezione lineare di Fisher?</strong> Pura <strong>algebra lineare classica del 1936</strong> (zero reti neurali). Usando gli esempi di addestramento, comprime il vettore nelle poche direzioni in cui <strong>oggetti della stessa classe stanno vicinissimi</strong> e <strong>classi diverse stanno più lontane</strong>.</li></ol></div>
+              </div>
+              <footer class="slide-footer">
+                <span>Syn²Pre · Stanford Drone Dataset · Progetto Unificato</span>
+                <span class="footer-right"><span class="time-pill">⏱ 0:55</span><span>14 / 17</span></span>
+              </footer>
+            </section>
+            
+            <section class="slide" data-index="14">
+              <div class="slide-inner">
+                <div class="slide-head"><h2>14. I Risultati dell&#x27;Esperimento 7 (Solo Fototessere, Nessuna Taglia del Riquadro)</h2></div><div class="stack-with-fig has-table"><div class="text-top"><p>Per verificare se Syn²Pre inizia davvero a <strong>riconoscere la forma</strong> senza barare, abbiamo tolto i 4 numeri sulla grandezza originale del riquadro e passato <strong>solo la fototessera 64×64</strong> trasformata in ciascuno spazio:</p><div class="table-wrap"><table><thead><tr><th>Spazio dato a Syn²Pre <em>(solo immagine, nessuna taglia del riquadro)</em></th><th>Media su 9 perturbazioni</th><th>Separazione oggetto/sfondo (senza soglia)</th><th>Accuratezza 6 classi su scene mai viste</th></tr></thead><tbody><tr><td>Pixel grezzi 16×16 <em>(spazio di partenza)</em></td><td>37,4%</td><td>68,9%</td><td><strong>11,9%</strong></td></tr><tr><td>Trasformata coseno (simile a compressione fotografica)</td><td>70,4%</td><td>81,7%</td><td>1,9%</td></tr><tr><td>Momenti ortogonali di Zernike</td><td>70,7%</td><td>77,0%</td><td>29,8%</td></tr><tr><td><strong>Fourier–Mellin</strong> <em>(100% non supervisionata)</em></td><td><strong>92,8%</strong> <em>(+6 pixel e 90°: <strong>100%</strong>)</em></td><td>81,6%</td><td><strong>39,2%</strong></td></tr><tr><td><strong>Onde localizzate + sfera unitaria</strong> <em>(non supervisionata)</em></td><td>50,4% <em>(90°: <strong>100%</strong>)</em></td><td><strong>86,2%</strong></td><td>29,0%</td></tr><tr><td><strong>Onde localizzate + Fisher + sfera unitaria</strong></td><td><strong>90,7%</strong> <em>(+6 pixel e 90°: <strong>100%</strong>)</em></td><td>81,6%</td><td><strong>44,0%</strong></td></tr><tr><td><em>(Riferimento &quot;occhi bendati&quot;: solo taglia del riquadro, zero pixel)</em></td><td>—</td><td><em>(73,1%)</em></td><td><em>(38,8%)</em></td></tr></tbody></table></div><ul><li><strong>Cosa impariamo di positivo:</strong> cambiando spazio, Syn²Pre passa <strong>dall&#x27;11,9% al 39,2%</strong> senza etichette di proiezione e al <strong>44,0%</strong> con Fisher — <strong>battendo finalmente gli &quot;occhi bendati&quot; (38,8%)</strong>. Il motore non è sbagliato: erano i pixel grezzi lo spazio sbagliato.</li><li><strong>Cosa resta comunque oltre una trasformata fissa:</strong> riportando questi metodi nell&#x27;annotatore per <strong>trovare i riquadri nei video interi</strong>, ombre e rami entrano nel ritaglio e sporcano lo spettro → ci fermiamo al <strong>26,5%</strong> su <em>quad/video2</em>, a <strong>3–12 secondi per fotogramma</strong>.</li></ul></div><div class="fig-bottom"><div class="fig-card"><img src="../03_vision_limits_diagnostics/figures/fig07_spectral_harmonic_spaces.png" alt="Figure"></div></div></div>
+              </div>
+              <footer class="slide-footer">
+                <span>Syn²Pre · Stanford Drone Dataset · Progetto Unificato</span>
+                <span class="footer-right"><span class="time-pill">⏱ 0:55</span><span>15 / 17</span></span>
+              </footer>
+            </section>
+            
+            <section class="slide" data-index="15">
+              <div class="slide-inner">
+                <div class="slide-head"><h2>15. Sintesi Finale: Spazio del Movimento contro Spazio dei Pixel Grezzi</h2></div><div class="single-col"><div class="table-wrap"><table><thead><tr><th>Aspetto di confronto</th><th><strong>Spazio del movimento (Modulo 1)</strong></th><th><strong>Spazio dei pixel grezzi (Moduli 2 e 3)</strong></th></tr></thead><tbody><tr><td><strong>Tipo di variabili</strong></td><td>Compatte (116 numeri), tutte con significato fisico preciso e allineato</td><td>Fino a 12.288 pixel, non allineati, mescolati con luce, ombre e sfondo</td></tr><tr><td><strong>Forma dello spazio degli esempi</strong></td><td>Vicinanza numerica corrisponde a somiglianza fisica di percorso</td><td>Classi mescolate (rapporto distanza interna/esterna = <strong>0,995</strong>)</td></tr><tr><td><strong>Tenuta a trasformazioni</strong></td><td>Garantita dall&#x27;allineamento rotazionale senza fughe d&#x27;informazione</td><td>Crolla con +6 pixel (<strong>98% → 21,7%</strong>) o inversione bianco/nero (<strong>energia 4× peggio del vuoto</strong>)</td></tr><tr><td><strong>Esito su scene reali mai viste</strong></td><td><strong>Molto solido:</strong> batte le reti su occlusioni nuove, dimezza l&#x27;errore sulle svolte, corregge le classi dal <strong>44,6% all&#x27;83,7%</strong>, rileva contraddizioni</td><td><strong>Debole:</strong> fermo al <strong>15–39%</strong> solo sul movimento, <strong>0%</strong> sugli oggetti fermi, <strong>94,8%</strong> falsi allarmi senza moto, peggiora con 65× più dati</td></tr><tr><td><strong>Velocità di calcolo</strong></td><td><strong>4,76 millisecondi</strong> a richiesta (210 al secondo su singolo processore)</td><td><strong>1–12 secondi</strong> per fotogramma; oltre <strong>10.000×</strong> più lento di un modello lineare</td></tr></tbody></table></div><div class="callout"><strong>Conclusione scientifica:</strong> la forza di Syn²Pre non sta nel sostituire un rilevatore visivo sui pixel naturali, ma nel governare il ragionamento su rappresentazioni compatte e già strutturate.</div></div>
+              </div>
+              <footer class="slide-footer">
+                <span>Syn²Pre · Stanford Drone Dataset · Progetto Unificato</span>
+                <span class="footer-right"><span class="time-pill">⏱ 0:45</span><span>16 / 17</span></span>
+              </footer>
+            </section>
+            
+            <section class="slide" data-index="16">
+              <div class="slide-inner">
+                <div class="slide-head"><h2>16. Proposta Finale: Architettura Mista a Due Stadi</h2></div><div class="single-col"><h3>Come unire i punti di forza senza forzare il motore nel dominio sbagliato</h3><ol><li><strong>Primo stadio — Percettivo leggero (dal video ai percorsi puliti):</strong> un rilevatore visivo leggero si occupa di ciò che i pixel naturali richiedono davvero — separare oggetto da sfondo, gestire ombre e individuare anche le persone e le auto ferme — fornendo riquadri puliti e stabili.</li><li><strong>Secondo stadio — Relazionale su Syn²Pre (dai percorsi al ragionamento):</strong> sulle tracce estratte, una singola tabella di testimoni Syn²Pre garantisce quattro capacità difficili da ottenere tutte insieme con le reti tradizionali:</li><ul><li>tenuta senza ri-addestramento davanti a occlusioni impreviste o interruzioni del tracciamento;</li><li><strong>correzione automatica delle etichette visive rumorose</strong> usando la dinamica del moto (già dimostrata dal salto <strong>44,6% → 83,7%</strong>);</li><li><strong>previsioni multiple e leggibili</strong> basate su percorsi reali tracciabili in memoria;</li><li><strong>verifica esplicita delle contraddizioni</strong> con vincoli forti.</li></ul></ol></div>
+              </div>
+              <footer class="slide-footer">
+                <span>Syn²Pre · Stanford Drone Dataset · Progetto Unificato</span>
+                <span class="footer-right"><span class="time-pill">⏱ 0:45</span><span>17 / 17</span></span>
+              </footer>
+            </section>
+            
+  </div>
+  <div id="progress"></div>
+  <div id="notes-panel">
+    <h4>Note del Relatore (premi N per chiudere)</h4>
+    <p id="notes-text"></p>
+  </div>
+  <div id="hud">
+    <div class="hud-group">
+      <button class="hud-btn" onclick="prevSlide()">← Prec</button>
+      <button class="hud-btn" onclick="nextSlide()">Succ →</button>
+      <span id="counter">1 / 17</span>
+    </div>
+    <div class="hud-group">
+      <span id="timer" title="Timer prova 15:00 (T: avvia/pausa, R: reset)">15:00</span>
+      <button class="hud-btn" onclick="toggleTimer()">Timer (T)</button>
+      <button class="hud-btn" onclick="toggleNotes()">Note (N)</button>
+      <button class="hud-btn" onclick="toggleFS()">Schermo Intero (F)</button>
+      <button class="hud-btn" onclick="window.print()">Stampa PDF</button>
+    </div>
+  </div>
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const notes = ["[0:35] Buongiorno Professore. In questa presentazione di circa quindici minuti chiudo il cerchio del lavoro fatto con Syn²Pre sullo Stanford Drone Dataset. Ho evitato sigle e gergo compatto così che ogni passaggio sia immediatamente leggibile. Il percorso è diviso in tre atti: prima mostro dove il modello brilla, poi cosa è successo quando abbiamo tolto le annotazioni umane per partire dai video grezzi, infine i sette esperimenti controllati che spiegano la causa geometrica del limite sui pixel naturali e la proposta finale.","[0:55] Ecco tutto ciò che serve sapere sul funzionamento interno del motore. Questa architettura basata su esempi è elegantissima per un motivo preciso: gestisce qualsiasi dato mancante in modo naturale, senza addestramento sulle maschere, e lavora nei due sensi rilevando le contraddizioni. Allo stesso tempo, proprio il fatto di confrontare coordinata per coordinata spiega perché andrà benissimo su grandezze fisiche allineate e faticerà molto sulle fotografie naturali.","[0:55] Questa tabella mette ordine prima dei risultati. Primo: abbiamo lavorato sul 100% dei 60 video per le traiettorie e fino al 75% (45 video) per l'annotatore dai filmati grezzi, sempre tenendo separate le scene di prova. Secondo: distinguiamo sempre bene tre compiti diversi — prevedere e completare traiettorie, trovare i riquadri nel video intero, e classificare una singola fototessera già ritagliata. Confondere questi tre compiti porterebbe a conclusioni sbagliate.","[1:00] Voglio chiarire bene cosa vede davvero questo modulo. Lo chiamiamo cinematico perché vede solo il movimento, esattamente come un radar. Campioniamo a 2,5 punti al secondo — cioè uno ogni 0,4 secondi — così venti punti coprono otto secondi tondi. E le 116 variabili sono semplicissime: 38 coordinate di posizione relativa, 38 di velocità e 40 di larghezza e altezza del riquadro lungo la finestra. Il peso 0,35 sulle dimensioni evita che un numero quasi costante soffochi la curva della traiettoria.","[0:55] Prima del test finale abbiamo verificato tre scelte su sei video dedicati. Primo: allineare la direzione iniziale fa scendere l'errore di riempimento di quasi il 20%, perché la somiglianza euclidea smette di dipendere dall'orientamento della telecamera. Secondo: attenuare larghezza e altezza con peso 0,35 evita che la forma statica schiacci la cinematica. Terzo: la temperatura adattiva migliora la previsione quando mancano molti punti, e la latenza resta di 4,76 millisecondi a richiesta su singolo processore.","[1:00] Guardiamo il grafico: nella zona di sinistra ci sono le occlusioni simili a quelle su cui abbiamo addestrato le reti neurali di confronto, dove le reti vanno leggermente meglio. Appena l'occlusione cambia posizione o diventa naturale (zona di destra, per esempio la prima metà della storia coperta), le reti crollano mentre Syn²Pre resta quasi piatto senza aver mai visto una sola occlusione nella sua memoria. Inoltre i 20 testimoni più probabili catturano nativamente i bivi e dimezzano l'errore sulle svolte, mentre le richieste inverse scoprono automaticamente combinazioni impossibili.","[1:00] Questo è il ponte che unisce i due progetti. Togliendo l'aiuto umano succedono due fatti speculari. Da un lato il modulo cinematico dimostra una robustezza straordinaria: anche partendo da tracce difettose, salva la classe passando dal 44,6% all'83,7%. Dall'altro i \"riquadri rumorosi a monte\" — cioè i rettangoli poco precisi disegnati dallo stadio visivo sui pixel, spostati in media di 42,7 pixel per colpa delle ombre — rovinano la partenza della previsione. Quindi il collo di bottiglia è interamente nello stadio visivo.","[0:55] Nel secondo modulo abbiamo costruito da zero un annotatore video completo rispettando il vincolo di zero reti neurali. È importante chiarire la modalità mista: qui significa combinare ricerca per movimento (che non vede gli oggetti fermi) e scansione su singolo fotogramma (che li cerca senza usare il tempo). Più avanti userò la parola \"architettura mista\" in un senso diverso, per indicare la proposta finale che unisce un rilevatore percettivo leggero e il ragionamento di Syn²Pre.","[0:55] Questa slide risponde subito a una possibile obiezione: \"forse c'è un errore nel codice dell'annotatore\". No: sullo scenario sintetico la stessa identica pipeline raggiunge il 78,9% complessivo, il 100% nella classe e quasi il 67% sugli oggetti fermi. Il crollo drammatico avviene esclusivamente al passaggio sui filmati reali presi dal drone, dove senza aiuto del movimento si precipita vicino allo zero.","[0:55] Ecco la cronistoria completa di tutto ciò che abbiamo tentato: differenza netta su tre fotogrammi, taglio delle ombre, la variante sperimentale del motore che adatta il peso di ogni coordinata, scansione a tasselli paralleli, rimozione del colore e perfino lo scaling fino al 75% dell'intero dataset (45 video, oltre 286.000 campioni). Il fatto più eloquente è l'ultimo: moltiplicare i dati di 65 volte ha dimezzato la qualità sui video reali. A quel punto era chiaro che serviva capire la causa profonda.","[0:50] Professore, per visualizzare in un attimo perché il confronto diretto sui pixel soffre, guardi questa figura: A e B sono lo stesso identico pedone, solo invertito tra bianco e nero. Per il nostro occhio coincidono completamente. Per un confronto pixel per pixel stanno alla massima distanza possibile (64). Paradossalmente, un quadrato grigio completamente vuoto (C) risulta quattro volte più vicino in energia a entrambi (16). Lo stesso identico fenomeno colpisce ombre, cambi di luce e piccoli spostamenti.","[1:00] Queste tre prove spiegano in modo inattaccabile cosa abbiamo visto nei video. Prima: aumentare i pixel di 256 volte aggiunge solo rumore e non solleva l'accuratezza dal 9–10%. Seconda: spostare un oggetto di soli 6 pixel o metterlo sull'ombra distrugge il riconoscimento anche con 33 filtri manuali. Terza, la vera pistola fumante: se bendiamo gli occhi al modello dandogli solo la taglia del rettangolo fa 38,2%; appena gli diamo anche i pixel a colori scende al 24%. In pratica si stava appoggiando alla scorciatoia della grandezza del riquadro.","[1:00] Qui chiudiamo le ultime tre obiezioni possibili. Primo: il rapporto 0,995 dimostra che non basta cambiare soglia, perché le nuvole delle classi occupano lo stesso spazio. Secondo: questo spiega perché 45 scene di sfondo riempiono tutto e peggiorano il video. Terzo: non serve neppure confrontarlo con il deep learning — una banalissima moltiplicazione di matrice lineare impara quali coordinate contano e quali ignorare, dominando Syn²Pre sia in accuratezza sia in velocità di oltre diecimila volte.","[0:55] Questa slide spiega in modo trasparente ciascun metodo provato nell'Esperimento 7 prima di mostrare i numeri. L'idea è presa in prestito dall'audio: trasformare il segnale in uno spazio dove spostare o ruotare l'oggetto non cambia il risultato. Vediamo anche i due passaggi geometrici che preparano i dati per Syn²Pre: la normalizzazione sulla sfera unitaria (così la distanza diventa angolare e ignora il contrasto) e la proiezione lineare classica di Fisher (che trova le direzioni più pulite per separare le classi, senza reti neurali).","[0:55] Ecco tutti i numeri completi dell'Esperimento 7. Notiamo subito la differenza: la trasformata coseno conserva la posizione e non basta; i momenti di Zernike migliorano già molto; Fourier–Mellin senza alcuna supervisione porta la tenuta alle perturbazioni al 92,8% (esattamente 100% su spostamenti di 6 pixel e rotazioni di 90 gradi) e porta la classificazione pura al 39,2%; le onde localizzate sulla sfera toccano l'86,2% nel separare oggetti da sfondo; aggiungendo Fisher si arriva al 44,0%, superando per la prima volta la scorciatoia della taglia del riquadro. Nel video intero però il problema semantico di ombre e rami rimane aperto.","[0:45] Mettendo fianco a fianco i due mondi la conclusione emerge senza forzature. Quando i numeri rappresentano un movimento già allineato, Syn²Pre è veloce, interpretabile e superiore alle reti neurali sulle occlusioni impreviste. Quando invece riceve migliaia di pixel fotografici, la stessa geometria euclidea diretta diventa un limite strutturale non risolvibile aggiungendo dati o soglie.","[0:45] Chiudo con questa proposta concreta. Non si tratta di scegliere tra reti neurali o Syn²Pre come tifoserie opposte, ma di far fare a ciascuno il mestiere per cui la sua struttura matematica è nata: un primo stadio percettivo leggero per leggere i pixel, e Syn²Pre subito dopo per ragionare sul movimento in modo robusto alle occlusioni, interpretabile e capace di correggere gli errori a monte. Grazie dell'attenzione."];
+  let cur = 0;
+
+  function autoFitSlide(slide) {
+    // Gently scale text down if a slide's inner content ever overflows on a smaller viewport
+    const inner = slide.querySelector('.slide-inner');
+    if (!inner) return;
+    inner.style.fontSize = '';
+    const textTop = slide.querySelector('.text-top');
+    const singleCol = slide.querySelector('.single-col');
+    const target = textTop || singleCol;
+    if (!target) return;
+    target.style.transform = '';
+    target.style.zoom = '';
+    let z = 1.0;
+    while (inner.scrollHeight > inner.clientHeight + 2 && z > 0.72) {
+      z -= 0.03;
+      target.style.zoom = z.toFixed(2);
+    }
+  }
+  function showSlide(i) {
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((s, idx) => s.classList.toggle('active', idx === cur));
+    autoFitSlide(slides[cur]);
+    document.getElementById('counter').textContent = (cur + 1) + ' / ' + slides.length;
+    document.getElementById('progress').style.width = ((cur + 1) / slides.length * 100) + '%';
+    document.getElementById('notes-text').textContent = notes[cur] || '(Nessuna nota per questa slide)';
+  }
+  window.addEventListener('resize', () => autoFitSlide(slides[cur]));
+  function nextSlide() { showSlide(cur + 1); }
+  function prevSlide() { showSlide(cur - 1); }
+  function toggleNotes() { document.getElementById('notes-panel').classList.toggle('open'); }
+  function toggleFS() {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+    else document.exitFullscreen();
+  }
+
+  // 15:00 countdown rehearsal timer
+  const initialRemaining = 900;
+  let remaining = initialRemaining;
+  let timerId = null;
+  function renderTimer() {
+    const el = document.getElementById('timer');
+    const neg = remaining < 0;
+    const abs = Math.abs(remaining);
+    const m = String(Math.floor(abs / 60)).padStart(2, '0');
+    const s = String(abs % 60).padStart(2, '0');
+    el.textContent = (neg ? '-' : '') + m + ':' + s;
+    el.className = neg ? 'over' : (remaining <= 144 ? 'warn' : '');
+  }
+  function toggleTimer() {
+    if (timerId) { clearInterval(timerId); timerId = null; }
+    else { timerId = setInterval(() => { remaining--; renderTimer(); }, 1000); }
+  }
+  function resetTimer() {
+    if (timerId) { clearInterval(timerId); timerId = null; }
+    remaining = initialRemaining; renderTimer();
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); nextSlide(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prevSlide(); }
+    else if (e.key === 'Home') showSlide(0);
+    else if (e.key === 'End') showSlide(slides.length - 1);
+    else if (e.key.toLowerCase() === 'n') toggleNotes();
+    else if (e.key.toLowerCase() === 'f') toggleFS();
+    else if (e.key.toLowerCase() === 't') toggleTimer();
+    else if (e.key.toLowerCase() === 'r') resetTimer();
+  });
+
+  showSlide(0);
+  renderTimer();
+</script>
+</body>
+</html>

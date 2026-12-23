@@ -1,0 +1,89 @@
+{
+  "experiment": "04_pr_curves_and_geometry",
+  "raw_pixels": {
+    "average_precision": 0.691,
+    "obj_auroc": 0.6889,
+    "geometry": {
+      "mean_intra_dist": 41.334,
+      "mean_inter_dist": 41.544,
+      "intra_over_inter_ratio": 0.9949,
+      "loo_1nn_acc": 0.746
+    }
+  },
+  "visual_plus_geometry": {
+    "average_precision": 0.7538,
+    "obj_auroc": 0.6977,
+    "ece": 0.2297,
+    "calibration_bins": [
+      {
+        "bin_mid": 0.05,
+        "count": 125,
+        "conf": 0.0334,
+        "acc": 0.336
+      },
+      {
+        "bin_mid": 0.15,
+        "count": 60,
+        "conf": 0.146,
+        "acc": 0.45
+      },
+      {
+        "bin_mid": 0.25,
+        "count": 52,
+        "conf": 0.2443,
+        "acc": 0.4615
+      },
+      {
+        "bin_mid": 0.35,
+        "count": 32,
+        "conf": 0.3496,
+        "acc": 0.5625
+      },
+      {
+        "bin_mid": 0.45,
+        "count": 37,
+        "conf": 0.4408,
+        "acc": 0.4054
+      },
+      {
+        "bin_mid": 0.55,
+        "count": 39,
+        "conf": 0.5428,
+        "acc": 0.3333
+      },
+      {
+        "bin_mid": 0.65,
+        "count": 48,
+        "conf": 0.6537,
+        "acc": 0.4375
+      },
+      {
+        "bin_mid": 0.75,
+        "count": 84,
+        "conf": 0.7567,
+        "acc": 0.381
+      },
+      {
+        "bin_mid": 0.85,
+        "count": 131,
+        "conf": 0.8584,
+        "acc": 0.6641
+      },
+      {
+        "bin_mid": 0.95,
+        "count": 255,
+        "conf": 0.9694,
+        "acc": 0.7843
+      }
+    ],
+    "ood_energy_auroc": 0.3017,
+    "geometry": {
+      "mean_intra_dist": 8.256,
+      "mean_inter_dist": 9.058,
+      "intra_over_inter_ratio": 0.9115,
+      "loo_1nn_acc": 0.756
+    }
+  },
+  "figure": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\syn2pre_vision_limits\\figures\\fig04_pr_curves_and_geometry.png",
+  "elapsed_sec": 16.66
+}

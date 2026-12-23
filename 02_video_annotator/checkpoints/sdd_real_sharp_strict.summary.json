@@ -1,0 +1,103 @@
+{
+  "videos_used": [
+    "bookstore/video0",
+    "coupa/video2",
+    "deathCircle/video0",
+    "gates/video8",
+    "hyang/video10"
+  ],
+  "input_domain": "sharp_diff",
+  "samples_collected": {
+    "pos_exact": 1759,
+    "pos_jitter": 1058,
+    "neg_motion_hard": 550,
+    "neg_static_hard": 0,
+    "neg_random": 1050,
+    "total": 4417
+  },
+  "visual_instruction": {
+    "witnesses": 806,
+    "feature_dim": 40,
+    "class_counts": {
+      "Background": 420,
+      "Pedestrian": 96,
+      "Biker": 96,
+      "Skater": 32,
+      "Cart": 34,
+      "Car": 96,
+      "Bus": 32
+    },
+    "kernel_mode": "compat"
+  },
+  "objectness_gate": {
+    "enabled": true,
+    "pos_witnesses": 294,
+    "neg_witnesses": 406,
+    "energy_p85": 23.615,
+    "energy_p90": 33.612,
+    "energy_p95": 56.826
+  },
+  "kinematic_instruction": {
+    "witnesses": 900,
+    "dt": 0.2002002002002002
+  },
+  "elapsed_sec": 95.449,
+  "syn2pre_audit": {
+    "ticks": 147037,
+    "audit": {
+      "execute": 147030,
+      "regulation": 7
+    },
+    "instructions": {
+      "vb.sobel_x": {
+        "witnesses": 2,
+        "minus_dim": 9,
+        "plus_dim": 1,
+        "lf3_active": false
+      },
+      "vb.sobel_y": {
+        "witnesses": 2,
+        "minus_dim": 9,
+        "plus_dim": 1,
+        "lf3_active": false
+      },
+      "vb.laplacian": {
+        "witnesses": 2,
+        "minus_dim": 9,
+        "plus_dim": 1,
+        "lf3_active": false
+      },
+      "vb.patch_bank": {
+        "witnesses": 8,
+        "minus_dim": 48,
+        "plus_dim": 8,
+        "lf3_active": false
+      },
+      "visual_detector": {
+        "witnesses": 806,
+        "minus_dim": 40,
+        "plus_dim": 11,
+        "lf3_active": false
+      },
+      "objectness_gate": {
+        "witnesses": 700,
+        "minus_dim": 44,
+        "plus_dim": 2,
+        "lf3_active": false
+      },
+      "objectness_pos_manifold": {
+        "witnesses": 294,
+        "minus_dim": 44,
+        "plus_dim": 1,
+        "lf3_active": false
+      },
+      "kinematic_tracker": {
+        "witnesses": 900,
+        "minus_dim": 38,
+        "plus_dim": 7,
+        "lf3_active": false
+      }
+    }
+  },
+  "forbidden_neural_modules": []
+}

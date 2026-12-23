@@ -1,0 +1,120 @@
+{
+  "experiment": "06_scaling_and_pareto",
+  "pareto_comparison": [
+    {
+      "name": "syn2pre_raw16",
+      "label": "Syn\u00b2Pre Pixel 16\u00d716",
+      "obj_auroc": 0.6889,
+      "cls_acc": 0.119,
+      "ms_per_crop": 5.578
+    },
+    {
+      "name": "syn2pre_vb",
+      "label": "Syn\u00b2Pre Filtri+Box",
+      "obj_auroc": 0.6977,
+      "cls_acc": 0.2401,
+      "ms_per_crop": 5.454
+    },
+    {
+      "name": "ridge_raw16",
+      "label": "Lineare Pixel 16\u00d716",
+      "obj_auroc": 0.6794,
+      "cls_acc": 0.3486,
+      "ms_per_crop": 0.0018,
+      "feature_dim": 768
+    },
+    {
+      "name": "ridge_vb",
+      "label": "Lineare Filtri+Box",
+      "obj_auroc": 0.8908,
+      "cls_acc": 0.4134,
+      "ms_per_crop": 0.0001,
+      "feature_dim": 37
+    },
+    {
+      "name": "ridge_hog_geom",
+      "label": "Lineare HOG+Box",
+      "obj_auroc": 0.8099,
+      "cls_acc": 0.3132,
+      "ms_per_crop": 0.18,
+      "feature_dim": 132
+    }
+  ],
+  "latency_scaling": [
+    {
+      "dim": 40,
+      "witnesses": 100,
+      "ms_per_query": 0.253,
+      "ram_mb": 0.04
+    },
+    {
+      "dim": 40,
+      "witnesses": 500,
+      "ms_per_query": 0.518,
+      "ram_mb": 0.18
+    },
+    {
+      "dim": 40,
+      "witnesses": 1000,
+      "ms_per_query": 1.069,
+      "ram_mb": 0.36
+    },
+    {
+      "dim": 40,
+      "witnesses": 2000,
+      "ms_per_query": 1.847,
+      "ram_mb": 0.72
+    },
+    {
+      "dim": 40,
+      "witnesses": 5000,
+      "ms_per_query": 4.849,
+      "ram_mb": 1.79
+    },
+    {
+      "dim": 40,
+      "witnesses": 10000,
+      "ms_per_query": 8.3,
+      "ram_mb": 3.59
+    },
+    {
+      "dim": 768,
+      "witnesses": 100,
+      "ms_per_query": 1.308,
+      "ram_mb": 0.59
+    },
+    {
+      "dim": 768,
+      "witnesses": 500,
+      "ms_per_query": 6.154,
+      "ram_mb": 2.96
+    },
+    {
+      "dim": 768,
+      "witnesses": 1000,
+      "ms_per_query": 12.345,
+      "ram_mb": 5.91
+    },
+    {
+      "dim": 768,
+      "witnesses": 2000,
+      "ms_per_query": 29.105,
+      "ram_mb": 11.83
+    },
+    {
+      "dim": 768,
+      "witnesses": 5000,
+      "ms_per_query": 92.297,
+      "ram_mb": 29.56
+    },
+    {
+      "dim": 768,
+      "witnesses": 10000,
+      "ms_per_query": 166.073,
+      "ram_mb": 59.13
+    }
+  ],
+  "has_75pct_scaling_data": true,
+  "figure": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\syn2pre_vision_limits\\figures\\fig06_scaling_and_pareto.png",
+  "elapsed_sec": 23.64
+}

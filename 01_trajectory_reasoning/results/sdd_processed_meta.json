@@ -1,0 +1,179 @@
+{
+  "protocol": {
+    "fps": 30.0,
+    "frame_stride": 12,
+    "sampling_hz": 2.5,
+    "dt_sec": 0.4,
+    "seq_len": 20,
+    "obs_len": 8,
+    "pred_len": 12,
+    "window_overlap": "none (non-overlapping 20-step windows)",
+    "lost_filtering": "strictly lost == 0, contiguous 30fps runs",
+    "maneuver_thresholds": {
+      "static_path_px": 25.0,
+      "static_disp_px": 20.0,
+      "uturn_angle_deg": 120.0,
+      "uturn_straightness": 0.45,
+      "uturn_min_path_px": 50.0,
+      "turn_angle_deg": 25.0,
+      "min_heading_norm_px": 8.0
+    }
+  },
+  "class_names": [
+    "Pedestrian",
+    "Biker",
+    "Skater",
+    "Cart",
+    "Car",
+    "Bus"
+  ],
+  "maneuver_names": [
+    "static",
+    "straight",
+    "turn_left",
+    "turn_right",
+    "u_turn"
+  ],
+  "video_assignments": {
+    "train": [
+      "bookstore/video0",
+      "bookstore/video1",
+      "bookstore/video2",
+      "bookstore/video4",
+      "bookstore/video5",
+      "bookstore/video6",
+      "coupa/video3",
+      "deathCircle/video0",
+      "deathCircle/video1",
+      "deathCircle/video2",
+      "deathCircle/video4",
+      "gates/video0",
+      "gates/video3",
+      "gates/video4",
+      "gates/video5",
+      "gates/video6",
+      "gates/video7",
+      "gates/video8",
+      "hyang/video2",
+      "hyang/video4",
+      "hyang/video6",
+      "hyang/video7",
+      "hyang/video9",
+      "hyang/video10",
+      "hyang/video11",
+      "hyang/video12",
+      "hyang/video13",
+      "hyang/video14",
+      "nexus/video0",
+      "nexus/video1",
+      "nexus/video2",
+      "nexus/video3",
+      "nexus/video4",
+      "nexus/video8",
+      "nexus/video9",
+      "nexus/video10",
+      "nexus/video11"
+    ],
+    "val": [
+      "bookstore/video3",
+      "coupa/video2",
+      "deathCircle/video3",
+      "gates/video1",
+      "hyang/video5",
+      "nexus/video7"
+    ],
+    "test": [
+      "coupa/video0",
+      "coupa/video1",
+      "gates/video2",
+      "hyang/video0",
+      "hyang/video1",
+      "hyang/video3",
+      "hyang/video8",
+      "little/video0",
+      "little/video1",
+      "little/video2",
+      "little/video3",
+      "nexus/video5",
+      "nexus/video6",
+      "quad/video0",
+      "quad/video1",
+      "quad/video2",
+      "quad/video3"
+    ]
+  },
+  "splits": {
+    "train": {
+      "num_videos": 37,
+      "num_tracks": 5003,
+      "num_windows": 16019,
+      "clean_windows_occ0": 14498,
+      "partial_real_occ_1_to_14": 1137,
+      "interior_real_occ": 357,
+      "heavy_real_occ_gt14": 384,
+      "class_counts": {
+        "Pedestrian": 9864,
+        "Biker": 3118,
+        "Skater": 174,
+        "Cart": 164,
+        "Car": 2581,
+        "Bus": 118
+      },
+      "maneuver_counts": {
+        "static": 5032,
+        "straight": 8896,
+        "turn_left": 974,
+        "turn_right": 938,
+        "u_turn": 179
+      }
+    },
+    "val": {
+      "num_videos": 6,
+      "num_tracks": 1460,
+      "num_windows": 3272,
+      "clean_windows_occ0": 2970,
+      "partial_real_occ_1_to_14": 188,
+      "interior_real_occ": 39,
+      "heavy_real_occ_gt14": 114,
+      "class_counts": {
+        "Pedestrian": 1974,
+        "Biker": 1174,
+        "Skater": 34,
+        "Cart": 28,
+        "Car": 37,
+        "Bus": 25
+      },
+      "maneuver_counts": {
+        "static": 434,
+        "straight": 2096,
+        "turn_left": 370,
+        "turn_right": 311,
+        "u_turn": 61
+      }
+    },
+    "test": {
+      "num_videos": 17,
+      "num_tracks": 1395,
+      "num_windows": 3969,
+      "clean_windows_occ0": 3680,
+      "partial_real_occ_1_to_14": 217,
+      "interior_real_occ": 59,
+      "heavy_real_occ_gt14": 72,
+      "class_counts": {
+        "Pedestrian": 3022,
+        "Biker": 860,
+        "Skater": 23,
+        "Cart": 10,
+        "Car": 44,
+        "Bus": 10
+      },
+      "maneuver_counts": {
+        "static": 699,
+        "straight": 2736,
+        "turn_left": 227,
+        "turn_right": 232,
+        "u_turn": 75
+      }
+    }
+  }
+}

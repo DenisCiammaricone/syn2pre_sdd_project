@@ -1,0 +1,45 @@
+{
+  "name": "ClassicCNN_4L_ReLU_TempDiff",
+  "activation": "relu",
+  "rf_px": 41,
+  "in_ch": 4,
+  "dt_frames": 6,
+  "params": 66373,
+  "ms_gpu": 9.39,
+  "train_s": 108.2,
+  "n_hard_neg": 265,
+  "pre_ohem_best": {
+    "th": 0.5,
+    "global_auroc": 0.9308,
+    "tp": 50,
+    "fp": 105,
+    "fn": 53,
+    "precision": 0.3226,
+    "recall": 0.4854,
+    "f1": 0.3876,
+    "mean_iou": 0.4497
+  },
+  "ohem_th60": {
+    "th": 0.6,
+    "global_auroc": 0.9416,
+    "tp": 52,
+    "fp": 55,
+    "fn": 51,
+    "precision": 0.486,
+    "recall": 0.5049,
+    "f1": 0.4952,
+    "mean_iou": 0.4613
+  },
+  "ohem_best": {
+    "th": 0.6,
+    "global_auroc": 0.9416,
+    "tp": 52,
+    "fp": 55,
+    "fn": 51,
+    "precision": 0.486,
+    "recall": 0.5049,
+    "f1": 0.4952,
+    "mean_iou": 0.4613
+  },
+  "checkpoint": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\syn2pre_sdd_project\\12_classic_cnn_baseline\\results\\cnn_relu_T1_3x3.pt"
+}

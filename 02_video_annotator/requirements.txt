@@ -1,0 +1,7 @@
+numpy>=1.24
+Pillow>=9.1
+scipy>=1.10
+# Optional (recommended for reading/writing SDD .mov and .mp4 directly):
+# opencv-python>=4.8
+# or:
+# imageio-ffmpeg>=0.4.9

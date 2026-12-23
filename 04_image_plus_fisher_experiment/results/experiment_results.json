@@ -1,0 +1,732 @@
+{
+  "experiment": "04_image_plus_fisher_experiment",
+  "title": "Confronto Syn²Pre: Solo Immagine vs Solo (Onde Localizzate + Fisher + Sfera) vs Educazione Congiunta",
+  "real_sdd": {
+    "train_scenes": [
+      "bookstore/video0",
+      "coupa/video2",
+      "deathCircle/video0",
+      "gates/video8"
+    ],
+    "test_scenes": [
+      "little/video0",
+      "nexus/video5",
+      "quad/video2"
+    ],
+    "n_train_total": 1315,
+    "n_witnesses": 439,
+    "n_test_total": 863,
+    "n_test_objects": 479,
+    "n_test_background": 384,
+    "detector_classes": [
+      "Background",
+      "Pedestrian",
+      "Biker",
+      "Skater",
+      "Cart",
+      "Car",
+      "Bus"
+    ],
+    "object_classes": [
+      "Pedestrian",
+      "Biker",
+      "Skater",
+      "Cart",
+      "Car",
+      "Bus"
+    ],
+    "models": [
+      {
+        "id": "only_image",
+        "title": "1. Solo Immagine Classica (Pixel 16×16×3)",
+        "short": "Solo Immagine",
+        "description": "Pixel RGB 16×16×3 (768 coordinate) standardizzati z-score in BipolarOS.",
+        "n_witnesses": 439,
+        "feature_dim": 768,
+        "t_eff": 19.2,
+        "mean_energy": 163.4646,
+        "syn2pre_ticks": 863,
+        "obj_auroc": 0.6889,
+        "obj_f1": 0.7607,
+        "obj_prec": 0.6522,
+        "obj_rec": 0.9123,
+        "cls_acc": 0.119,
+        "cls_macro_f1": 0.1087,
+        "all7_acc": 0.2932,
+        "per_class_6": {
+          "Pedestrian": {
+            "support": 292,
+            "precision": 0.5686,
+            "recall": 0.0993,
+            "f1": 0.1691,
+            "acc": 0.0993
+          },
+          "Biker": {
+            "support": 67,
+            "precision": 0.1524,
+            "recall": 0.3731,
+            "f1": 0.2165,
+            "acc": 0.3731
+          },
+          "Skater": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "acc": 0.0
+          },
+          "Cart": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "acc": 0.0
+          },
+          "Car": {
+            "support": 119,
+            "precision": 1.0,
+            "recall": 0.0252,
+            "f1": 0.0492,
+            "acc": 0.0252
+          },
+          "Bus": {
+            "support": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "acc": 0.0
+          }
+        },
+        "confusion_6x6": [
+          [
+            29,
+            113,
+            77,
+            73,
+            0,
+            0
+          ],
+          [
+            9,
+            25,
+            13,
+            20,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            13,
+            26,
+            61,
+            12,
+            3,
+            4
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "only_fisher_sphere",
+        "title": "2. Solo Onde Localizzate + Fisher + Sfera Unitaria",
+        "short": "Solo Onde+Fisher+Sfera",
+        "description": "Wavelet Scattering 2D di Mallat (81 dim) → sottospazio di Fisher (6 dim) → sfera unitaria L2.",
+        "n_witnesses": 439,
+        "feature_dim": 6,
+        "t_eff": 0.012,
+        "mean_energy": 0.1197,
+        "syn2pre_ticks": 863,
+        "obj_auroc": 0.8156,
+        "obj_f1": 0.7855,
+        "obj_prec": 0.7798,
+        "obj_rec": 0.7912,
+        "cls_acc": 0.4405,
+        "cls_macro_f1": 0.3537,
+        "all7_acc": 0.5319,
+        "per_class_6": {
+          "Pedestrian": {
+            "support": 292,
+            "precision": 0.7434,
+            "recall": 0.387,
+            "f1": 0.509,
+            "acc": 0.387
+          },
+          "Biker": {
+            "support": 67,
+            "precision": 0.204,
+            "recall": 0.6119,
+            "f1": 0.306,
+            "acc": 0.6119
+          },
+          "Skater": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "acc": 0.0
+          },
+          "Cart": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "acc": 0.0
+          },
+          "Car": {
+            "support": 119,
+            "precision": 0.8028,
+            "recall": 0.479,
+            "f1": 0.6,
+            "acc": 0.479
+          },
+          "Bus": {
+            "support": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "acc": 0.0
+          }
+        },
+        "confusion_6x6": [
+          [
+            113,
+            141,
+            15,
+            11,
+            10,
+            2
+          ],
+          [
+            15,
+            41,
+            3,
+            3,
+            4,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            24,
+            18,
+            2,
+            0,
+            57,
+            18
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "joint_raw_concat",
+        "title": "3. Congiunto Diretto (Immagine + Onde/Fisher concatenati)",
+        "short": "Congiunto Diretto",
+        "description": "Concatenazione diretta [768 pixel std + 6 assi Fisher su sfera] = 774 coordinate.",
+        "n_witnesses": 439,
+        "feature_dim": 774,
+        "t_eff": 19.35,
+        "mean_energy": 164.8614,
+        "syn2pre_ticks": 863,
+        "obj_auroc": 0.6964,
+        "obj_f1": 0.7581,
+        "obj_prec": 0.6517,
+        "obj_rec": 0.9061,
+        "cls_acc": 0.1148,
+        "cls_macro_f1": 0.1062,
+        "all7_acc": 0.3013,
+        "per_class_6": {
+          "Pedestrian": {
+            "support": 292,
+            "precision": 0.551,
+            "recall": 0.0925,
+            "f1": 0.1584,
+            "acc": 0.0925
+          },
+          "Biker": {
+            "support": 67,
+            "precision": 0.1534,
+            "recall": 0.3731,
+            "f1": 0.2174,
+            "acc": 0.3731
+          },
+          "Skater": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "acc": 0.0
+          },
+          "Cart": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "acc": 0.0
+          },
+          "Car": {
+            "support": 119,
+            "precision": 1.0,
+            "recall": 0.0252,
+            "f1": 0.0492,
+            "acc": 0.0252
+          },
+          "Bus": {
+            "support": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "acc": 0.0
+          }
+        },
+        "confusion_6x6": [
+          [
+            27,
+            112,
+            77,
+            76,
+            0,
+            0
+          ],
+          [
+            9,
+            25,
+            13,
+            20,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            13,
+            26,
+            61,
+            12,
+            3,
+            4
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        "energy_split": {
+          "mean_e_image": 163.4869,
+          "mean_e_fisher": 1.3745,
+          "image_energy_share": 0.9815,
+          "fisher_energy_share": 0.0185
+        }
+      },
+      {
+        "id": "joint_balanced_sphere",
+        "title": "4. Congiunto Bilanciato 1:1 su Doppia Sfera (50% Immagine + 50% Fisher)",
+        "short": "Congiunto Bilanciato 1:1",
+        "description": "Entrambi i blocchi normalizzati L2 con pari budget energetico [1/√2·Img_Sfera, 1/√2·Fisher_Sfera].",
+        "n_witnesses": 439,
+        "feature_dim": 774,
+        "t_eff": 0.014631,
+        "mean_energy": 0.3956,
+        "syn2pre_ticks": 863,
+        "obj_auroc": 0.8502,
+        "obj_f1": 0.7966,
+        "obj_prec": 0.8086,
+        "obj_rec": 0.785,
+        "cls_acc": 0.4468,
+        "cls_macro_f1": 0.3586,
+        "all7_acc": 0.5388,
+        "per_class_6": {
+          "Pedestrian": {
+            "support": 292,
+            "precision": 0.7485,
+            "recall": 0.4281,
+            "f1": 0.5447,
+            "acc": 0.4281
+          },
+          "Biker": {
+            "support": 67,
+            "precision": 0.1852,
+            "recall": 0.4478,
+            "f1": 0.262,
+            "acc": 0.4478
+          },
+          "Skater": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "acc": 0.0
+          },
+          "Cart": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "acc": 0.0
+          },
+          "Car": {
+            "support": 119,
+            "precision": 0.8551,
+            "recall": 0.4958,
+            "f1": 0.6277,
+            "acc": 0.4958
+          },
+          "Bus": {
+            "support": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "acc": 0.0
+          }
+        },
+        "confusion_6x6": [
+          [
+            125,
+            117,
+            21,
+            18,
+            6,
+            5
+          ],
+          [
+            25,
+            30,
+            3,
+            4,
+            4,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            17,
+            14,
+            4,
+            0,
+            59,
+            25
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "energy_split": {
+          "mean_e_image": 0.272,
+          "mean_e_fisher": 0.1236,
+          "image_energy_share": 0.6034,
+          "fisher_energy_share": 0.3966
+        }
+      }
+    ],
+    "alpha_sweep": [
+      {
+        "alpha_fisher": 0.0,
+        "weight_image": 1.0,
+        "t_eff": 0.008192,
+        "obj_auroc": 0.7142,
+        "obj_f1": 0.6828,
+        "cls_acc": 0.38,
+        "cls_macro_f1": 0.269,
+        "all7_acc": 0.4229,
+        "mean_energy": 0.3908
+      },
+      {
+        "alpha_fisher": 0.1,
+        "weight_image": 0.9,
+        "t_eff": 0.009428,
+        "obj_auroc": 0.8171,
+        "obj_f1": 0.7926,
+        "cls_acc": 0.4927,
+        "cls_macro_f1": 0.3664,
+        "all7_acc": 0.5562,
+        "mean_energy": 0.4389
+      },
+      {
+        "alpha_fisher": 0.25,
+        "weight_image": 0.75,
+        "t_eff": 0.012379,
+        "obj_auroc": 0.8412,
+        "obj_f1": 0.7939,
+        "cls_acc": 0.5136,
+        "cls_macro_f1": 0.3985,
+        "all7_acc": 0.5655,
+        "mean_energy": 0.4454
+      },
+      {
+        "alpha_fisher": 0.4,
+        "weight_image": 0.6,
+        "t_eff": 0.013811,
+        "obj_auroc": 0.849,
+        "obj_f1": 0.7983,
+        "cls_acc": 0.453,
+        "cls_macro_f1": 0.3635,
+        "all7_acc": 0.5469,
+        "mean_energy": 0.422
+      },
+      {
+        "alpha_fisher": 0.5,
+        "weight_image": 0.5,
+        "t_eff": 0.014631,
+        "obj_auroc": 0.8502,
+        "obj_f1": 0.7966,
+        "cls_acc": 0.4468,
+        "cls_macro_f1": 0.3586,
+        "all7_acc": 0.5388,
+        "mean_energy": 0.3956
+      },
+      {
+        "alpha_fisher": 0.6,
+        "weight_image": 0.4,
+        "t_eff": 0.014961,
+        "obj_auroc": 0.8507,
+        "obj_f1": 0.8004,
+        "cls_acc": 0.4551,
+        "cls_macro_f1": 0.3676,
+        "all7_acc": 0.5504,
+        "mean_energy": 0.363
+      },
+      {
+        "alpha_fisher": 0.75,
+        "weight_image": 0.25,
+        "t_eff": 0.014857,
+        "obj_auroc": 0.8523,
+        "obj_f1": 0.7954,
+        "cls_acc": 0.4593,
+        "cls_macro_f1": 0.3697,
+        "all7_acc": 0.5539,
+        "mean_energy": 0.3017
+      },
+      {
+        "alpha_fisher": 0.85,
+        "weight_image": 0.15,
+        "t_eff": 0.0146,
+        "obj_auroc": 0.8517,
+        "obj_f1": 0.7917,
+        "cls_acc": 0.4593,
+        "cls_macro_f1": 0.3672,
+        "all7_acc": 0.5492,
+        "mean_energy": 0.2498
+      },
+      {
+        "alpha_fisher": 0.92,
+        "weight_image": 0.08,
+        "t_eff": 0.013342,
+        "obj_auroc": 0.844,
+        "obj_f1": 0.7967,
+        "cls_acc": 0.4426,
+        "cls_macro_f1": 0.3557,
+        "all7_acc": 0.5458,
+        "mean_energy": 0.2039
+      },
+      {
+        "alpha_fisher": 0.96,
+        "weight_image": 0.04,
+        "t_eff": 0.012654,
+        "obj_auroc": 0.8369,
+        "obj_f1": 0.788,
+        "cls_acc": 0.4426,
+        "cls_macro_f1": 0.3558,
+        "all7_acc": 0.5388,
+        "mean_energy": 0.17
+      },
+      {
+        "alpha_fisher": 1.0,
+        "weight_image": 0.0,
+        "t_eff": 0.012,
+        "obj_auroc": 0.8156,
+        "obj_f1": 0.7855,
+        "cls_acc": 0.4405,
+        "cls_macro_f1": 0.3537,
+        "all7_acc": 0.5319,
+        "mean_energy": 0.1197
+      }
+    ],
+    "partial_queries_on_joint_table": [
+      {
+        "query_mode": "both_observed",
+        "label": "Tabella Congiunta interrogata con Immagine + Onde/Fisher",
+        "observed_dims": "774 / 774",
+        "obj_auroc": 0.8502,
+        "obj_f1": 0.7966,
+        "cls_acc": 0.4468,
+        "cls_macro_f1": 0.3586
+      },
+      {
+        "query_mode": "only_image_observed",
+        "label": "Stessa Tabella Congiunta interrogata SOLO con Immagine (Fisher = None)",
+        "observed_dims": "768 / 774",
+        "obj_auroc": 0.7142,
+        "obj_f1": 0.6828,
+        "cls_acc": 0.38,
+        "cls_macro_f1": 0.269,
+        "reconstructed_fisher_cosine": 0.3228
+      },
+      {
+        "query_mode": "only_fisher_observed",
+        "label": "Stessa Tabella Congiunta interrogata SOLO con Onde/Fisher (768 pixel = None)",
+        "observed_dims": "6 / 774",
+        "obj_auroc": 0.8156,
+        "obj_f1": 0.7855,
+        "cls_acc": 0.4405,
+        "cls_macro_f1": 0.3537
+      }
+    ]
+  },
+  "invariance_stress": {
+    "conditions": [
+      "Originale",
+      "Trasl. +6px",
+      "Trasl. +8px",
+      "Rotaz. 45°",
+      "Rotaz. 90°",
+      "Scala 0.75×",
+      "Sfondo Erba",
+      "Sfondo Ombra",
+      "Colore Hue+120°",
+      "Tinta Fredda"
+    ],
+    "classes": [
+      "Pedestrian",
+      "Biker",
+      "Cart",
+      "Car"
+    ],
+    "by_model": {
+      "only_image": {
+        "Originale": 0.9833,
+        "Trasl. +6px": 0.2167,
+        "Trasl. +8px": 0.3,
+        "Rotaz. 45°": 0.6167,
+        "Rotaz. 90°": 0.4833,
+        "Scala 0.75×": 0.3333,
+        "Sfondo Erba": 0.25,
+        "Sfondo Ombra": 0.1667,
+        "Colore Hue+120°": 0.7167,
+        "Tinta Fredda": 0.2833,
+        "Media_Perturbazioni": 0.3741
+      },
+      "only_fisher_sphere": {
+        "Originale": 1.0,
+        "Trasl. +6px": 1.0,
+        "Trasl. +8px": 1.0,
+        "Rotaz. 45°": 1.0,
+        "Rotaz. 90°": 1.0,
+        "Scala 0.75×": 0.75,
+        "Sfondo Erba": 0.75,
+        "Sfondo Ombra": 0.6667,
+        "Colore Hue+120°": 1.0,
+        "Tinta Fredda": 1.0,
+        "Media_Perturbazioni": 0.9074
+      },
+      "joint_raw_concat": {
+        "Originale": 0.9833,
+        "Trasl. +6px": 0.2167,
+        "Trasl. +8px": 0.3,
+        "Rotaz. 45°": 0.6333,
+        "Rotaz. 90°": 0.5,
+        "Scala 0.75×": 0.3333,
+        "Sfondo Erba": 0.25,
+        "Sfondo Ombra": 0.1667,
+        "Colore Hue+120°": 0.7167,
+        "Tinta Fredda": 0.2833,
+        "Media_Perturbazioni": 0.3778
+      },
+      "joint_balanced_sphere": {
+        "Originale": 1.0,
+        "Trasl. +6px": 1.0,
+        "Trasl. +8px": 1.0,
+        "Rotaz. 45°": 1.0,
+        "Rotaz. 90°": 1.0,
+        "Scala 0.75×": 0.7333,
+        "Sfondo Erba": 0.75,
+        "Sfondo Ombra": 0.6667,
+        "Colore Hue+120°": 1.0,
+        "Tinta Fredda": 1.0,
+        "Media_Perturbazioni": 0.9056
+      }
+    }
+  },
+  "figure_path": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\syn2pre_sdd_project\\04_image_plus_fisher_experiment\\figures\\fig_image_vs_fisher_vs_joint.png",
+  "samples_npz_path": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\syn2pre_sdd_project\\04_image_plus_fisher_experiment\\results\\predictions_and_samples.npz",
+  "elapsed_sec": 132.59,
+  "forbidden_neural_modules": []
+}

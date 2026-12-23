@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Syn²Pre su SDD — Presentazione 4–5 Minuti</title>
+<style>
+  :root {
+    --bg: #0b1020;
+    --surface: #ffffff;
+    --surface-soft: #f5f7fb;
+    --ink: #0f172a;
+    --muted: #475569;
+    --accent: #1d4ed8;
+    --accent-soft: #dbeafe;
+    --accent-2: #0f766e;
+    --warn: #b91c1c;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%;
+    background: var(--bg); color: var(--ink);
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+    overflow: hidden;
+  }
+  #stage {
+    width: 100vw; height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    padding: 16px 16px 56px 16px;
+  }
+  .slide {
+    display: none;
+    width: min(1280px, 96vw);
+    aspect-ratio: 16 / 9;
+    max-height: calc(100vh - 72px);
+    background: var(--surface);
+    border-radius: 16px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+    padding: 26px 38px 14px 38px;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+  }
+  .slide.active { display: flex; }
+  .slide.cover {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #1d4ed8 100%);
+    color: #f8fafc;
+    padding: 48px 58px 24px 58px;
+  }
+  .slide.cover .slide-footer { color: rgba(248, 250, 252, 0.72); border-top-color: rgba(255,255,255,0.16); }
+  .cover-badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #bfdbfe;
+    font-size: 12px; font-weight: 700; letter-spacing: 0.08em;
+    padding: 6px 14px; border-radius: 999px; margin-bottom: 18px;
+  }
+  .slide.cover h1 {
+    font-size: 42px; line-height: 1.12; margin: 0 0 10px 0; color: #ffffff;
+  }
+  .slide.cover h2 {
+    font-size: 21px; font-weight: 400; line-height: 1.35; margin: 0 0 24px 0; color: #cbd5e1;
+  }
+  .slide.cover p { font-size: 16px; color: #e2e8f0; margin: 0 0 14px 0; }
+  .slide.cover ul { margin: 8px 0 0 0; padding-left: 22px; }
+  .slide.cover li { font-size: 17px; line-height: 1.55; margin-bottom: 9px; color: #f1f5f9; }
+  .slide.cover code { background: rgba(255,255,255,0.14); color: #93c5fd; padding: 2px 6px; border-radius: 5px; font-size: 0.9em; }
+
+  .slide-inner { flex: 1; display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+  .slide-head { flex-shrink: 0; }
+  .slide-head h2 {
+    font-size: 22px; line-height: 1.2; margin: 0 0 10px 0;
+    color: var(--ink);
+    border-left: 5px solid var(--accent);
+    padding-left: 12px;
+  }
+  h3 {
+    font-size: 15.5px; margin: 10px 0 5px 0; color: var(--accent);
+    text-transform: uppercase; letter-spacing: 0.03em;
+  }
+  p { font-size: 14.5px; line-height: 1.4; margin: 3px 0 7px 0; color: var(--ink); }
+  ul, ol { margin: 3px 0 7px 0; padding-left: 20px; }
+  ul ul, ol ul, ul ol, ol ol { margin: 2px 0 3px 0; padding-left: 18px; }
+  li { font-size: 14px; line-height: 1.38; margin-bottom: 5px; color: var(--ink); }
+  code {
+    background: #eef2ff; color: #1e3a8a;
+    padding: 1px 5px; border-radius: 4px; font-size: 0.9em;
+    font-family: Consolas, "Cascadia Code", monospace;
+  }
+  strong { color: #0b132b; }
+  .slide.cover strong { color: #ffffff; }
+
+  .stack-with-fig {
+    flex: 1; display: flex; flex-direction: column;
+    gap: 10px; min-height: 0; overflow: hidden;
+  }
+  .text-top { flex-shrink: 0; }
+  .fig-bottom {
+    flex: 1; min-height: 150px; display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .stack-with-fig.has-table .text-top p,
+  .stack-with-fig.has-table .text-top li { font-size: 12.6px; line-height: 1.3; margin-bottom: 3px; }
+  .stack-with-fig.has-table .text-top table { font-size: 11.8px; }
+  .stack-with-fig.has-table .text-top th,
+  .stack-with-fig.has-table .text-top td { padding: 4px 7px; }
+  .stack-with-fig.has-table .fig-bottom { min-height: 165px; }
+  .single-col {
+    flex: 1; display: flex; flex-direction: column; justify-content: center;
+    min-height: 0; overflow: hidden;
+  }
+  .single-col p { font-size: 15px; line-height: 1.44; margin: 4px 0 8px 0; }
+  .single-col li { font-size: 14.5px; line-height: 1.42; margin-bottom: 6px; }
+  .fig-card {
+    width: 100%; height: 100%;
+    background: var(--surface-soft); border: 1px solid var(--border);
+    border-radius: 10px; padding: 6px;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .fig-card img {
+    max-width: 100%; max-height: 100%; width: auto; height: auto;
+    object-fit: contain; border-radius: 5px;
+  }
+  .table-wrap { margin: 4px 0 7px 0; overflow-x: auto; }
+  table {
+    width: 100%; border-collapse: collapse; font-size: 13px;
+    border-radius: 8px; overflow: hidden; border: 1px solid var(--border);
+  }
+  th {
+    background: #0f172a; color: #ffffff; text-align: left;
+    padding: 6px 8px; font-weight: 600;
+  }
+  td {
+    padding: 5px 8px; border-top: 1px solid var(--border); color: var(--ink);
+  }
+  tbody tr:nth-child(even) { background: #f8fafc; }
+  .callout {
+    background: #eff6ff; border-left: 4px solid var(--accent);
+    padding: 8px 12px; border-radius: 0 8px 8px 0;
+    font-size: 14px; margin-top: 6px; color: #1e3a8a;
+  }
+  .slide-footer {
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid var(--border);
+    padding-top: 8px; margin-top: 10px;
+    font-size: 12px; color: var(--muted);
+  }
+  .footer-right { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+  .time-pill {
+    background: var(--accent-soft); color: var(--accent);
+    padding: 2px 8px; border-radius: 999px; font-size: 11.5px;
+  }
+  .slide.cover .time-pill { background: rgba(255,255,255,0.16); color: #e0f2fe; }
+
+  /* Bottom HUD toolbar */
+  #hud {
+    position: fixed; bottom: 0; left: 0; right: 0; height: 48px;
+    background: rgba(15, 23, 42, 0.94); border-top: 1px solid rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 20px; color: #cbd5e1; font-size: 13px; z-index: 30;
+  }
+  .hud-group { display: flex; align-items: center; gap: 8px; }
+  .hud-btn {
+    background: rgba(255,255,255,0.1); color: #f8fafc;
+    border: 1px solid rgba(255,255,255,0.16); border-radius: 7px;
+    padding: 5px 11px; cursor: pointer; font-size: 12.5px; font-weight: 600;
+  }
+  .hud-btn:hover { background: rgba(59,130,246,0.35); }
+  #progress {
+    position: fixed; bottom: 48px; left: 0; height: 3px;
+    background: #3b82f6; transition: width 0.25s ease; z-index: 31;
+  }
+  #timer {
+    font-family: Consolas, monospace; font-size: 14px; font-weight: 700;
+    color: #34d399; padding: 3px 9px; border-radius: 6px;
+    background: rgba(16, 185, 129, 0.14);
+  }
+  #timer.warn { color: #fbbf24; background: rgba(245, 158, 11, 0.18); }
+  #timer.over { color: #f87171; background: rgba(239, 68, 68, 0.2); }
+
+  /* Speaker notes drawer */
+  #notes-panel {
+    position: fixed; bottom: 56px; right: 20px; width: min(560px, 92vw);
+    background: rgba(15, 23, 42, 0.96); color: #e2e8f0;
+    border: 1px solid rgba(148, 163, 184, 0.35); border-radius: 12px;
+    padding: 14px 18px; box-shadow: 0 18px 40px rgba(0,0,0,0.5);
+    display: none; z-index: 40;
+  }
+  #notes-panel.open { display: block; }
+  #notes-panel h4 { margin: 0 0 6px 0; font-size: 12px; text-transform: uppercase; color: #93c5fd; letter-spacing: 0.06em; }
+  #notes-text { margin: 0; font-size: 14px; line-height: 1.5; white-space: pre-wrap; }
+
+  @media print {
+    html, body { overflow: visible; background: #fff; }
+    #hud, #progress, #notes-panel { display: none !important; }
+    #stage { display: block; padding: 0; width: auto; height: auto; }
+    .slide {
+      display: flex !important; width: 100%; height: 100vh; max-height: none;
+      border-radius: 0; box-shadow: none; page-break-after: always;
+    }
+  }
+</style>
+</head>
+<body>
+  <div id="stage">
+    
+            <section class="slide cover" data-index="0">
+              <div class="slide-inner">
+                <div class="cover-badge">PROGETTO UNIFICATO · STANFORD DRONE DATASET · PITCH 4–5 MIN</div><h1>Syn²Pre sullo Stanford Drone Dataset</h1><h2>Dove Brilla, Dove Fallisce e Perché: un Percorso Sperimentale Completo</h2><div class="cover-body"><p><strong>Dal ragionamento cinematico sotto occlusioni, all&#x27;annotazione video 100% Syn²Pre, alla diagnosi strutturale dei limiti visivi</strong></p><ul><li><strong>Atto I (<code>01_trajectory_reasoning</code>):</strong> Ragionamento unificato su traiettorie, occlusioni e query inverse</li><li><strong>Atto II (<code>02_video_annotator</code>):</strong> Tentativo <em>end-to-end</em> da video grezzi <code>.mov</code> → <code>annotations.txt</code> (zero reti neurali)</li><li><strong>Atto III (<code>03_vision_limits_diagnostics</code>):</strong> 7 esperimenti controllati sui limiti di Syn²Pre sulle immagini naturali</li><li><strong>Punto d&#x27;arrivo:</strong> Confine di dominio di Syn²Pre e proposta di <strong>architettura ibrida a 2 stadi</strong></li></ul></div>
+              </div>
+              <footer class="slide-footer">
+                <span>Syn²Pre · Stanford Drone Dataset · Progetto Unificato</span>
+                <span class="footer-right"><span class="time-pill">⏱ 0:25</span><span>1 / 8</span></span>
+              </footer>
+            </section>
+            
+            <section class="slide" data-index="1">
+              <div class="slide-inner">
+                <div class="slide-head"><h2>1. Atto I — Syn²Pre sulle Traiettorie: Invarianza <em>Zero-Shot</em> e Multimodalità</h2></div><div class="stack-with-fig"><div class="text-top"><p>Una <strong>singola <code>Instruction</code> unificata</strong> (<code>16.019</code> testimoni Train, <code>116</code> feature cinematiche+box allineate rotazionalmente, <code>4,76 ms/query</code> su CPU, <strong>83.825 chiamate live <code>Core.execute()</code></strong>, split TrajNet a 17 video con 2 scene <em>unseen</em>):</p><ul><li><strong>Invarianza <em>zero-shot</em> alle occlusioni OOD:</strong> senza mai vedere maschere in training, Syn²Pre resta piatto su 11 geometrie di occlusione, mentre <code>MLP</code>/<code>BiGRU End-Mask</code> crollano OOD (<strong>+8,2 pp</strong> classe e <strong>−25,6% ADE</strong> su occlusioni reali vs BiGRU).</li><li><strong>Forecasting multimodale nativo (<code>Top-20</code>):</strong> estraendo i top testimoni dal posteriore ottiene <strong><code>9,50 / 15,49 px</code></strong> sui pedoni (<strong>−41% vs CV</strong>, <strong>−50% sulle svolte</strong>), senza reti generative.</li><li><strong>Bidirezionalità e contraddizioni (<code>hard=True</code>):</strong> nella stessa chiamata classifica, prevede e — in senso inverso — sintetizza prototipi canonici segnalando contraddizioni (<code>Bus ∧ u_turn</code>).</li></ul></div><div class="fig-bottom"><div class="fig-card"><img src="../01_trajectory_reasoning/figures/fig2_task_a_occlusion_robustness.png" alt="Figure"></div></div></div>
+              </div>
+              <footer class="slide-footer">
+                <span>Syn²Pre · Stanford Drone Dataset · Progetto Unificato</span>
+                <span class="footer-right"><span class="time-pill">⏱ 0:35</span><span>2 / 8</span></span>
+              </footer>
+            </section>
+            
+            <section class="slide" data-index="2">
+              <div class="slide-inner">
+                <div class="slide-head"><h2>2. Il Ponte End-to-End: Cosa Succede Togliendo l&#x27;Oracolo Umano?</h2></div><div class="stack-with-fig has-table"><div class="text-top"><p>Abbiamo collegato in cascata il nostro annotatore video puro Syn²Pre (<code>02_video_annotator</code>) al modello cinematico (<code>01_trajectory_reasoning</code>) su 4 video di test TrajNet (valutando entrambi contro il vero Ground Truth):</p><div class="table-wrap"><table><thead><tr><th>Input fornito al modello cinematico <code>esame</code></th><th>Class Acc</th><th>Maneuver Acc</th><th>ADE@1 Mean (px)</th><th>Top-20 ADE (px)</th></tr></thead><tbody><tr><td>Solo classificazione visiva <code>02_video_annotator</code></td><td><strong>44,6%</strong></td><td>—</td><td>—</td><td>—</td></tr><tr><td><strong><code>02_video_annotator</code> → <code>01_trajectory_reasoning</code> (Auto)</strong></td><td><strong>83,7%</strong></td><td><strong>64,1%</strong></td><td><strong>107,3</strong></td><td><strong>56,8</strong></td></tr><tr><td>Human GT → <code>01_trajectory_reasoning</code> <em>(Oracolo)</em></td><td>88,0%</td><td>70,7%</td><td>66,2</td><td>31,1</td></tr></tbody></table></div><ul><li><strong>Scoperta positiva:</strong> il solo moto osservato da Syn²Pre <strong>corregge gli errori visivi</strong> alzando l&#x27;accuratezza di classe dal <strong>44,6% all&#x27;83,7%</strong> (<strong>+39,1 pp</strong>, quasi pari all&#x27;Oracolo!).</li><li><strong>Collo di bottiglia a monte:</strong> i box dell&#x27;annotatore hanno un errore medio di <strong>42,7 px</strong> (<code>IoU = 0,20</code>) e perdono oltre metà delle tracce mobili → il forecasting peggiora (<code>+41 px</code>).</li></ul></div><div class="fig-bottom"><div class="fig-card"><img src="../01_trajectory_reasoning/figures/fig_gt_vs_annotator_comparison.png" alt="Figure"></div></div></div>
+              </div>
+              <footer class="slide-footer">
+                <span>Syn²Pre · Stanford Drone Dataset · Progetto Unificato</span>
+                <span class="footer-right"><span class="time-pill">⏱ 0:35</span><span>3 / 8</span></span>
+              </footer>
+            </section>
+            
+            <section class="slide" data-index="3">
+              <div class="slide-inner">
+                <div class="slide-head"><h2>3. Atto II — Annotatore Video 100% Syn²Pre (<code>02_video_annotator</code>)</h2></div><div class="single-col"><p>Pipeline completa <strong><code>video.mov</code> → <code>annotations.txt</code> (10 colonne SDD)</strong> costruita <strong>esclusivamente sul kernel <code>synpre</code> (zero reti neurali)</strong>, testata con <strong>7 iterazioni progressive</strong>:</p><ol><li><strong>Sintetico controllato:</strong> <code>hybrid</code> raggiunge <strong>78,9% F1</strong>, <strong>100% Cls Acc</strong> e <strong>66,7% Recall su oggetti fermi</strong> → <em>la pipeline software funziona!</em></li><li><strong>Passaggio a SDD reale <em>unseen</em> (<code>little</code>, <code>nexus</code>, <code>quad</code>):</strong></li><ul><li><code>single_frame</code> (senza moto) collassa a <strong>0,5% F1</strong> su <code>little</code> e <strong>0,0%</strong> su <code>quad</code>; <strong>0,0% Recall sugli oggetti fermi</strong> ovunque.</li><li><code>sharp_diff</code> (3 frame) + gate binario + <em>shadow-tail trimming</em> (<code>strict_v2</code>): migliora fino a <strong>34,1% F1</strong> su <code>little</code>, oppure <strong>98–100% Precision</strong> su <code>nexus</code> ma con solo <strong>11% Recall</strong>.</li><li><strong>Chunk paralleli (<code>chunk_256</code>/<code>128</code>):</strong> picco massimo <strong>39,4% F1</strong> su <code>little</code> e <strong>16,4%</strong> su <code>quad</code>, ma MOTA negativo e <code>&gt;1 s/frame</code>.</li><li><strong>Invarianza cromatica (<code>canonical_struct</code>):</strong> eccellente sui crop isolati (<code>76–77%</code> vs <code>26%</code> RGB sotto tinta fredda), ma <code>F1 ≤ 4,8%</code> nel video intero a chunk.</li><li><strong>Scaling 65× (45 video, 75% SDD = 286.141 campioni) e plasticità <code>LF3</code>:</strong> i video <strong>peggiorano</strong> (<code>F1</code> media <strong>26,3% → 11,8%</strong>!).</li></ul></ol><div class="callout"><strong>Conclusione empirica:</strong> sui video reali il tetto non è un bug né un problema di soglia o di pochi dati — serve una diagnosi controllata.</div></div>
+              </div>
+              <footer class="slide-footer">
+                <span>Syn²Pre · Stanford Drone Dataset · Progetto Unificato</span>
+                <span class="footer-right"><span class="time-pill">⏱ 0:40</span><span>4 / 8</span></span>
+              </footer>
+            </section>
+            
+            <section class="slide" data-index="4">
+              <div class="slide-inner">
+                <div class="slide-head"><h2>4. Atto III — Perché Syn²Pre Fatica sui Pixel: Dimostrazione (Exp 1–3)</h2></div><div class="stack-with-fig"><div class="text-top"><p>In <code>03_vision_limits_diagnostics</code> isoliamo le cause strutturali del confronto diretto coordinata-per-coordinata su scene SDD <em>unseen</em>:</p><ul><li><strong>Exp 1 — Appiattimento ad alta dimensione:</strong> aumentare la risoluzione da <code>4×4</code> a <code>64×64</code> (<strong>256× più pixel</strong>) appiattisce le distanze e blocca l&#x27;accuratezza sulle 6 classi al <strong>9–10%</strong> (<em>peggio del caso puro <code>16,7%</code></em>).</li><li><strong>Exp 2 — Assenza di invarianza:</strong> su oggetti puliti Syn²Pre fa <strong>98–100%</strong>, ma uno spostamento di soli <strong>+6 px</strong> lo fa crollare al <strong>21,7%</strong>; cambiare sfondo (erba/ombra) moltiplica la distanza di <strong>2.300–3.300×</strong> (<code>100% → 25%</code> anche coi 33 filtri manuali!).</li><li><strong>Exp 3 — Il &quot;Test degli Occhi Bendati&quot; (<em>Shortcut Learning</em>):</strong></li><ul><li><strong>ZERO pixel</strong> (solo 4 numeri della taglia del box): <strong>38,2%</strong> sulle 6 classi;</li><li><strong>Aprendo gli occhi</strong> (+33 filtri RGB): <strong>scende al 24,0%</strong> — i pixel RGB confondono Syn²Pre!</li></ul></ul></div><div class="fig-bottom"><div class="fig-card"><img src="../03_vision_limits_diagnostics/figures/fig03_ablation_and_shortcuts.png" alt="Figure"></div></div></div>
+              </div>
+              <footer class="slide-footer">
+                <span>Syn²Pre · Stanford Drone Dataset · Progetto Unificato</span>
+                <span class="footer-right"><span class="time-pill">⏱ 0:40</span><span>5 / 8</span></span>
+              </footer>
+            </section>
+            
+            <section class="slide" data-index="5">
+              <div class="slide-inner">
+                <div class="slide-head"><h2>5. Atto III — Classi Sovrapposte, Errori Reali e Pareto vs Lineare (Exp 4–6)</h2></div><div class="stack-with-fig"><div class="text-top"><ul><li><strong>Exp 4 — Non è una questione di soglia:</strong> sui pixel grezzi il rapporto distanza <em>intra-classe / inter-classe</em> è <strong><code>0,995</code></strong> (due pedoni distano quanto un pedone e l&#x27;asfalto!), e resta <code>0,911</code> coi filtri; la confidenza è mal calibrata (<code>ECE = 23%</code>) e l&#x27;energia OOD è cieca (<code>AUROC 30–51%</code>).</li><li><strong>Exp 5 — Anatomia TIDE sui video reali:</strong> in <code>single_frame</code> il <strong>94,8%</strong> sono falsi positivi di sfondo; con il movimento il <strong>50–54%</strong> sono errori da <strong>ombre</strong>; sugli oggetti fermi il Recall è <strong>0,0%</strong>.</li><li><strong>Exp 6 — Perché 65× più dati peggiorano &amp; Frontiera di Pareto:</strong> più scene riempiono lo spazio di witness &quot;Sfondo&quot;, soffocando il Recall. Sugli <strong>stessi identici ritagli e filtri</strong>, una banalissima <strong>regressione lineare (zero NN)</strong> batte Syn²Pre di <strong>+19,3 pts AUROC (<code>89,1%</code> vs <code>69,8%</code>)</strong> ed è <strong>&gt;10.000× più veloce</strong> (<code>0,0001 ms</code> vs <code>5,45 ms</code>).</li></ul></div><div class="fig-bottom"><div class="fig-card"><img src="../03_vision_limits_diagnostics/figures/fig06_scaling_and_pareto.png" alt="Figure"></div></div></div>
+              </div>
+              <footer class="slide-footer">
+                <span>Syn²Pre · Stanford Drone Dataset · Progetto Unificato</span>
+                <span class="footer-right"><span class="time-pill">⏱ 0:40</span><span>6 / 8</span></span>
+              </footer>
+            </section>
+            
+            <section class="slide" data-index="6">
+              <div class="slide-inner">
+                <div class="slide-head"><h2>6. Cambiare Spazio come col Suono: Fourier–Mellin 2D e Scattering (Exp 7)</h2></div><div class="stack-with-fig has-table"><div class="text-top"><p><strong>Domanda chiave:</strong> nell&#x27;audio si usa lo spettro di Fourier per essere invarianti allo spostamento. Cosa succede se portiamo le immagini in uno <strong>spazio armonico 2D invariante</strong> prima di darle a Syn²Pre (ancora con zero reti neurali)?</p><div class="table-wrap"><table><thead><tr><th>Spazio dato a Syn²Pre (zero reti neurali)</th><th>Tenuta 9 Perturbazioni</th><th>SDD Unseen <strong>SOLO Immagine</strong> (AUROC)</th><th>SDD Unseen <strong>SOLO Immagine</strong> (6 Classi)</th></tr></thead><tbody><tr><td>Pixel Grezzi</td><td>37,4%</td><td>68,9%</td><td><strong>11,9%</strong></td></tr><tr><td><strong>Fourier–Mellin 2D</strong> <em>(non supervisionato)</em></td><td><strong>92,8%</strong> <em>(+6px &amp; Rot90: <strong>100%</strong>)</em></td><td>81,6%</td><td><strong>39,2%</strong></td></tr><tr><td><strong>Wavelet Scattering 2D + Fisher</strong></td><td><strong>90,7%</strong> <em>(+6px &amp; Rot90: <strong>100%</strong>)</em></td><td><strong>86,2%</strong> <em>(Scatt.)</em> / 81,6%</td><td><strong>44,0%</strong></td></tr><tr><td><em>(Riferimento &quot;occhi bendati&quot;: solo taglia box)</em></td><td>—</td><td><em>(73,1%)</em></td><td><em>(38,8%)</em></td></tr></tbody></table></div><ul><li><strong>Risultato:</strong> cambiando spazio Syn²Pre inizia finalmente a <strong>vedere la forma</strong> (<strong>11,9% → 44,0%</strong>, superando il test occhi bendati e salendo al <strong>92,8%</strong> sulle perturbazioni!).</li><li><strong>Limite residuo definitivo:</strong> separare <em>semanticamente</em> corpo, ombra e sfondo complesso nei video interi (<code>26,5%</code> F1 su <code>quad</code>, <code>3–12 s/frame</code>) non è una simmetria geometrica fissa → richiede gerarchie apprese.</li></ul></div><div class="fig-bottom"><div class="fig-card"><img src="../03_vision_limits_diagnostics/figures/fig07_spectral_harmonic_spaces.png" alt="Figure"></div></div></div>
+              </div>
+              <footer class="slide-footer">
+                <span>Syn²Pre · Stanford Drone Dataset · Progetto Unificato</span>
+                <span class="footer-right"><span class="time-pill">⏱ 0:35</span><span>7 / 8</span></span>
+              </footer>
+            </section>
+            
+            <section class="slide" data-index="7">
+              <div class="slide-inner">
+                <div class="slide-head"><h2>7. Conclusione: Chiudere il Cerchio &amp; Punti di Discussione col Docente</h2></div><div class="single-col"><h3>Il confine scientifico dimostrato</h3><ul><li><strong>NO</strong> a Syn²Pre diretto su pixel grezzi (alta dimensione, non invarianza, classi sovrapposte).</li><li><strong>SÌ</strong> a Syn²Pre su spazi compatti e allineati (traiettorie/stati), dove offre proprietà rare nei modelli neurali.</li></ul><h3>Proposta Architetturale: Pipeline Ibrida a 2 Stadi</h3><ol><li><strong>Stadio 1 (Front-end percettivo leggero):</strong> estrae bounding box, embedding puliti e tracce (anche per oggetti fermi e sotto ombre).</li><li><strong>Stadio 2 (Back-end relazionale Syn²Pre):</strong> gestisce <em>zero-shot</em> le occlusioni OOD, <strong>corregge le classi visive con la cinematica (<code>44,6% → 83,7%</code>)</strong>, fornisce forecasting multimodale interpretabile (<code>Top-20</code>) e verifica contraddizioni (<code>hard=True</code>).</li></ol><h3>Cosa vorrei approfondire con Lei</h3><ol><li>Validazione della pipeline <strong>ibrida</strong> (detector/embedding leggero → <code>01_trajectory_reasoning</code> Syn²Pre).</li><li>Estensioni del modulo cinematico: <strong>infilling ancorato ai bordi</strong>, bilanciamento masse <em>m</em><sub>i</sub> per classi rare, contesto sociale/mappa.</li><li>Scelta del taglio finale della tesi/relazione tra contributo metodologico (traiettorie OOD) e analisi critica (limiti visivi + spazi armonici).</li></ol></div>
+              </div>
+              <footer class="slide-footer">
+                <span>Syn²Pre · Stanford Drone Dataset · Progetto Unificato</span>
+                <span class="footer-right"><span class="time-pill">⏱ 0:35</span><span>8 / 8</span></span>
+              </footer>
+            </section>
+            
+  </div>
+  <div id="progress"></div>
+  <div id="notes-panel">
+    <h4>Note del Relatore (premi N per chiudere)</h4>
+    <p id="notes-text"></p>
+  </div>
+  <div id="hud">
+    <div class="hud-group">
+      <button class="hud-btn" onclick="prevSlide()">← Prec</button>
+      <button class="hud-btn" onclick="nextSlide()">Succ →</button>
+      <span id="counter">1 / 8</span>
+    </div>
+    <div class="hud-group">
+      <span id="timer" title="Timer prova 04:30 (T: avvia/pausa, R: reset)">04:30</span>
+      <button class="hud-btn" onclick="toggleTimer()">Timer (T)</button>
+      <button class="hud-btn" onclick="toggleNotes()">Note (N)</button>
+      <button class="hud-btn" onclick="toggleFS()">Schermo Intero (F)</button>
+      <button class="hud-btn" onclick="window.print()">Stampa PDF</button>
+    </div>
+  </div>
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const notes = ["[0:25] Introduzione rapidissima: presento l'idea complessiva del lavoro che poi vorrei discutere nel dettaglio. Abbiamo chiuso il cerchio su Syn²Pre sullo Stanford Drone Dataset in tre atti: prima sulle traiettorie (dove brilla), poi provando a sostituire anche il detector video sui pixel grezzi senza reti neurali (dove emerge un tetto basso), e infine dimostrando sperimentalmente il perché e quale architettura ibrida ne consegue.","[0:35] Nel primo modulo Syn²Pre lavora su traiettorie già estratte. Qui emerge il suo vero punto di forza: ignorando nativamente le coordinate mancanti (None), batte nettamente MLP e BiGRU addestrate con maschere appena l'occlusione cambia posizione o diventa reale (zona rossa nel grafico). In più dà gratis multimodalità (Top-20 dimezza l'errore sulle svolte) e rilevamento formale di contraddizioni.","[0:35] Questo grafico è il ponte tra la prima e la seconda parte. Quando togliamo l'oracolo umano, succedono due cose chiarissime: da un lato il modulo cinematico di Syn²Pre è talmente robusto da correggere la classe visiva dal 44,6% all'83,7%; dall'altro il rumore geometrico dei box prodotti dall'annotatore video degrada il forecasting. Da qui la domanda: perché l'annotatore visivo 100% Syn²Pre fatica così tanto?","[0:40] Prima di arrenderci abbiamo provato davvero tutto sull'annotatore video 100% Syn²Pre: motion, single-frame, sharp 3-frame, taglio delle ombre, scansione a chunk paralleli, pre-processing invariante al colore, plasticità LF3 e persino 65 volte più dati (45 video a 1 FPS = 286 mila campioni). Sul sintetico fa 78,9% F1, ma sul reale resta bloccato sotto il 40% F1, con 0% sugli oggetti fermi — e aumentare i dati addirittura peggiora il video!","[0:40] Ecco le prime tre prove diagnostiche, con l'esperimento 3 come vera pistola fumante. Se bendi gli occhi a Syn²Pre dandogli solo larghezza e altezza del box fa 38,2%; appena aggiungi i 33 descrittori RGB dei pixel scende al 24%! E in Exp 2 basta spostare un oggetto di 6 pixel o spostarlo sull'erba/ombra perché l'accuratezza crolli al livello del caso puro.","[0:40] Gli esperimenti 4, 5 e 6 chiudono il quadro sulle cause: le nuvole delle classi nello spazio dei pixel sono fisicamente sovrapposte (rapporto 0,995), ecco perché nessuna soglia poteva salvare Precision e Recall e perché 65 volte più dati saturano lo spazio con sfondi. Inoltre un semplice classificatore lineare senza reti neurali domina Syn²Pre su tutte le metriche visive ed è diecimila volte più veloce.","[0:35] L'esperimento 7 è la controprova elegante: portando le immagini in Fourier-Mellin 2D o Wavelet Scattering, la tenuta alle perturbazioni salta al 92,8% e la classificazione pura di immagine quasi quadruplica fino al 44%, battendo finalmente gli \"occhi bendati\". Ma nei video reali resta il limite semantico di separare un oggetto dalla sua ombra o dai rami: lì servono filtri appresi.","[0:35] Chiudiamo il cerchio con una proposta concreta per il nostro approfondimento: invece di forzare Syn²Pre sui pixel grezzi, usarlo esattamente dove dimostra un vantaggio reale, in una pipeline ibrida a due stadi. Un front-end leggero estrae le tracce dai pixel, e Syn²Pre governa occlusioni OOD, correzione cinematica, multimodalità interpretabile e vincoli logici. Mi piacerebbe ora discutere con Lei questi tre punti nel dettaglio."];
+  let cur = 0;
+
+  function autoFitSlide(slide) {
+    // Gently scale text down if a slide's inner content ever overflows on a smaller viewport
+    const inner = slide.querySelector('.slide-inner');
+    if (!inner) return;
+    inner.style.fontSize = '';
+    const textTop = slide.querySelector('.text-top');
+    const singleCol = slide.querySelector('.single-col');
+    const target = textTop || singleCol;
+    if (!target) return;
+    target.style.transform = '';
+    target.style.zoom = '';
+    let z = 1.0;
+    while (inner.scrollHeight > inner.clientHeight + 2 && z > 0.72) {
+      z -= 0.03;
+      target.style.zoom = z.toFixed(2);
+    }
+  }
+  function showSlide(i) {
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((s, idx) => s.classList.toggle('active', idx === cur));
+    autoFitSlide(slides[cur]);
+    document.getElementById('counter').textContent = (cur + 1) + ' / ' + slides.length;
+    document.getElementById('progress').style.width = ((cur + 1) / slides.length * 100) + '%';
+    document.getElementById('notes-text').textContent = notes[cur] || '(Nessuna nota per questa slide)';
+  }
+  window.addEventListener('resize', () => autoFitSlide(slides[cur]));
+  function nextSlide() { showSlide(cur + 1); }
+  function prevSlide() { showSlide(cur - 1); }
+  function toggleNotes() { document.getElementById('notes-panel').classList.toggle('open'); }
+  function toggleFS() {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+    else document.exitFullscreen();
+  }
+
+  // 04:30 countdown rehearsal timer
+  const initialRemaining = 270;
+  let remaining = initialRemaining;
+  let timerId = null;
+  function renderTimer() {
+    const el = document.getElementById('timer');
+    const neg = remaining < 0;
+    const abs = Math.abs(remaining);
+    const m = String(Math.floor(abs / 60)).padStart(2, '0');
+    const s = String(abs % 60).padStart(2, '0');
+    el.textContent = (neg ? '-' : '') + m + ':' + s;
+    el.className = neg ? 'over' : (remaining <= 43 ? 'warn' : '');
+  }
+  function toggleTimer() {
+    if (timerId) { clearInterval(timerId); timerId = null; }
+    else { timerId = setInterval(() => { remaining--; renderTimer(); }, 1000); }
+  }
+  function resetTimer() {
+    if (timerId) { clearInterval(timerId); timerId = null; }
+    remaining = initialRemaining; renderTimer();
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); nextSlide(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prevSlide(); }
+    else if (e.key === 'Home') showSlide(0);
+    else if (e.key === 'End') showSlide(slides.length - 1);
+    else if (e.key.toLowerCase() === 'n') toggleNotes();
+    else if (e.key.toLowerCase() === 'f') toggleFS();
+    else if (e.key.toLowerCase() === 't') toggleTimer();
+    else if (e.key.toLowerCase() === 'r') resetTimer();
+  });
+
+  showSlide(0);
+  renderTimer();
+</script>
+</body>
+</html>

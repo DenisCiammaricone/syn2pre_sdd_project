@@ -1,0 +1,79 @@
+{
+  "experiment": "03_ablation_and_shortcuts",
+  "train_crops": 1315,
+  "test_crops": 863,
+  "ablations": [
+    {
+      "name": "raw_pixels_16x16",
+      "short_label": "1. Solo Pixel Grezzi\n(16\u00d716 RGB, D=768)",
+      "n_witnesses": 439,
+      "feature_dim": 768,
+      "obj_auroc": 0.6855,
+      "obj_f1": 0.7556,
+      "obj_prec": 0.6428,
+      "obj_rec": 0.9165,
+      "cls_acc": 0.1106,
+      "cls_macro_f1": 0.1021,
+      "mean_energy": 163.465,
+      "syn2pre_ticks": 863
+    },
+    {
+      "name": "appearance_only_no_geom",
+      "short_label": "2. Solo Aspetto Visivo\n(Filtri, NO taglia box)",
+      "n_witnesses": 439,
+      "feature_dim": 33,
+      "obj_auroc": 0.7256,
+      "obj_f1": 0.7237,
+      "obj_prec": 0.6269,
+      "obj_rec": 0.8559,
+      "cls_acc": 0.1921,
+      "cls_macro_f1": 0.1953,
+      "mean_energy": 7.384,
+      "syn2pre_ticks": 863
+    },
+    {
+      "name": "geometry_only_zero_pixels",
+      "short_label": "3. SOLO Taglia Box\n(4 numeri, ZERO PIXEL!)",
+      "n_witnesses": 439,
+      "feature_dim": 4,
+      "obj_auroc": 0.7282,
+      "obj_f1": 0.6907,
+      "obj_prec": 0.6484,
+      "obj_rec": 0.739,
+      "cls_acc": 0.382,
+      "cls_macro_f1": 0.2616,
+      "mean_energy": 0.133,
+      "syn2pre_ticks": 863
+    },
+    {
+      "name": "visual_plus_geometry",
+      "short_label": "4. Aspetto RGB +\nTaglia Box (37 dim)",
+      "n_witnesses": 439,
+      "feature_dim": 37,
+      "obj_auroc": 0.6977,
+      "obj_f1": 0.6815,
+      "obj_prec": 0.6338,
+      "obj_rec": 0.737,
+      "cls_acc": 0.2401,
+      "cls_macro_f1": 0.2286,
+      "mean_energy": 10.47,
+      "syn2pre_ticks": 863
+    },
+    {
+      "name": "canonical_plus_geometry",
+      "short_label": "5. Canonical Struct +\nTaglia Box (37 dim)",
+      "n_witnesses": 439,
+      "feature_dim": 37,
+      "obj_auroc": 0.8484,
+      "obj_f1": 0.8008,
+      "obj_prec": 0.8085,
+      "obj_rec": 0.7933,
+      "cls_acc": 0.3987,
+      "cls_macro_f1": 0.3124,
+      "mean_energy": 10.87,
+      "syn2pre_ticks": 863
+    }
+  ],
+  "figure": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\syn2pre_vision_limits\\figures\\fig03_ablation_and_shortcuts.png",
+  "elapsed_sec": 29.03
+}

@@ -1,0 +1,1471 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Conclusioni del Progetto Syn²Pre sullo Stanford Drone Dataset</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 15mm 14mm 16mm 14mm;
+    @top-left {
+      content: "SYN²PRE × STANFORD DRONE DATASET — REPORT CONCLUSIVO";
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 7.2pt;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: #64748B;
+      border-bottom: 0.5pt solid #CBD5E1;
+      padding-bottom: 3pt;
+      margin-bottom: 6pt;
+    }
+    @top-right {
+      content: "syn2pre_sdd_project";
+      font-family: "Consolas", monospace;
+      font-size: 7.2pt;
+      color: #64748B;
+      border-bottom: 0.5pt solid #CBD5E1;
+      padding-bottom: 3pt;
+      margin-bottom: 6pt;
+    }
+    @bottom-left {
+      content: "Dicembre 2026 • Guida metodologica, risultati ed esempi pratici";
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 7.2pt;
+      color: #64748B;
+      border-top: 0.5pt solid #CBD5E1;
+      padding-top: 3pt;
+    }
+    @bottom-right {
+      content: "Pagina " counter(page) " di " counter(pages);
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 7.5pt;
+      font-weight: 600;
+      color: #334155;
+      border-top: 0.5pt solid #CBD5E1;
+      padding-top: 3pt;
+    }
+  }
+  @page :first {
+    margin: 10mm 14mm 14mm 14mm;
+    @top-left { content: none; border: none; }
+    @top-right { content: none; border: none; }
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: 9.2pt;
+    line-height: 1.48;
+    color: #1E293B;
+    margin: 0;
+    padding: 0;
+    background: #FFFFFF;
+  }
+
+  /* Cover Hero */
+  .hero {
+    background: linear-gradient(135deg, #0F2544 0%, #1B365D 55%, #0F766E 100%);
+    color: #FFFFFF;
+    padding: 20pt 22pt 18pt 22pt;
+    border-radius: 8pt;
+    margin-bottom: 13pt;
+  }
+  .hero-badges {
+    display: flex;
+    gap: 6pt;
+    flex-wrap: wrap;
+    margin-bottom: 9pt;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 7.1pt;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 2.5pt 7pt;
+    border-radius: 99pt;
+    background: rgba(255,255,255,0.16);
+    border: 0.6pt solid rgba(255,255,255,0.32);
+    color: #F8FAFC;
+  }
+  .hero h1 {
+    font-size: 20pt;
+    line-height: 1.18;
+    margin: 0 0 6pt 0;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: #FFFFFF;
+  }
+  .hero .subtitle {
+    font-size: 10.4pt;
+    line-height: 1.38;
+    color: #E2E8F0;
+    margin: 0 0 11pt 0;
+    font-weight: 400;
+  }
+  .hero-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 7.9pt;
+    color: #CBD5E1;
+    border-top: 0.6pt solid rgba(255,255,255,0.22);
+    padding-top: 7pt;
+  }
+
+  /* KPI Grid */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8pt;
+    margin: 10pt 0 12pt 0;
+    break-inside: avoid;
+  }
+  .kpi-card {
+    background: #F8FAFC;
+    border: 0.8pt solid #CBD5E1;
+    border-top: 3pt solid #1B365D;
+    border-radius: 5pt;
+    padding: 8pt 9pt;
+    text-align: center;
+  }
+  .kpi-card.teal { border-top-color: #0F766E; }
+  .kpi-card.amber { border-top-color: #B45309; }
+  .kpi-card.indigo { border-top-color: #4338CA; }
+  .kpi-value {
+    font-size: 13.5pt;
+    font-weight: 800;
+    color: #0F2544;
+    line-height: 1.15;
+    margin-bottom: 2pt;
+  }
+  .kpi-card.teal .kpi-value { color: #0F766E; }
+  .kpi-card.amber .kpi-value { color: #B45309; }
+  .kpi-card.indigo .kpi-value { color: #4338CA; }
+  .kpi-label {
+    font-size: 7.4pt;
+    color: #475569;
+    line-height: 1.25;
+  }
+
+  /* Typography */
+  h2 {
+    font-size: 13.2pt;
+    font-weight: 800;
+    color: #0F2544;
+    margin: 15pt 0 6pt 0;
+    padding-bottom: 3.5pt;
+    border-bottom: 1.8pt solid #0F766E;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  h2 .sec-num {
+    display: inline-block;
+    background: #0F2544;
+    color: #FFFFFF;
+    font-size: 9pt;
+    padding: 1.5pt 6pt;
+    border-radius: 3pt;
+    margin-right: 6pt;
+    vertical-align: 1pt;
+  }
+  h2.focus-head {
+    background: linear-gradient(90deg, #0F766E 0%, #1B365D 100%);
+    color: #FFFFFF;
+    padding: 7pt 11pt;
+    border-radius: 5pt;
+    border-bottom: none;
+    margin-top: 12pt;
+  }
+  h2.focus-head .sec-num {
+    background: #FCD34D;
+    color: #0F2544;
+  }
+  h3 {
+    font-size: 10.3pt;
+    font-weight: 700;
+    color: #1B365D;
+    margin: 10pt 0 4pt 0;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  h4 {
+    font-size: 9.2pt;
+    font-weight: 700;
+    color: #0F766E;
+    margin: 7pt 0 3pt 0;
+    break-after: avoid;
+  }
+  p {
+    margin: 0 0 6pt 0;
+    text-align: justify;
+  }
+  ul, ol {
+    margin: 3pt 0 7pt 0;
+    padding-left: 16pt;
+  }
+  li { margin-bottom: 2.5pt; }
+  code {
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 8.1pt;
+    background: #F1F5F9;
+    padding: 0.5pt 3pt;
+    border-radius: 2.5pt;
+    color: #0F2544;
+  }
+
+  /* Boxes */
+  .box {
+    border-radius: 5pt;
+    padding: 8pt 10pt;
+    margin: 8pt 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    font-size: 8.7pt;
+    line-height: 1.44;
+  }
+  .box-title {
+    font-weight: 800;
+    font-size: 8.2pt;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 3pt;
+    display: block;
+  }
+  .box-info {
+    background: #F0F9FF;
+    border-left: 3.5pt solid #0284C7;
+    color: #0C4A6E;
+  }
+  .box-teal {
+    background: #ECFDF5;
+    border-left: 3.5pt solid #0F766E;
+    color: #064E3B;
+  }
+  .box-example {
+    background: #FFFBEB;
+    border-left: 3.5pt solid #D97706;
+    color: #451A03;
+  }
+  .box-warn {
+    background: #FEF2F2;
+    border-left: 3.5pt solid #DC2626;
+    color: #450A0A;
+  }
+  .box-slate {
+    background: #F4F7FA;
+    border: 0.7pt solid #CBD5E1;
+    color: #1E293B;
+  }
+
+  /* Figures */
+  figure {
+    margin: 8pt 0 9pt 0;
+    padding: 6pt 7pt 5pt 7pt;
+    background: #FFFFFF;
+    border: 0.7pt solid #CBD5E1;
+    border-radius: 5pt;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    text-align: center;
+  }
+  figure img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    border-radius: 2pt;
+  }
+  figure svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+  figcaption {
+    font-size: 7.7pt;
+    color: #475569;
+    margin-top: 4pt;
+    text-align: left;
+    line-height: 1.32;
+    border-top: 0.5pt solid #E2E8F0;
+    padding-top: 3.5pt;
+  }
+  figcaption strong { color: #0F2544; }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 6pt 0 8pt 0;
+    font-size: 7.9pt;
+    line-height: 1.3;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  th {
+    background: #1B365D;
+    color: #FFFFFF;
+    font-weight: 700;
+    padding: 4.2pt 5pt;
+    text-align: left;
+    border: 0.5pt solid #1B365D;
+  }
+  th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  th.ctr, td.ctr { text-align: center; }
+  td {
+    padding: 3.4pt 5pt;
+    border-bottom: 0.5pt solid #CBD5E1;
+    vertical-align: top;
+  }
+  tbody tr:nth-child(even) { background: #F8FAFC; }
+  tr.row-good { background: #ECFDF5 !important; font-weight: 600; }
+  tr.row-bad { background: #FEF2F2 !important; }
+  tr.row-gold { background: #FFFBEB !important; font-weight: 700; }
+  .pill {
+    display: inline-block;
+    font-size: 6.9pt;
+    font-weight: 700;
+    padding: 1pt 4.5pt;
+    border-radius: 99pt;
+  }
+  .pill-green { background: #DCFCE7; color: #166534; }
+  .pill-red { background: #FEE2E2; color: #991B1B; }
+  .pill-amber { background: #FEF3C7; color: #92400E; }
+  .pill-blue { background: #DBEAFE; color: #1E40AF; }
+
+  /* Two-column layouts */
+  .cols-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9pt;
+    margin: 6pt 0;
+  }
+  .cols-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8pt;
+    margin: 6pt 0;
+  }
+  .mini-card {
+    background: #F8FAFC;
+    border: 0.7pt solid #CBD5E1;
+    border-radius: 5pt;
+    padding: 7pt 8pt;
+    font-size: 8.2pt;
+    line-height: 1.38;
+    break-inside: avoid;
+  }
+  .mini-card h4 { margin: 0 0 3pt 0; font-size: 8.7pt; color: #0F2544; }
+  .limit-card {
+    background: #FFFDF7;
+    border: 0.7pt solid #F59E0B;
+    border-left: 3pt solid #DC2626;
+    border-radius: 4pt;
+    padding: 6pt 8pt;
+    font-size: 8pt;
+    line-height: 1.36;
+    break-inside: avoid;
+  }
+  .limit-card strong { color: #991B1B; }
+
+  /* Step timeline */
+  .step-row {
+    display: grid;
+    grid-template-columns: 24pt 1fr;
+    gap: 7pt;
+    margin-bottom: 5pt;
+    align-items: start;
+    break-inside: avoid;
+  }
+  .step-badge {
+    width: 22pt;
+    height: 22pt;
+    border-radius: 50%;
+    background: #0F766E;
+    color: #FFFFFF;
+    font-weight: 800;
+    font-size: 9pt;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1pt;
+  }
+  .step-badge.navy { background: #1B365D; }
+  .step-body { font-size: 8.6pt; line-height: 1.4; }
+  .step-body strong { color: #0F2544; }
+
+  .gloss-item code { font-size: 6.35pt; padding: 0 2pt; }
+  /* Glossary */
+  .glossary-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.2pt 7pt;
+    margin-top: 3pt;
+  }
+  .gloss-item {
+    background: #F8FAFC;
+    border: 0.45pt solid #CBD5E1;
+    border-left: 2pt solid #1B365D;
+    border-radius: 2pt;
+    padding: 2pt 4.5pt;
+    font-size: 6.5pt;
+    line-height: 1.18;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .gloss-term {
+    font-weight: 800;
+    color: #0F2544;
+    font-size: 6.85pt;
+    margin-bottom: 0.5pt;
+  }
+  .gloss-ex {
+    color: #0F766E;
+    font-style: italic;
+  }
+
+  /* TOC */
+  .toc-box {
+    background: #F8FAFC;
+    border: 0.7pt solid #CBD5E1;
+    border-radius: 5pt;
+    padding: 8pt 12pt;
+    margin: 7pt 0 10pt 0;
+    font-size: 8.2pt;
+    break-inside: avoid;
+  }
+  .toc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2pt 16pt;
+    margin-top: 3pt;
+  }
+  .toc-item { color: #334155; }
+  .toc-item b { color: #0F2544; }
+
+  .page-break { page-break-before: always; break-before: page; }
+  .small { font-size: 7.6pt; color: #475569; }
+</style>
+</head>
+<body>
+
+<!-- ==================== PAGINA 1: COPERTINA & SINTESI ==================== -->
+<div class="hero">
+  <div class="hero-badges">
+    <span class="badge">Report Conclusivo</span>
+    <span class="badge">Syn²Pre Core 3 LF3</span>
+    <span class="badge">Zero Reti Neurali</span>
+    <span class="badge">Stanford Drone Dataset (60 video)</span>
+  </div>
+  <h1>Capire i Video con Syn²Pre:<br>Conclusioni, Metodi ed Esempi</h1>
+  <p class="subtitle">Un racconto chiaro e passo passo degli 8 moduli di <strong>syn2pre_sdd_project</strong>: dal ragionamento sulle traiettorie ai limiti sui pixel, fino al focus centrale sull'affiancamento tra <strong>immagine RGB e filtri spettrali</strong> e alla scoperta di oggetti dal frame intero.</p>
+  <div class="hero-meta">
+    <span><strong>Percorso:</strong> <code>progetti/syn2pre_sdd_project/</code></span>
+    <span><strong>Approccio:</strong> 100% nativo <code>BipolarOS</code> + algebra lineare</span>
+    <span><strong>Data:</strong> Dicembre 2026</span>
+  </div>
+</div>
+
+<div class="box box-info">
+  <span class="box-title">In una frase: qual è la conclusione del progetto?</span>
+  <strong>Syn²Pre è straordinario per ragionare su traiettorie, occlusioni e regole logiche</strong> (dove batte reti neurali su occlusioni mai viste e corregge gli errori di etichettatura visiva), ma <strong>fatica enormemente a guardare pixel grezzi direttamente</strong>. Affiancare l'immagine RGB a filtri spettrali (<em>Fourier–Mellin</em>, <em>Wavelet Scattering</em> e <em>Fisher</em>) normalizzati su <strong>sfere unitarie</strong> fa compiere un grande salto di qualità — ma svela anche con precisione fin dove può arrivare la matematica fissa senza una rete neurale percettiva.
+</div>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-value">8 Moduli</div>
+    <div class="kpi-label">Un intero percorso sperimentale dal <code>01</code> allo <code>08</code> su video aerei reali SDD</div>
+  </div>
+  <div class="kpi-card teal">
+    <div class="kpi-value">44,6% → 83,7%</div>
+    <div class="kpi-label">Salto di accuratezza di classe grazie alla correzione cinematica Syn²Pre</div>
+  </div>
+  <div class="kpi-card amber">
+    <div class="kpi-value">11,5% → 48,2%</div>
+    <div class="kpi-label">Salto sui ritagli reali SDD bilanciando RGB (35%) + Filtri Spettrali (65%)</div>
+  </div>
+  <div class="kpi-card indigo">
+    <div class="kpi-value">0,574 → 0,647</div>
+    <div class="kpi-label">Miglioramento IoU dei riquadri con Convoluzione Nativa e <em>Shadow-Gate</em></div>
+  </div>
+</div>
+
+<figure>
+  <svg viewBox="0 0 900 225" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+    <defs>
+      <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+      </marker>
+    </defs>
+    <!-- Title strip -->
+    <text x="450" y="18" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F2544">Il Filo Conduttore del Progetto: come ogni domanda ha portato all'esperimento successivo</text>
+    <!-- Row 1: 01 -> 02 -> 03 -> 04 -->
+    <rect x="18" y="34" width="194" height="72" rx="8" fill="#ECFDF5" stroke="#0F766E" stroke-width="1.6"/>
+    <circle cx="38" cy="52" r="11" fill="#0F766E"/>
+    <text x="38" y="56" text-anchor="middle" font-size="10" font-weight="800" fill="#FFF">01</text>
+    <text x="55" y="55" font-size="9.5" font-weight="700" fill="#064E3B">Traiettorie e Occlusioni</text>
+    <text x="30" y="72" font-size="8.2" fill="#1E293B">Ragionamento su dati puliti.</text>
+    <text x="30" y="84" font-size="8.2" fill="#0F766E" font-weight="700">✓ Successo! minADE₂₀ = 9,5 px</text>
+    <text x="30" y="96" font-size="7.7" fill="#475569">Limite: usava box annotati a mano</text>
+
+    <line x1="212" y1="70" x2="238" y2="70" stroke="#64748B" stroke-width="1.8" marker-end="url(#arr)"/>
+
+    <rect x="242" y="34" width="194" height="72" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.6"/>
+    <circle cx="262" cy="52" r="11" fill="#DC2626"/>
+    <text x="262" y="56" text-anchor="middle" font-size="10" font-weight="800" fill="#FFF">02</text>
+    <text x="279" y="55" font-size="9.5" font-weight="700" fill="#7F1D1D">Annotatore Video Puro</text>
+    <text x="254" y="72" font-size="8.2" fill="#1E293B">7 tentativi sui video grezzi .mov.</text>
+    <text x="254" y="84" font-size="8.2" fill="#B91C1C" font-weight="700">✗ Tetto basso: F1 15–39%, 0% fermi</text>
+    <text x="254" y="96" font-size="7.7" fill="#475569">Domanda: perché fatica sui pixel?</text>
+
+    <line x1="436" y1="70" x2="462" y2="70" stroke="#64748B" stroke-width="1.8" marker-end="url(#arr)"/>
+
+    <rect x="466" y="34" width="194" height="72" rx="8" fill="#F0F9FF" stroke="#0284C7" stroke-width="1.6"/>
+    <circle cx="486" cy="52" r="11" fill="#0284C7"/>
+    <text x="486" y="56" text-anchor="middle" font-size="10" font-weight="800" fill="#FFF">03</text>
+    <text x="503" y="55" font-size="9.5" font-weight="700" fill="#0C4A6E">Diagnosi dei Limiti (7 Exp)</text>
+    <text x="478" y="72" font-size="8.2" fill="#1E293B">Smontate le cause strutturali.</text>
+    <text x="478" y="84" font-size="8.2" fill="#0369A1" font-weight="700">★ Scoperta: Fourier–Mellin &amp; Wavelet</text>
+    <text x="478" y="96" font-size="7.7" fill="#475569">Crop: 11,9% → 44,0% senza taglia box</text>
+
+    <line x1="660" y1="70" x2="686" y2="70" stroke="#64748B" stroke-width="1.8" marker-end="url(#arr)"/>
+
+    <rect x="690" y="34" width="192" height="72" rx="8" fill="#EEF2FF" stroke="#4338CA" stroke-width="1.6"/>
+    <circle cx="710" cy="52" r="11" fill="#4338CA"/>
+    <text x="710" y="56" text-anchor="middle" font-size="10" font-weight="800" fill="#FFF">04</text>
+    <text x="727" y="55" font-size="9.5" font-weight="700" fill="#312E81">Immagine + Fisher</text>
+    <text x="702" y="72" font-size="8.2" fill="#1E293B">Prima prova di fusione congiunta.</text>
+    <text x="702" y="84" font-size="8.2" fill="#4338CA" font-weight="700">★ Doppia Sfera L2: 11,5% → 44,7%</text>
+    <text x="702" y="96" font-size="7.7" fill="#475569">Concat grezza soffocata dal 98% RGB</text>
+
+    <!-- Connector row 1 to row 2 -->
+    <path d="M 786 106 L 786 122 L 115 122 L 115 135" fill="none" stroke="#64748B" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+
+    <!-- Row 2: 05 -> 06 -> 07 (FOCUS) -> 08 -->
+    <rect x="18" y="138" width="194" height="72" rx="8" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+    <circle cx="38" cy="156" r="11" fill="#475569"/>
+    <text x="38" y="160" text-anchor="middle" font-size="10" font-weight="800" fill="#FFF">05</text>
+    <text x="55" y="159" font-size="9.5" font-weight="700" fill="#1E293B">Accuratezza BBox</text>
+    <text x="30" y="176" font-size="8.2" fill="#1E293B">24 indizi bordo + multi-scala.</text>
+    <text x="30" y="188" font-size="8.2" fill="#0F766E" font-weight="700">✓ Ombre: IoU 0,536 → 0,705</text>
+    <text x="30" y="200" font-size="7.7" fill="#475569">Concentriche 16/32/64: 55,4% acc.</text>
+
+    <line x1="212" y1="174" x2="238" y2="174" stroke="#64748B" stroke-width="1.8" marker-end="url(#arr)"/>
+
+    <rect x="242" y="138" width="194" height="72" rx="8" fill="#EEF2FF" stroke="#4338CA" stroke-width="1.6"/>
+    <circle cx="262" cy="156" r="11" fill="#4338CA"/>
+    <text x="262" y="160" text-anchor="middle" font-size="10" font-weight="800" fill="#FFF">06</text>
+    <text x="279" y="159" font-size="9.5" font-weight="700" fill="#312E81">Convoluzione Nativa</text>
+    <text x="254" y="176" font-size="8.2" fill="#1E293B">Filtri locali + Shadow-Gate.</text>
+    <text x="254" y="188" font-size="8.2" fill="#4338CA" font-weight="700">✓ IoU 0,647 | 90% box ≥ 0,50</text>
+    <text x="254" y="200" font-size="7.7" fill="#475569">Non rovina più i box senza ombra</text>
+
+    <line x1="436" y1="174" x2="462" y2="174" stroke="#64748B" stroke-width="1.8" marker-end="url(#arr)"/>
+
+    <!-- Highlighted module 07 -->
+    <rect x="464" y="135" width="198" height="78" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="2.6"/>
+    <rect x="577" y="139" width="79" height="14" rx="7" fill="#D97706"/>
+    <text x="616.5" y="149" text-anchor="middle" font-size="7" font-weight="800" fill="#FFF">FOCUS CENTRALE</text>
+    <circle cx="486" cy="156" r="11" fill="#D97706"/>
+    <text x="486" y="160" text-anchor="middle" font-size="10" font-weight="800" fill="#FFF">07</text>
+    <text x="503" y="159" font-size="9.3" font-weight="800" fill="#78350F">RGB + Spettrali</text>
+    <text x="476" y="177" font-size="8.1" fill="#1E293B">Immagine RGB affiancata a FM,</text>
+    <text x="476" y="188" font-size="8.1" fill="#1E293B">Wavelet, Zernike e Fisher.</text>
+    <text x="476" y="202" font-size="8.1" fill="#B45309" font-weight="800">★ Picco 48,2% | Prec. fino 68%</text>
+
+    <line x1="662" y1="174" x2="686" y2="174" stroke="#64748B" stroke-width="1.8" marker-end="url(#arr)"/>
+
+    <rect x="690" y="138" width="192" height="72" rx="8" fill="#ECFDF5" stroke="#0F766E" stroke-width="1.6"/>
+    <circle cx="710" cy="156" r="11" fill="#0F766E"/>
+    <text x="710" y="160" text-anchor="middle" font-size="10" font-weight="800" fill="#FFF">08</text>
+    <text x="727" y="159" font-size="9.5" font-weight="700" fill="#064E3B">Scoperta Frame Intero</text>
+    <text x="702" y="176" font-size="8.2" fill="#1E293B">Zero box e zero movimento.</text>
+    <text x="702" y="188" font-size="8.2" fill="#0F766E" font-weight="700">✓ Sliding-Window: 64,5% cls acc</text>
+    <text x="702" y="200" font-size="7.7" fill="#475569">Frame piatto fallisce (48–58%)</text>
+  </svg>
+  <figcaption><strong>Figura 1 — Mappa completa di syn2pre_sdd_project.</strong> Ogni riquadro corrisponde a una cartella numerata del progetto (<code>01_</code>…<code>08_</code>). Il modulo <strong>07</strong> (evidenziato in ambra) è il cuore di questo articolo, dove abbiamo affiancato direttamente immagine RGB e filtri spettrali analizzando risultati e limitazioni.</figcaption>
+</figure>
+
+<div class="toc-box">
+  <strong>Sommario dell'articolo</strong>
+  <div class="toc-grid">
+    <div class="toc-item"><b>1.</b> Come funziona Syn²Pre in parole semplici (con esempi)</div>
+    <div class="toc-item"><b>5.</b> Passi 04–06: Doppia Sfera, anti-ombra e Convoluzione Nativa</div>
+    <div class="toc-item"><b>2.</b> Passo 01: Ragionamento su traiettorie, occlusioni e ponte auto</div>
+    <div class="toc-item"><b>6.</b> <strong>FOCUS — Passo 07: RGB + Filtri Spettrali (risultati e limiti)</strong></div>
+    <div class="toc-item"><b>3.</b> Passo 02: Annotazione video pura da zero (7 tentativi)</div>
+    <div class="toc-item"><b>7.</b> Passo 08: Trovare oggetti dal frame intero senza box iniziali</div>
+    <div class="toc-item"><b>4.</b> Passo 03: Diagnosi dei 7 limiti sui pixel naturali</div>
+    <div class="toc-item"><b>8.</b> Conclusioni, architettura ibrida e <b>Appendice A (Glossario)</b></div>
+  </div>
+</div>
+
+<p class="small"><strong>Come leggere questo documento:</strong> non serve conoscere la matematica avanzata né il codice di Syn²Pre. I riquadri <span class="pill pill-amber">ESEMPIO</span> traducono ogni concetto in un'immagine quotidiana; i riquadri <span class="pill pill-red">LIMITAZIONE</span> segnalano con onestà cosa <em>non</em> ha funzionato; l'<strong>Appendice A</strong> in fondo raccoglie un breve glossario di tutti i termini tecnici meno comuni.</p>
+
+<!-- ==================== SEZIONE 1: SYN2PRE SEMPLICE ==================== -->
+<div class="page-break"></div>
+<h2 style="margin-top:0;"><span class="sec-num">1</span>Come Funziona Syn²Pre in Parole Semplici</h2>
+
+<p style="margin-bottom:4pt; font-size:8.8pt; line-height:1.38;">A differenza delle reti neurali moderne (che imparano milioni di pesi astratti con lunghe fasi di addestramento), <strong>Syn²Pre</strong> — tramite il suo motore nativo <code>BipolarOS</code> — ragiona come un <strong>archivio intelligente di esempi reali</strong>. Per capire tutto il resto del progetto bastano cinque idee molto intuitive.</p>
+
+<div class="cols-3" style="gap:7pt; margin:4pt 0;">
+  <div class="mini-card" style="padding:5.5pt 7pt; font-size:7.9pt; line-height:1.32;">
+    <h4>1. Il quaderno degli esempi (<em>Witness</em>)</h4>
+    Invece di comprimere il mondo in formule opache, Syn²Pre salva in una tabella (chiamata <code>Instruction</code>) tanti esempi completi chiamati <strong>testimoni</strong> (<em>witness</em>). Ogni riga ha due facce: ciò che osserviamo (<code>minus</code>) e il suo significato (<code>plus</code>, es. classe e manovra).
+  </div>
+  <div class="mini-card">
+    <h4>2. Confronto per somiglianza</h4>
+    Quando arriva un caso nuovo (<em>query</em>), Syn²Pre calcola quanto assomiglia a ogni testimone sommando le differenze quadrate numero per numero (l'<strong>energia</strong> <code>E</code>). Più un esempio è vicino, più pesa nel voto finale.
+  </div>
+  <div class="mini-card">
+    <h4>3. Dati mancanti nativi (<code>None</code>)</h4>
+    Se un pezzo di informazione manca (es. un pedone nascosto dietro un albero), lo si scrive semplicemente come <code>None</code>. Syn²Pre <strong>ignora quelle coordinate</strong> nel confronto: non serve inventare zeri fittizi né ri-addestrare il modello!
+  </div>
+</div>
+
+<div class="cols-2" style="gap:7pt; margin:4pt 0;">
+  <div class="mini-card" style="padding:5.5pt 7pt; font-size:7.9pt; line-height:1.32;">
+    <h4>4. La manopola "Temperatura" (<code>T</code>)</h4>
+    È un singolo numero che decide quanto essere severi nel confronto: con <code>T</code> piccola contano solo i pochissimi testimoni quasi identici; con <code>T</code> grande il voto viene distribuito su un gruppo più ampio. Se mancano molte coordinate, si usa la <strong>temperatura adattiva</strong> (<code>T_eff</code>) per non "annacquare" il confronto.
+  </div>
+  <div class="mini-card">
+    <h4>5. Doppia direzione &amp; contraddizioni (<code>hard=True</code>)</h4>
+    Si può chiedere <em>"ecco il movimento, chi è?"</em> ma anche al contrario: <em>"mostrami il movimento tipico di una bici che gira a sinistra"</em>. Se la richiesta è impossibile (es. <em>"un autobus che fa inversione a U"</em>), Syn²Pre non inventa nulla: risponde formalmente <code>contradiction</code>.
+  </div>
+</div>
+
+<figure style="margin:3pt 0 4pt 0; padding:3pt 5pt;">
+  <svg viewBox="0 0 880 185" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif" style="max-height:126pt;">
+    <defs>
+      <marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#1B365D"/>
+      </marker>
+    </defs>
+    <!-- Query box -->
+    <rect x="14" y="42" width="168" height="106" rx="7" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8"/>
+    <text x="98" y="61" text-anchor="middle" font-size="9.5" font-weight="800" fill="#78350F">NUOVA QUERY (Input)</text>
+    <text x="26" y="81" font-size="8.2" fill="#1E293B">Velocità = 21 px/s</text>
+    <text x="26" y="96" font-size="8.2" fill="#1E293B">Dimensione = piccola</text>
+    <rect x="24" y="103" width="144" height="18" rx="3" fill="#FEE2E2"/>
+    <text x="30" y="115" font-size="8" font-weight="700" fill="#991B1B">Posizione t=3..5: None</text>
+    <text x="26" y="135" font-size="7.3" fill="#78350F">(nascosto dietro un albero!)</text>
+
+    <line x1="182" y1="95" x2="218" y2="95" stroke="#1B365D" stroke-width="2" marker-end="url(#a2)"/>
+
+    <!-- Witness Table -->
+    <rect x="222" y="16" width="380" height="154" rx="7" fill="#F8FAFC" stroke="#1B365D" stroke-width="1.6"/>
+    <text x="412" y="34" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0F2544">TABELLA WITNESS IN BipolarOS (ignora i None!)</text>
+    <!-- header -->
+    <rect x="234" y="42" width="356" height="18" rx="2" fill="#1B365D"/>
+    <text x="242" y="54" font-size="7.8" font-weight="700" fill="#FFF">Esempio salvato</text>
+    <text x="342" y="54" font-size="7.8" font-weight="700" fill="#FFF">Vel. / Taglia</text>
+    <text x="430" y="54" font-size="7.8" font-weight="700" fill="#FFF">Pos. t=3..5</text>
+    <text x="515" y="54" font-size="7.8" font-weight="700" fill="#FFF">Distanza → Peso</text>
+    <!-- row 1 -->
+    <rect x="234" y="63" width="356" height="22" fill="#DCFCE7"/>
+    <text x="242" y="77" font-size="8" font-weight="700" fill="#166534">#1 Pedone dritto</text>
+    <text x="342" y="77" font-size="7.8" fill="#1E293B">20 px/s, piccola</text>
+    <text x="430" y="77" font-size="7.5" fill="#94A3B8" font-style="italic">(ignorato)</text>
+    <text x="515" y="77" font-size="8" font-weight="800" fill="#166534">E piccola → 72%</text>
+    <!-- row 2 -->
+    <rect x="234" y="88" width="356" height="22" fill="#ECFDF5"/>
+    <text x="242" y="102" font-size="8" font-weight="600" fill="#065F46">#2 Pedone lento</text>
+    <text x="342" y="102" font-size="7.8" fill="#1E293B">14 px/s, piccola</text>
+    <text x="430" y="102" font-size="7.5" fill="#94A3B8" font-style="italic">(ignorato)</text>
+    <text x="515" y="102" font-size="8" font-weight="700" fill="#0F766E">E media → 23%</text>
+    <!-- row 3 -->
+    <rect x="234" y="113" width="356" height="22" fill="#FFFFFF"/>
+    <text x="242" y="127" font-size="8" fill="#475569">#3 Biker veloce</text>
+    <text x="342" y="127" font-size="7.8" fill="#64748B">71 px/s, media</text>
+    <text x="430" y="127" font-size="7.5" fill="#94A3B8" font-style="italic">(ignorato)</text>
+    <text x="515" y="127" font-size="7.8" fill="#64748B">E alta → 4%</text>
+    <!-- row 4 -->
+    <rect x="234" y="138" width="356" height="22" fill="#F1F5F9"/>
+    <text x="242" y="152" font-size="8" fill="#475569">#4 Auto grande</text>
+    <text x="342" y="152" font-size="7.8" fill="#64748B">3 px/s, grande</text>
+    <text x="430" y="152" font-size="7.5" fill="#94A3B8" font-style="italic">(ignorato)</text>
+    <text x="515" y="152" font-size="7.8" fill="#64748B">E altissima → 1%</text>
+
+    <line x1="602" y1="95" x2="638" y2="95" stroke="#1B365D" stroke-width="2" marker-end="url(#a2)"/>
+
+    <!-- Output box -->
+    <rect x="642" y="34" width="224" height="122" rx="7" fill="#ECFDF5" stroke="#0F766E" stroke-width="1.8"/>
+    <text x="754" y="54" text-anchor="middle" font-size="9.5" font-weight="800" fill="#064E3B">RISPOSTA UNICA (1 chiamata)</text>
+    <text x="655" y="75" font-size="8.2" fill="#1E293B"><tspan font-weight="700">Classe:</tspan> Pedone (95%)</text>
+    <text x="655" y="92" font-size="8.2" fill="#1E293B"><tspan font-weight="700">Manovra:</tspan> Dritto</text>
+    <text x="655" y="109" font-size="8.2" fill="#1E293B"><tspan font-weight="700">Riempimento t=3..5:</tspan></text>
+    <text x="655" y="122" font-size="7.9" fill="#0F766E">media pesata di #1 (72%) e #2 (23%)</text>
+    <text x="655" y="140" font-size="7.5" fill="#475569">Tutto interpretabile: sai quali esempi</text>
+    <text x="655" y="150" font-size="7.5" fill="#475569">hanno generato la risposta!</text>
+  </svg>
+  <figcaption><strong>Figura 2 — Come ragiona Syn²Pre in una singola chiamata.</strong> Le parti mancanti (<code>None</code>) vengono saltate senza inventare valori fittizi; i testimoni più simili forniscono contemporaneamente la classe, la manovra e la ricostruzione del tratto mancante.</figcaption>
+</figure>
+
+<div class="box box-example" style="padding:5.5pt 8.5pt; margin:5pt 0; font-size:8.2pt; line-height:1.36;">
+  <span class="box-title">Esempio chiave — Perché questa stessa semplicità inganna Syn²Pre sulle immagini</span>
+  Immagina un piccolo pedone disegnato su una griglia <strong>8×8</strong> (64 pixel): una volta <strong>nero su bianco</strong> (A), la seconda volta <strong>bianco su nero</strong> (B — lo <em>stesso identico pedone</em> con i colori invertiti!). Un essere umano li riconosce subito come uguali. Syn²Pre invece confronta ogni singolo pixel uno contro uno: poiché tutti i 64 pixel sono opposti (0 vs 1), somma <strong>64 errori</strong> (<code>E = 64</code>). Poi confronta il pedone con uno <strong>sfondo grigio piatto senza alcun oggetto</strong> (C, tutti 0,5): lo scarto per pixel è solo 0,5², quindi <code>64 × 0,25 = 16</code>! <strong>Risultato paradossale: per Syn²Pre il NULLA (C) è 4 volte più vicino al pedone dello stesso pedone a colori invertiti!</strong>
+</div>
+
+<figure style="padding:3pt 5pt; margin:3pt 0 0 0;">
+  <img src="fig_bw_vs_wb_intuition.png" alt="Confronto pedone nero su bianco, bianco su nero e grigio piatto" style="max-height:142pt;">
+  <figcaption><strong>Figura 3 — Il paradosso visivo di Syn²Pre (griglia 8×8).</strong> La distanza pixel-per-pixel misura la somiglianza "fotografica" grezza, non la forma dell'oggetto: questo singolo disegno spiega anticipatamente quasi tutti i fallimenti osservati sui video reali nei passi 02 e 03.</figcaption>
+</figure>
+
+<!-- ==================== SEZIONE 2: MODULO 01 ==================== -->
+<div class="page-break"></div>
+<h2><span class="sec-num">2</span>Passo 01 — Ragionamento su Traiettorie e Occlusioni</h2>
+<p class="small">Cartella: <code>01_trajectory_reasoning/</code> • Dataset: intero <strong>Stanford Drone Dataset (SDD)</strong> — 60 video, 8 scene campus, <strong>10.616.256 righe</strong> a 30 fps.</p>
+
+<p>Prima di toccare le immagini, ci siamo chiesti: <em>se diamo a Syn²Pre traiettorie già estratte (coordinate <code>x, y</code> e taglia del rettangolo), come se la cava con classificazione, previsione del futuro e occlusioni?</em> Nel dataset reale il problema delle occlusioni è enorme: ben il <strong>20,53% delle tracce</strong> (2.115 agenti su 10.300) scompare almeno una volta dietro alberi, tetti o veicoli, con una durata mediana di <strong>2,33 secondi</strong>.</p>
+
+<h3>Metodologia passo passo (rigore zero data leakage)</h3>
+<div class="step-row"><div class="step-badge">1</div><div class="step-body"><strong>Pulizia dei dati reali:</strong> scartiamo tutte le righe con flag <code>lost=1</code> (37,36% del file, oggetto fuori dall'inquadratura) per non inserire punti fermi fittizi. Campioniamo ogni segmento visibile a <strong>2,5 Hz</strong> (1 punto ogni 0,4 s) creando finestre <em>non sovrapposte</em> di <strong>20 passi (8 s)</strong>: 8 passi di storia (3,2 s) e 12 passi futuri (4,8 s).</div></div>
+<div class="step-row"><div class="step-badge">2</div><div class="step-body"><strong>Separazione rigorosa per video:</strong> <code>37</code> video di Train (<strong>16.019 testimoni</strong>), <code>6</code> video di Validation (3.272 finestre per scegliere i parametri) e <code>17</code> video di Test (3.969 finestre, con due interi campus — <code>little</code> e <code>quad</code> — mai visti in training).</div></div>
+<div class="step-row"><div class="step-badge">3</div><div class="step-body"><strong>Etichettatura delle 5 manovre cinematiche:</strong> oltre alle 6 classi SDD (Pedone, Biker, Skater, Cart, Auto, Bus), assegniamo una manovra leggibile: <code>static</code> (fermo), <code>straight</code> (dritto), <code>turn_left</code> (svolta sx), <code>turn_right</code> (svolta dx), <code>u_turn</code> (inversione ≥120°).</div></div>
+<div class="step-row"><div class="step-badge">4</div><div class="step-body"><strong>Allineamento geometrico (<code>rot_bbox_bal</code>, 116 input):</strong> trasliamo ogni traiettoria sul punto iniziale e la <strong>ruotiamo</strong> lungo la direzione di partenza (calcolata solo sui frame visibili!). Usiamo 38 posizioni, 38 velocità e 40 taglie <code>(w, h)</code> attenuate a peso <strong>0,35</strong> perché da sole non schiaccino il movimento. La temperatura adattiva ottimale è <code>T₀ = 1,0</code>.</div></div>
+
+<div class="box box-example">
+  <span class="box-title">Esempio — Tre domande diverse con lo stesso identico modello (4,76 ms a risposta)</span>
+  <ul>
+    <li><strong>Occlusione imprevista (zero-shot):</strong> un pedone sparisce all'inizio (<code>start_50</code>) o al centro (<code>center_50</code>). Mettiamo <code>None</code> sui passi mancanti: Syn²Pre mantiene prestazioni stabili senza mai aver visto quella maschera in training!</li>
+    <li><strong>Bivio stradale (multimodalità nativa):</strong> davanti a un incrocio non sappiamo se una bici andrà dritta o girerà a destra. Una media secca (<code>K=1</code>) disegna una traiettoria "a metà strada" che finisce nel prato. Estraendo gratis i <strong>20 testimoni più probabili (<code>Top-20</code>)</strong>, Syn²Pre mostra sia l'ipotesi dritta sia la svolta, dimezzando l'errore!</li>
+    <li><strong>Query inversa e contraddizioni (<code>hard=True</code>):</strong> chiedendo <em>"mostrami un autobus che fa inversione a U"</em> o <em>"un oggetto che è sia pedone sia ciclista"</em>, il motore trova 0 testimoni compatibili e restituisce subito <code>status = 'contradiction'</code>.</li>
+  </ul>
+</div>
+
+<h3>Risultati principali (83.825 chiamate reali al kernel su 3.969 finestre di test)</h3>
+<table>
+  <thead>
+    <tr><th>Compito / Metrica</th><th>Syn²Pre (Zero-Shot)</th><th>Reti Neurali / Baseline</th><th>Cosa dimostra</th></tr>
+  </thead>
+  <tbody>
+    <tr class="row-good"><td><strong>Task A — Classe (Occlusioni OOD)</strong></td><td class="num"><strong>88,1%</strong> (Adap T) / <strong>89,3%</strong> (Fix T)</td><td>MLP End-Mask: 79,5% • BiGRU: 84,3%</td><td>+8,2 pp su MLP quando l'occlusione cambia posizione</td></tr>
+    <tr class="row-good"><td><strong>Task A — Manovra (Start 50%)</strong></td><td class="num"><strong>83,9%</strong></td><td>MLP Clean: 71,3% • End-Mask: 63,2%</td><td>Le NN imputate a zero crollano di 20–28 pp</td></tr>
+    <tr><td><strong>Task B1 — Forecast K=1 (ADE / FDE)</strong></td><td class="num">30,38 / 63,12 px</td><td>CV smooth: <strong>25,69</strong> / 54,79 px</td><td>Sui tratti dritti (69% dati) un moto costante vince su K=1</td></tr>
+    <tr class="row-good"><td><strong>Task B1 — Forecast Top-20 (Pedoni)</strong></td><td class="num"><strong>9,50 / 15,49 px</strong></td><td>CV sulle svolte: 70–89 px → <strong>36–40 px</strong></td><td>Vicino a reti generative dedicate (PECNet 9,96 px)</td></tr>
+    <tr class="row-good"><td><strong>Task B2 — Infilling Occl. Reali (N=57)</strong></td><td class="num"><strong>33,19 px</strong></td><td>MLP/BiGRU End-Mask: 43,58 / 44,60 px</td><td>−24% / −26% errore tra modelli predittivi (Spline: 9,6 px)</td></tr>
+    <tr><td><strong>Task C — Velocità media (query inv.)</strong></td><td class="num">Auto 3,0 → Ped 19,8 → Biker <strong>71,4 px/s</strong></td><td><em>Non supportato da modelli classici</em></td><td>Estrae prototipi fisici coerenti e simmetrici (−50° / +45°)</td></tr>
+  </tbody>
+</table>
+
+<div class="cols-2">
+  <figure style="margin:0;">
+    <img src="../01_trajectory_reasoning/figures/fig2_task_a_occlusion_robustness.png" alt="Robustezza occlusioni">
+    <figcaption><strong>Figura 4 — Tenuta su 11 forme di occlusione.</strong> Le reti neurali <em>End-Mask</em> crollano nella zona rosa (mai vista in training). Le curve di Syn²Pre (blu) restano quasi piatte.</figcaption>
+  </figure>
+  <figure style="margin:0;">
+    <img src="../01_trajectory_reasoning/figures/fig5_qualitative_trajectories.png" alt="Traiettorie qualitative">
+    <figcaption><strong>Figura 5 — Esempi reali di previsione e riempimento.</strong> Le linee azzurre chiare sono il ventaglio multimodale <code>Top-20</code> che copre le svolte reali (verde) dove la linea rossa (CV) va dritta fuori strada.</figcaption>
+  </figure>
+</div>
+
+<h3>Il Ponte End-to-End: cosa succede togliendo l'oracolo umano?</h3>
+<p>Nel Passo 01 partivamo da traiettorie annotate a mano (<em>Oracolo GT</em>). Quando colleghiamo invece l'annotatore automatico puro Syn²Pre (Passo 02) allo <strong>stesso identico modulo cinematico</strong> su 4 video di test (92 finestre accoppiate, con un errore medio sui riquadri in ingresso di ben <code>42,72 px</code>), emerge una delle scoperte più belle dell'intero progetto:</p>
+
+<figure>
+  <img src="../01_trajectory_reasoning/figures/fig_gt_vs_annotator_comparison.png" alt="Confronto Oracolo GT vs Auto Annotator">
+  <figcaption><strong>Figura 6 — Il "salvataggio cinematico" di Syn²Pre.</strong> Guardando solo l'immagine grezza, l'annotatore indovina la classe appena nel <strong>44,6%</strong> dei casi (arancione). Appena il modulo cinematico osserva come si muove la traccia, l'accuratezza balza all'<strong>83,7%</strong> (+39,1 punti, a soli 4,3 punti dall'Oracolo GT!). Esempio pratico: su <code>coupa/video0</code> la classe visiva era <strong>19,1%</strong> ed è salita all'<strong>85,7%</strong>; su <code>gates/video2</code> dal <strong>50,0%</strong> al <strong>100,0%</strong>!</figcaption>
+</figure>
+
+<!-- ==================== SEZIONE 3: MODULO 02 ==================== -->
+<div class="page-break"></div>
+<h2><span class="sec-num">3</span>Passo 02 — Annotare i Video Grezzi da Zero (Zero Reti Neurali)</h2>
+<p class="small">Cartella: <code>02_video_annotator/</code> • Obiettivo: trasformare un file <code>video.mov</code> grezzo in <code>annotations.txt</code> (10 colonne SDD) senza usare nessuna libreria di deep learning.</p>
+
+<p>Il limite del Passo 01 era dipendere dalle etichette umane. Abbiamo quindi costruito un'intera pipeline automatica <strong>100% pura Syn²Pre</strong> (verificata da un controllo automatico: <code>verify_no_neural_libraries() == []</code>) con l'ambizione di trovare sia gli oggetti <strong>in movimento</strong> sia quelli <strong>fermi</strong> (auto parcheggiate, pedoni in piedi).</p>
+
+<figure>
+  <svg viewBox="0 0 880 112" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+    <defs>
+      <marker id="a3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E"/>
+      </marker>
+    </defs>
+    <rect x="8" y="20" width="144" height="72" rx="6" fill="#F1F5F9" stroke="#475569" stroke-width="1.4"/>
+    <text x="80" y="38" text-anchor="middle" font-size="8.6" font-weight="800" fill="#0F2544">1. Video Grezzo</text>
+    <text x="80" y="53" text-anchor="middle" font-size="7.7" fill="#334155">Frame .mov (~1400×1900)</text>
+    <text x="80" y="65" text-anchor="middle" font-size="7.6" fill="#475569">Pre-processing colore</text>
+    <text x="80" y="77" text-anchor="middle" font-size="7.3" font-family="Consolas, monospace" fill="#0F766E">canonical_struct</text>
+
+    <line x1="152" y1="56" x2="176" y2="56" stroke="#0F766E" stroke-width="1.8" marker-end="url(#a3)"/>
+
+    <rect x="180" y="20" width="154" height="72" rx="6" fill="#F0F9FF" stroke="#0284C7" stroke-width="1.4"/>
+    <text x="257" y="38" text-anchor="middle" font-size="8.6" font-weight="800" fill="#0C4A6E">2. Proposte Candidate</text>
+    <text x="257" y="53" text-anchor="middle" font-size="7.4" fill="#334155">• motion / sharp_diff (3 fr)</text>
+    <text x="257" y="65" text-anchor="middle" font-size="7.4" fill="#334155">• single_frame (saliency)</text>
+    <text x="257" y="77" text-anchor="middle" font-size="7.4" fill="#0369A1">• Tasselli (chunk 128/256)</text>
+
+    <line x1="334" y1="56" x2="358" y2="56" stroke="#0F766E" stroke-width="1.8" marker-end="url(#a3)"/>
+
+    <rect x="362" y="20" width="166" height="72" rx="6" fill="#ECFDF5" stroke="#0F766E" stroke-width="1.6"/>
+    <text x="445" y="38" text-anchor="middle" font-size="8.6" font-weight="800" fill="#064E3B">3. Giuria Syn²Pre</text>
+    <text x="445" y="53" text-anchor="middle" font-size="7.5" fill="#1E293B">• Detector 7 classi + box</text>
+    <text x="445" y="65" text-anchor="middle" font-size="7.5" fill="#1E293B">• Gate binario (anti-FP)</text>
+    <text x="445" y="77" text-anchor="middle" font-size="7.4" fill="#0F766E">• NMS con <tspan font-family="Consolas, monospace">Core.choose</tspan></text>
+
+    <line x1="528" y1="56" x2="552" y2="56" stroke="#0F766E" stroke-width="1.8" marker-end="url(#a3)"/>
+
+    <rect x="556" y="20" width="150" height="72" rx="6" fill="#FFFBEB" stroke="#D97706" stroke-width="1.4"/>
+    <text x="631" y="38" text-anchor="middle" font-size="8.6" font-weight="800" fill="#78350F">4. Tracking &amp; Filtri</text>
+    <text x="631" y="53" text-anchor="middle" font-size="7.5" fill="#1E293B">• Previsione cinematica</text>
+    <text x="631" y="65" text-anchor="middle" font-size="7.5" fill="#1E293B">• Anti-ghost &amp; taglio ombre</text>
+    <text x="631" y="77" text-anchor="middle" font-size="7.4" fill="#B45309">• Indice bruscheria α</text>
+
+    <line x1="706" y1="56" x2="730" y2="56" stroke="#0F766E" stroke-width="1.8" marker-end="url(#a3)"/>
+
+    <rect x="734" y="20" width="138" height="72" rx="6" fill="#1B365D" stroke="#0F2544" stroke-width="1.4"/>
+    <text x="803" y="41" text-anchor="middle" font-size="8.8" font-weight="800" fill="#FFF">5. Output SDD</text>
+    <text x="803" y="57" text-anchor="middle" font-size="7.6" font-family="Consolas, monospace" fill="#E2E8F0">annotations.txt</text>
+    <text x="803" y="70" text-anchor="middle" font-size="7.4" fill="#CBD5E1">(10 colonne standard)</text>
+    <text x="803" y="82" text-anchor="middle" font-size="7.4" fill="#99F6E4">+ Video annotato &amp; GUI</text>
+  </svg>
+  <figcaption><strong>Figura 7 — Architettura a 5 stadi dell'annotatore video puro Syn²Pre (Passo 02).</strong> Tutto il flusso funziona su CPU tramite <code>BipolarOS</code> e <code>Core.execute</code>, senza PyTorch, TensorFlow o YOLO.</figcaption>
+</figure>
+
+<h3>Cronistoria dei 7 tentativi: non ci siamo arresi al primo ostacolo</h3>
+<p>Prima di dichiarare che i pixel grezzi rappresentano un limite strutturale, abbiamo provato sistematicamente <strong>sette famiglie di miglioramenti</strong>. Il risultato è estremamente istruttivo:</p>
+
+<table>
+  <thead>
+    <tr><th>Fase / Esperimento</th><th>Cosa abbiamo cambiato</th><th>Risultato concreto</th><th>Esito</th></tr>
+  </thead>
+  <tbody>
+    <tr class="row-good"><td><strong>1. Test Sintetico</strong></td><td>Scena pulita creata ad hoc con oggetti fermi, mobili e un albero</td><td><code>hybrid</code>: <strong>78,9% F1</strong>, 100% classe, <strong>66,7% oggetti fermi</strong></td><td><span class="pill pill-green">Pipeline OK!</span></td></tr>
+    <tr class="row-bad"><td><strong>2. Video Reali SDD</strong></td><td>Stesso codice su scene vere mai viste (<code>little</code>, <code>nexus</code>, <code>quad</code>)</td><td><code>single_frame</code>: <strong>0,5% F1</strong> (little), <strong>0,0%</strong> (quad). Moto base: 13–16% F1</td><td><span class="pill pill-red">Crollo reale</span></td></tr>
+    <tr><td><strong>3. <code>sharp_diff</code> + Anti-ombra</strong></td><td>Differenza netta su 3 frame + gate binario + taglio ombre + LF3</td><td><code>little</code>: <strong>34,1% F1</strong> • <code>nexus</code>: <strong>98,5–100% Precision</strong> (ma 11% Recall!)</td><td><span class="pill pill-amber">Trade-off duro</span></td></tr>
+    <tr><td><strong>4. Scansione a Chunk</strong></td><td>Frame tagliato in tasselli <code>128/256 px</code> paralleli (speedup 2,46×)</td><td><code>little</code> sale a <strong>39,4% F1</strong> • <code>quad</code> si sblocca: 0% → <strong>16,4% F1</strong></td><td><span class="pill pill-amber">Miglior pixel</span></td></tr>
+    <tr><td><strong>5. Invarianza al Colore</strong></td><td><code>canonical_struct</code> (bordo/contrasto immune a tinta e luce)</td><td>Crop bluastri: 26% → <strong>76,2% F1</strong>, ma nel video a chunk F1 ≤ 4,8%</td><td><span class="pill pill-red">Non basta</span></td></tr>
+    <tr class="row-bad"><td><strong>6. Scaling 65× (45 video)</strong></td><td>286.141 campioni (75% SDD a 1 FPS, 9,16M tick del kernel!)</td><td><strong>Peggiora!</strong> Media F1 video scende da <strong>26,3% → 11,8%</strong></td><td><span class="pill pill-red">Saturazione</span></td></tr>
+    <tr><td><strong>7. Spettrali nel Video</strong></td><td>Fourier–Mellin, Wavelet Scattering e Harmonic Fisher su video</td><td><code>quad</code> (chunk 128) sale a <strong>26,5% F1</strong>, ma <code>little/nexus</code> restano bassi (3,6–12 s/fr)</td><td><span class="pill pill-amber">Parziale</span></td></tr>
+  </tbody>
+</table>
+
+<div class="cols-2">
+  <div class="box box-example" style="margin:0;">
+    <span class="box-title">Esempio pratico — Il dilemma di <code>nexus/video5</code></span>
+    Quando stringiamo molto la soglia anti-falsi positivi su <code>nexus/video5</code>, la <strong>Precision arriva al 98,5–100%</strong> (praticamente ogni rettangolo disegnato è davvero una persona o un'auto!). Il rovescio della medaglia? Il <strong>Recall crolla all'11%</strong>: su 10 persone che attraversano il piazzale, 9 diventano invisibili.
+  </div>
+  <figure style="margin:0;">
+    <img src="../02_video_annotator/results/chunk_benchmark_comparison.png" alt="Confronto scansione a chunk">
+    <figcaption><strong>Figura 8 — Effetto dei chunk.</strong> I tasselli <code>256 px</code> danno il miglior F1 su <code>little</code> (39,4%); quelli <code>128 px</code> sbloccano <code>quad</code> (16,4%). Troppo piccoli (<code>32/64 px</code>) fanno esplodere i falsi positivi.</figcaption>
+  </figure>
+</div>
+
+<!-- ==================== SEZIONE 4: MODULO 03 ==================== -->
+<div class="page-break"></div>
+<h2><span class="sec-num">4</span>Passo 03 — Diagnosi Scientifica: le 7 Cause del Limite Visivo</h2>
+<p class="small">Cartella: <code>03_vision_limits_diagnostics/</code> • 7 esperimenti controllati (<code>exp01</code>…<code>exp07</code>) su 4 scene SDD di training e 3 scene mai viste.</p>
+
+<p>Davanti al muro dei video reali non ci siamo accontentati di dire "non funziona". Abbiamo isolato il problema come un detective, dimostrando <strong>esattamente perché</strong> il confronto euclideo diretto va in crisi sui pixel naturali — e trovando nell'ultimo esperimento una preziosa via d'uscita matematica.</p>
+
+<div class="cols-2">
+  <div class="mini-card">
+    <h4>Exp 1 — Più pixel non aiutano</h4>
+    Aumentare il ritaglio da <code>4×4</code> (48 numeri) fino a <code>64×64</code> (12.288 numeri) <em>appiattisce</em> le distanze: l'escursione relativa <code>(p90−p10)/p50</code> scende da 1,127 a 0,920 e l'accuratezza sulle 6 classi resta inchiodata al <strong>9,0–9,4%</strong> (peggio del caso puro 16,7%!).
+  </div>
+  <div class="mini-card">
+    <h4>Exp 2 — Fragilità a shift, luce e sfondo</h4>
+    In un laboratorio pulito Syn²Pre parte dal <strong>98,3%</strong>. Ma basta spostare l'oggetto di <strong>+6 pixel</strong> per crollare al <strong>21,7%</strong>! Cambiare l'asfalto con erba fa esplodere l'energia di <strong>2.289×</strong> (25%); con un'ombra scura di <strong>3.289×</strong> (16,7%)!
+  </div>
+</div>
+
+<div class="cols-2">
+  <figure style="margin:0;">
+    <img src="../03_vision_limits_diagnostics/figures/fig02_invariance_stress_test.png" alt="Stress test invarianza">
+    <figcaption><strong>Figura 9 — Stress test (Exp 2).</strong> Ogni piccola trasformazione che l'occhio umano ignora (+6 px, rotazione 90°, ombra, erba, tinta blu) fa crollare la decisione sui pixel grezzi e moltiplica l'energia di sorpresa di migliaia di volte.</figcaption>
+  </figure>
+  <figure style="margin:0;">
+    <img src="../03_vision_limits_diagnostics/figures/fig03_ablation_and_shortcuts.png" alt="Test occhi bendati">
+    <figcaption><strong>Figura 10 — Il "test degli occhi bendati" (Exp 3).</strong> Dando a Syn²Pre <em>solo</em> larghezza e altezza del box (<strong>zero pixel!</strong>), indovina il <strong>38,2%</strong>. Quando gli apriamo gli occhi aggiungendo i filtri RGB, <strong>scende al 24,0%</strong>!</figcaption>
+  </figure>
+</div>
+
+<div class="cols-2">
+  <div class="mini-card">
+    <h4>Exp 4 — Nuvole mescolate e confidenza bugiarda</h4>
+    Sui pixel grezzi la distanza media tra due pedoni (41,33) è praticamente identica a quella tra un pedone e l'asfalto (41,54): rapporto <strong>0,995 ≈ 1,0</strong>! Nessuna soglia può separarli. Inoltre la calibrazione è scarsa (<strong>ECE = 23%</strong>): quando dice "75% sicuro", ha ragione solo nel 38% dei casi.
+  </div>
+  <div class="mini-card">
+    <h4>Exp 6 — Perché 65× più dati peggiorano &amp; Modello Lineare</h4>
+    Lo "sfondo" (alberi, tetti, panchine, ombre) è troppo vario: con 45 video riempie ogni angolo dello spazio e spegne i veri oggetti (Recall su <code>nexus</code>: 16,6% → 3,4%). Un banale <strong>modello lineare</strong> sugli stessi filtri fa <strong>41,3%</strong> (vs 24,0%) ed è <strong>&gt;10.000× più veloce</strong>!
+  </div>
+</div>
+
+<figure>
+  <img src="../03_vision_limits_diagnostics/figures/fig05_error_anatomy_tide.png" alt="Anatomia errori TIDE">
+  <figcaption><strong>Figura 11 — Anatomia degli errori sui video reali (Exp 5).</strong> A sinistra: senza movimento (<code>single_frame</code>), il <strong>94,8%</strong> delle predizioni è puro sfondo; con il movimento, metà degli errori su <code>little/video0</code> è dovuta alle <strong>code d'ombra</strong> che spostano il riquadro. A destra: il Recall sugli <strong>oggetti fermi è 0,0% ovunque</strong> (su 1.052 occorrenze in <code>quad/video2</code> e 201 in <code>nexus/video5</code>).</figcaption>
+</figure>
+
+<h3>La svolta dell'Exp 7: l'idea presa dall'audio (spazio armonico 2D)</h3>
+<p>Nel riconoscimento vocale nessuno confronta l'onda sonora grezza microsecondo per microsecondo: la si trasforma nello <strong>spettro di frequenze</strong> (Fourier / spettrogramma), che resta uguale anche se la parola arriva un attimo prima o dopo. Ci siamo chiesti: <em>se facciamo lo stesso sulle immagini 2D (zero reti neurali), Syn²Pre inizia a vedere?</em></p>
+
+<figure>
+  <svg viewBox="0 0 880 124" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+    <defs>
+      <marker id="a4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E"/>
+      </marker>
+    </defs>
+    <!-- Audio row -->
+    <rect x="14" y="12" width="160" height="44" rx="6" fill="#F1F5F9" stroke="#64748B"/>
+    <text x="94" y="29" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0F2544">Audio: nota ritardata</text>
+    <path d="M 32 45 Q 42 32 52 45 T 72 45 T 92 45 M 112 45 Q 122 32 132 45 T 152 45" fill="none" stroke="#DC2626" stroke-width="1.6"/>
+    <line x1="176" y1="34" x2="210" y2="34" stroke="#0F766E" stroke-width="1.8" marker-end="url(#a4)"/>
+    <rect x="215" y="12" width="180" height="44" rx="6" fill="#ECFDF5" stroke="#0F766E"/>
+    <text x="305" y="29" text-anchor="middle" font-size="8.2" font-weight="700" fill="#064E3B">Spettro di Fourier 1D</text>
+    <rect x="255" y="36" width="10" height="14" fill="#0F766E"/>
+    <rect x="280" y="33" width="10" height="17" fill="#0F766E"/>
+    <rect x="305" y="40" width="10" height="10" fill="#0F766E"/>
+    <rect x="330" y="37" width="10" height="13" fill="#0F766E"/>
+    <text x="365" y="46" font-size="7.3" font-weight="700" fill="#065F46">Uguale!</text>
+
+    <!-- Image row -->
+    <rect x="14" y="68" width="160" height="44" rx="6" fill="#FEF2F2" stroke="#DC2626"/>
+    <text x="94" y="84" text-anchor="middle" font-size="8.2" font-weight="700" fill="#7F1D1D">Immagine: pedone +6 px</text>
+    <rect x="32" y="90" width="24" height="17" fill="#FFFFFF" stroke="#94A3B8"/>
+    <circle cx="40" cy="98" r="4" fill="#1E293B"/>
+    <text x="71" y="102" font-size="8" font-weight="700" fill="#DC2626">vs</text>
+    <rect x="92" y="90" width="24" height="17" fill="#FFFFFF" stroke="#94A3B8"/>
+    <circle cx="109" cy="98" r="4" fill="#1E293B"/>
+    <text x="145" y="102" font-size="7.3" fill="#991B1B">21,7%!</text>
+
+    <line x1="176" y1="90" x2="210" y2="90" stroke="#0F766E" stroke-width="1.8" marker-end="url(#a4)"/>
+    <rect x="215" y="68" width="180" height="44" rx="6" fill="#ECFDF5" stroke="#0F766E"/>
+    <text x="305" y="84" text-anchor="middle" font-size="8.2" font-weight="700" fill="#064E3B">Fourier–Mellin / Wavelet 2D</text>
+    <circle cx="275" cy="98" r="9" fill="none" stroke="#0F766E" stroke-width="1.4"/>
+    <circle cx="275" cy="98" r="5" fill="#0F766E" opacity="0.5"/>
+    <circle cx="322" cy="98" r="9" fill="none" stroke="#0F766E" stroke-width="1.4"/>
+    <circle cx="322" cy="98" r="5" fill="#0F766E" opacity="0.5"/>
+    <text x="364" y="102" font-size="7.4" font-weight="700" fill="#065F46">100%!</text>
+
+    <!-- Takeaway box right -->
+    <rect x="424" y="12" width="442" height="100" rx="7" fill="#F0F9FF" stroke="#0284C7" stroke-width="1.4"/>
+    <text x="440" y="33" font-size="9" font-weight="800" fill="#0C4A6E">Cosa cambia sui ritagli REALI SDD (ZERO taglia del box!):</text>
+    <text x="440" y="51" font-size="8.2" fill="#1E293B">• <tspan font-weight="700">Pixel grezzi 16×16:</tspan> tenuta perturbazioni <tspan fill="#B91C1C" font-weight="700">37,4%</tspan> • 6 classi <tspan fill="#B91C1C" font-weight="700">11,9%</tspan></text>
+    <text x="440" y="67" font-size="8.2" fill="#1E293B">• <tspan font-weight="700">Fourier–Mellin 2D (non sup.):</tspan> tenuta <tspan fill="#0F766E" font-weight="700">92,8%</tspan> • 6 classi <tspan fill="#0F766E" font-weight="700">39,2%</tspan> (AUROC 81,6%)</text>
+    <text x="440" y="83" font-size="8.2" fill="#1E293B">• <tspan font-weight="700">Wavelet Scattering + Fisher:</tspan> tenuta <tspan fill="#0F766E" font-weight="700">90,7%</tspan> • 6 classi <tspan fill="#0F766E" font-weight="700">44,0%</tspan> (batte il 38,8% del box!)</text>
+    <text x="440" y="100" font-size="7.6" fill="#475569">Wavelet Scattering puro (senza Fisher) tocca <tspan font-weight="700">86,2% AUROC</tspan> (+17,3 punti sui pixel!)</text>
+  </svg>
+  <figcaption><strong>Figura 12 — L'analogia audio → immagine (Exp 7).</strong> Spostare i ritagli nello spazio delle frequenze 2D elimina per costruzione l'effetto di piccole traslazioni e rotazioni, quasi quadruplicando l'accuratezza sulle 6 classi senza usare nessuna rete neurale.</figcaption>
+</figure>
+
+<figure>
+  <img src="../03_vision_limits_diagnostics/figures/fig07_spectral_harmonic_spaces.png" alt="Spazi spettrali e armonici 2D">
+  <figcaption><strong>Figura 13 — Confronto completo degli spazi armonici nell'Exp 7.</strong> La sola trasformata JPEG (DCT-2D) crolla a 1,9% sulle 6 classi; <em>Fourier–Mellin 2D</em> (39,2%) e <em>Wavelet Scattering + Fisher</em> (44,0%) battono finalmente la scorciatoia "solo taglia box" (38,8%).</figcaption>
+</figure>
+
+<!-- ==================== SEZIONE 5: MODULI 04, 05, 06 ==================== -->
+<div class="page-break"></div>
+<h2><span class="sec-num">5</span>Passi 04–06 — Unire Mondi, Tagliare Ombre e Convoluzione Nativa</h2>
+<p class="small">Cartelle: <code>04_image_plus_fisher_experiment/</code>, <code>05_bbox_accuracy_experiments/</code>, <code>06_conv_bbox_refinement/</code></p>
+
+<p>Una volta capito il potere delle trasformate spettrali, prima del grande test video del Passo 07 abbiamo costruito tre tasselli fondamentali, sempre in <strong>100% puro Syn²Pre</strong>:</p>
+
+<div class="cols-3">
+  <div class="mini-card">
+    <h4>Passo 04 — Immagine + Fisher</h4>
+    Abbiamo provato per la prima volta a mettere insieme <strong>pixel RGB (768)</strong> e <strong>onde+Fisher (6)</strong> sugli stessi 439 testimoni. Incollandoli così com'erano: <strong>11,5%</strong> (crollo, perché i pixel pesavano il 98,15% dell'energia!). Normalizzandoli su <strong>Doppia Sfera L2</strong>: <strong>44,7%</strong> e <strong>85,0% AUROC</strong> (+3,4 pp su solo Fisher), tenendo il <strong>90,6%</strong> nello stress test!
+  </div>
+  <div class="mini-card">
+    <h4>Passo 05 — Riparare i Box &amp; Multi-Scala</h4>
+    Separare la <em>correzione geometrica</em> del box dalla classificazione ha pagato enormemente: <strong>24 indizi di bordo/ombra</strong> portano le code d'ombra da <code>0,536 → 0,705</code> IoU (errore centro <strong>−53%</strong>, da 13,9 a 6,5 px!). Inoltre, ritagli <strong>concentrici 16/32/64</strong> (<code>1,05× / 1,45× / 2,0×</code>) alzano la classificazione dal <strong>44,6% al 55,4%</strong> (+10,8 pp)!
+  </div>
+  <div class="mini-card">
+    <h4>Passo 06 — Convoluzione Nativa</h4>
+    Il vecchio metodo Exp 05 tagliava le ombre benissimo ma <em>rovinava i box puliti</em> (<code>0,609 → 0,566</code>). Abbiamo costruito piccoli filtri <code>BipolarOS</code> condivisi che scorrono sulle finestre (convoluzione nativa!) e un <strong>arbitro delle ombre (<em>Shadow-Gate</em>)</strong>. Risultato: <strong>IoU 0,647</strong>, <strong>90% dei box ≥ 0,50</strong> e box puliti preservati (<code>0,602</code>)!
+  </div>
+</div>
+
+<figure>
+  <svg viewBox="0 0 880 176" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+    <defs>
+      <marker id="a5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#4338CA"/>
+      </marker>
+    </defs>
+    <!-- Input box -->
+    <rect x="10" y="60" width="112" height="58" rx="6" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>
+    <text x="66" y="79" text-anchor="middle" font-size="8.4" font-weight="800" fill="#7F1D1D">Box Grezzo</text>
+    <text x="66" y="93" text-anchor="middle" font-size="7.4" fill="#334155">con possibile</text>
+    <text x="66" y="105" text-anchor="middle" font-size="7.4" fill="#991B1B">coda d'ombra</text>
+
+    <!-- 4 parallel looks -->
+    <line x1="122" y1="89" x2="152" y2="27" stroke="#4338CA" stroke-width="1.2" marker-end="url(#a5)"/>
+    <line x1="122" y1="89" x2="152" y2="68" stroke="#4338CA" stroke-width="1.2" marker-end="url(#a5)"/>
+    <line x1="122" y1="89" x2="152" y2="109" stroke="#4338CA" stroke-width="1.2" marker-end="url(#a5)"/>
+    <line x1="122" y1="89" x2="152" y2="150" stroke="#4338CA" stroke-width="1.2" marker-end="url(#a5)"/>
+
+    <rect x="156" y="10" width="176" height="34" rx="5" fill="#F8FAFC" stroke="#475569"/>
+    <text x="166" y="25" font-size="8" font-weight="700" fill="#0F2544">1. Cue24 (Bordi e Ombra)</text>
+    <text x="166" y="37" font-size="7.1" fill="#475569">Luminosità e asimmetria interno/esterno</text>
+
+    <rect x="156" y="51" width="176" height="34" rx="5" fill="#F0F9FF" stroke="#0284C7"/>
+    <text x="166" y="66" font-size="8" font-weight="700" fill="#0C4A6E">2. Conv-Sep (2D → 1D)</text>
+    <text x="166" y="78" font-size="7.1" fill="#334155">Sobel/DoG 2D + profili bordi X/Y</text>
+
+    <rect x="156" y="92" width="176" height="34" rx="5" fill="#EEF2FF" stroke="#4338CA"/>
+    <text x="166" y="107" font-size="8" font-weight="700" fill="#312E81">3. Conv-Heatmap (7×7)</text>
+    <text x="166" y="119" font-size="7.1" fill="#334155">49 celle: sfondo / ombra / oggetto</text>
+
+    <rect x="156" y="133" width="176" height="34" rx="5" fill="#ECFDF5" stroke="#0F766E"/>
+    <text x="166" y="148" font-size="8" font-weight="700" fill="#064E3B">4. Conv-Side (4 lati condivisi)</text>
+    <text x="166" y="160" font-size="7.1" fill="#334155">1 solo filtro su L, R, Alto, Basso (4× dati!)</text>
+
+    <!-- Arrows to specialists -->
+    <line x1="332" y1="27" x2="380" y2="33" stroke="#4338CA" stroke-width="1.2" marker-end="url(#a5)"/>
+    <line x1="332" y1="27" x2="380" y2="73" stroke="#4338CA" stroke-width="1.1"/>
+    <line x1="332" y1="68" x2="380" y2="73" stroke="#4338CA" stroke-width="1.2" marker-end="url(#a5)"/>
+    <line x1="332" y1="109" x2="380" y2="73" stroke="#4338CA" stroke-width="1.1"/>
+    <line x1="332" y1="109" x2="380" y2="113" stroke="#4338CA" stroke-width="1.1"/>
+    <line x1="332" y1="150" x2="380" y2="150" stroke="#4338CA" stroke-width="1.2" marker-end="url(#a5)"/>
+
+    <!-- 3 specialists + referee -->
+    <rect x="384" y="16" width="166" height="32" rx="5" fill="#FFFBEB" stroke="#D97706"/>
+    <text x="467" y="30" text-anchor="middle" font-size="7.9" font-weight="700" fill="#78350F">Specialista Ombre (Cue24)</text>
+    <text x="467" y="41" text-anchor="middle" font-size="7" fill="#92400E">Taglia le code scure</text>
+
+    <rect x="384" y="56" width="166" height="32" rx="5" fill="#EEF2FF" stroke="#4338CA"/>
+    <text x="467" y="70" text-anchor="middle" font-size="7.9" font-weight="700" fill="#312E81">Specialista Completo (3-Sfere)</text>
+    <text x="467" y="81" text-anchor="middle" font-size="7" fill="#4338CA">Massimi box IoU ≥ 0,70 (37,4%)</text>
+
+    <rect x="384" y="96" width="166" height="32" rx="5" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>
+    <text x="467" y="110" text-anchor="middle" font-size="7.9" font-weight="800" fill="#991B1B">Arbitro Shadow-Gate</text>
+    <text x="467" y="121" text-anchor="middle" font-size="7" fill="#7F1D1D">Stima: c'è un'ombra (0–100%)?</text>
+
+    <rect x="384" y="136" width="166" height="32" rx="5" fill="#ECFDF5" stroke="#0F766E"/>
+    <text x="467" y="150" text-anchor="middle" font-size="7.9" font-weight="700" fill="#064E3B">Specialista 4 Lati (Conv-Side)</text>
+    <text x="467" y="161" text-anchor="middle" font-size="7" fill="#065F46">Non rovina i box puliti!</text>
+
+    <!-- Converge to gate + consensus -->
+    <line x1="550" y1="32" x2="594" y2="85" stroke="#4338CA" stroke-width="1.2"/>
+    <line x1="550" y1="72" x2="594" y2="85" stroke="#4338CA" stroke-width="1.2"/>
+    <line x1="550" y1="112" x2="594" y2="89" stroke="#DC2626" stroke-width="1.5" marker-end="url(#a5)"/>
+    <line x1="550" y1="152" x2="594" y2="93" stroke="#4338CA" stroke-width="1.2"/>
+
+    <rect x="598" y="47" width="150" height="82" rx="6" fill="#0F2544"/>
+    <text x="673" y="67" text-anchor="middle" font-size="8.4" font-weight="800" fill="#FCD34D">Shadow-Gate +</text>
+    <text x="673" y="79" text-anchor="middle" font-size="8.4" font-weight="800" fill="#FCD34D">Consenso</text>
+    <text x="673" y="96" text-anchor="middle" font-size="7.2" fill="#E2E8F0">Ombra alta → taglia</text>
+    <text x="673" y="108" text-anchor="middle" font-size="7.2" fill="#E2E8F0">Ombra bassa → preserva</text>
+    <text x="673" y="121" text-anchor="middle" font-size="7.2" fill="#99F6E4">smorzato a 0,88</text>
+
+    <line x1="748" y1="88" x2="770" y2="88" stroke="#0F766E" stroke-width="2" marker-end="url(#a5)"/>
+
+    <rect x="774" y="54" width="98" height="68" rx="6" fill="#ECFDF5" stroke="#0F766E" stroke-width="1.8"/>
+    <text x="823" y="73" text-anchor="middle" font-size="8.3" font-weight="800" fill="#064E3B">Box Pulito</text>
+    <text x="823" y="88" text-anchor="middle" font-size="8.6" font-weight="800" fill="#0F766E">IoU 0,647</text>
+    <text x="823" y="101" text-anchor="middle" font-size="7.1" fill="#1E293B">90% ≥ 0,50</text>
+    <text x="823" y="112" text-anchor="middle" font-size="7.1" fill="#1E293B">Centro: 9,5 px</text>
+  </svg>
+  <figcaption><strong>Figura 14 — L'officina della Convoluzione Nativa Syn²Pre (Passo 06).</strong> Su 179 box reali perturbati in scene mai viste (85 con coda d'ombra, 94 con shift+scala), il sistema porta <strong>il 100% delle 85 ombre</strong> sopra IoU 0,50 (con il solo gate) e mantiene il valore dei box puliti.</figcaption>
+</figure>
+
+<div class="cols-2">
+  <table style="margin:0;">
+    <thead>
+      <tr><th>Metodo Raffinamento Box (n=179)</th><th class="num">IoU</th><th class="num">≥0,50</th><th class="num">Ombre</th><th class="num">Puliti</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Proposta grezza</td><td class="num">0,574</td><td class="num">77,6%</td><td class="num">0,536</td><td class="num"><strong>0,609</strong></td></tr>
+      <tr><td>Vecchio Exp 05 (solo Cue24)</td><td class="num">0,632</td><td class="num">82,7%</td><td class="num">0,705</td><td class="num">0,566 ✗</td></tr>
+      <tr><td>Conv-Side (4 lati condivisi)</td><td class="num">0,602</td><td class="num">86,6%</td><td class="num">0,601</td><td class="num">0,603 ✓</td></tr>
+      <tr class="row-good"><td>Shadow-Gate <code>BipolarOS</code></td><td class="num">0,646</td><td class="num"><strong>90,5%</strong></td><td class="num">0,695</td><td class="num">0,602 ✓</td></tr>
+      <tr class="row-gold"><td>Shadow-Gate + Consenso</td><td class="num"><strong>0,647</strong></td><td class="num">89,9%</td><td class="num"><strong>0,698</strong></td><td class="num">0,602 ✓</td></tr>
+      <tr><td>Variante 24-video (verifica)</td><td class="num">0,640</td><td class="num">88,3%</td><td class="num">0,669</td><td class="num"><strong>0,613</strong></td></tr>
+    </tbody>
+  </table>
+  <figure style="margin:0;">
+    <img src="../06_conv_bbox_refinement/figures/fig_conv_bbox_comparison.png" alt="Confronto raffinamento convoluzionale box">
+    <figcaption><strong>Figura 15 — Confronto dei metodi di Passo 06.</strong> Nota anche il vicolo cieco onesto: usare direttamente la mappa 7×7 senza regressore scende a <code>0,495</code> IoU (troppa poca risoluzione). Un successivo check calibrando le soglie su 24 video ha alzato l'F1 di validazione da 0,442 a <strong>0,501</strong> (test mai visto: 0,188 → <strong>0,242</strong>).</figcaption>
+  </figure>
+</div>
+
+<!-- ==================== SEZIONE 6: FOCUS SPECIALE — MODULO 07 ==================== -->
+<div class="page-break"></div>
+<h2 class="focus-head" style="margin-top:0; padding:5.5pt 10pt;"><span class="sec-num">6 ★</span>FOCUS SPECIALE — Passo 07: Affiancare Immagine RGB e Filtri Spettrali</h2>
+<p class="small" style="margin-bottom:4pt;">Cartella: <code>07_rgb_plus_spectral_video_annotation/</code> • Motore: 100% nativo <code>BipolarOS</code> (zero reti neurali) • Test su <strong>863 ritagli reali</strong> (zero taglia box) + <strong>3 video SDD mai visti</strong> (<code>annotations.txt</code> 10 colonne).</p>
+
+<p style="margin-bottom:4pt;">Questo è l'esperimento più importante dell'ultima fase del progetto. La domanda era semplicissima: <strong>visto che i pixel RGB portano colore e texture locale, mentre i filtri spettrali portano la forma invariante a spostamenti e rotazioni, cosa succede se li affianchiamo uno di fianco all'altro dentro Syn²Pre?</strong> E ancora più concretamente: <em>quanti numeri (parametri) passiamo a Syn²Pre, cosa migliora davvero e quali limiti restano?</em></p>
+
+<h3 style="margin:6pt 0 2pt 0;">6.1 La ricetta passo passo: che cosa mettiamo fianco a fianco?</h3>
+<p style="margin-bottom:3pt;">Per ogni riquadro candidato estratto da un fotogramma video, costruiamo fino a <strong>cinque blocchi di numeri</strong> diversi e li affianchiamo dentro il vettore di input <code>minus</code> inviato a <code>BipolarOS</code>:</p>
+
+<figure>
+  <svg viewBox="0 0 880 148" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+    <text x="440" y="16" text-anchor="middle" font-size="10.2" font-weight="800" fill="#0F2544">Anatomia del Vettore Congiunto in Input a Syn²Pre (d_minus fino a 948 / 1.023 coordinate)</text>
+
+    <!-- Block 1: RGB -->
+    <rect x="14" y="28" width="232" height="72" rx="6" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.6"/>
+    <text x="130" y="45" text-anchor="middle" font-size="8.9" font-weight="800" fill="#991B1B">1. Immagine RGB (Pixel)</text>
+    <text x="130" y="59" text-anchor="middle" font-size="7.8" fill="#450A0A"><tspan font-weight="700">768</tspan> numeri (16×16×3)</text>
+    <text x="130" y="71" text-anchor="middle" font-size="7.4" fill="#7F1D1D">oppure <tspan font-weight="700">192</tspan> (versione compatta 8×8×3)</text>
+    <text x="130" y="87" text-anchor="middle" font-size="7.1" fill="#475569">Porta: colore, contrasto, texture</text>
+
+    <text x="255" y="68" text-anchor="middle" font-size="14" font-weight="800" fill="#475569">+</text>
+
+    <!-- Block 2: FM -->
+    <rect x="264" y="28" width="150" height="72" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.6"/>
+    <text x="339" y="45" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1E40AF">2. Fourier–Mellin 2D</text>
+    <text x="339" y="59" text-anchor="middle" font-size="7.8" fill="#1E3A8A"><tspan font-weight="700">93</tspan> numeri</text>
+    <text x="339" y="71" text-anchor="middle" font-size="7.1" fill="#1E40AF">3 can. × (1 DC + 6 ott. × 5 arm.)</text>
+    <text x="339" y="87" text-anchor="middle" font-size="7.1" fill="#475569">Immune a shift e rotazione</text>
+
+    <text x="423" y="68" text-anchor="middle" font-size="14" font-weight="800" fill="#475569">+</text>
+
+    <!-- Block 3: WS -->
+    <rect x="432" y="28" width="150" height="72" rx="6" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.6"/>
+    <text x="507" y="45" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0C4A6E">3. Wavelet Scattering</text>
+    <text x="507" y="59" text-anchor="middle" font-size="7.8" fill="#075985"><tspan font-weight="700">81</tspan> numeri</text>
+    <text x="507" y="71" text-anchor="middle" font-size="7.1" fill="#0369A1">Morlet (J=3, L=6, ord. 0–1–2)</text>
+    <text x="507" y="87" text-anchor="middle" font-size="7.1" fill="#475569">Distingue spigoli e curve</text>
+
+    <text x="591" y="68" text-anchor="middle" font-size="14" font-weight="800" fill="#475569">+</text>
+
+    <!-- Block 4: Zernike (opt) -->
+    <rect x="600" y="28" width="128" height="72" rx="6" fill="#F3E8FF" stroke="#7E22CE" stroke-width="1.3" stroke-dasharray="4 2"/>
+    <text x="664" y="45" text-anchor="middle" font-size="8.3" font-weight="800" fill="#6B21A8">4. Zernike (opz.)</text>
+    <text x="664" y="59" text-anchor="middle" font-size="7.8" fill="#581C87"><tspan font-weight="700">75</tspan> numeri</text>
+    <text x="664" y="71" text-anchor="middle" font-size="7.0" fill="#7E22CE">3 can. × 25 modi ort.</text>
+    <text x="664" y="87" text-anchor="middle" font-size="7.0" fill="#475569">Forme circolari/simmetria</text>
+
+    <text x="737" y="68" text-anchor="middle" font-size="14" font-weight="800" fill="#475569">+</text>
+
+    <!-- Block 5: Fisher -->
+    <rect x="746" y="28" width="120" height="72" rx="6" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.6"/>
+    <text x="806" y="45" text-anchor="middle" font-size="8.5" font-weight="800" fill="#166534">5. Fisher (LDA)</text>
+    <text x="806" y="59" text-anchor="middle" font-size="7.8" fill="#14532D"><tspan font-weight="700">6</tspan> numeri</text>
+    <text x="806" y="71" text-anchor="middle" font-size="7.0" fill="#15803D">Comprime FM+WS (174→6)</text>
+    <text x="806" y="87" text-anchor="middle" font-size="7.0" fill="#475569">Assi più separanti</text>
+
+    <!-- Normalization strip -->
+    <rect x="14" y="109" width="852" height="29" rx="5" fill="#0F2544"/>
+    <text x="440" y="127" text-anchor="middle" font-size="8.5" font-weight="700" fill="#FCD34D">PASSAGGIO DECISIVO: ogni blocco va normalizzato sulla PROPRIA Sfera Unitaria L2 (‖blocco‖₂ = 1) e poi pesato!</text>
+  </svg>
+  <figcaption><strong>Figura 16 — Composizione esatta del vettore affiancato RGB + filtri spettrali.</strong> La versione <em>Quad-Sfera RGB16</em> usa i blocchi 1+2+3+5 = <strong>948</strong> coordinate; la <em>Compatta RGB8</em> scende a <strong>372</strong> coordinate (−61% parametri, 2,6× più veloce); la <em>Penta</em> aggiunge Zernike arrivando a <strong>1.023</strong>.</figcaption>
+</figure>
+
+<h3>6.2 Quanti parametri vede Syn²Pre? (Input per query vs Modello memorizzato)</h3>
+<p>In Syn²Pre occorre distinguere due numeri: <strong><code>d_minus</code></strong> (quante coordinate diamo in input ad ogni singola domanda) e i <strong>Parametri Totali</strong> salvati (la tabella dei <code>439</code> testimoni <code>N × (d_minus + 7 + 1)</code> + media/deviazione <em>z-score</em> + eventuale matrice lineare di Fisher <code>174 × 6 = 1.044</code> numeri).</p>
+
+<table>
+  <thead>
+    <tr><th>Configurazione (439 testimoni, zero taglia box)</th><th class="num"><code>d_minus</code></th><th class="num">Tabella <code>BipolarOS</code></th><th class="num">Param. Totali</th><th class="num">AUROC</th><th class="num">6 Classi</th><th class="num">Macro-F1</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>1. Solo RGB 16×16×3</td><td class="num">768</td><td class="num">340.664</td><td class="num">342.200</td><td class="num">71,4%</td><td class="num">37,6%</td><td class="num">26,8%</td></tr>
+    <tr><td>2. Solo RGB 8×8×3</td><td class="num">192</td><td class="num">87.800</td><td class="num">88.184</td><td class="num">71,7%</td><td class="num">35,9%</td><td class="num">26,2%</td></tr>
+    <tr><td>3. Solo Fourier–Mellin 2D</td><td class="num">93</td><td class="num">44.339</td><td class="num">44.525</td><td class="num">80,2%</td><td class="num">36,7%</td><td class="num">26,7%</td></tr>
+    <tr><td>4. Solo Wavelet Scattering 2D</td><td class="num">81</td><td class="num">39.071</td><td class="num">39.233</td><td class="num">79,1%</td><td class="num">37,2%</td><td class="num">29,7%</td></tr>
+    <tr><td>5. Solo Momenti Zernike 2D</td><td class="num">75</td><td class="num">36.437</td><td class="num">36.587</td><td class="num">78,7%</td><td class="num">35,5%</td><td class="num">28,0%</td></tr>
+    <tr><td>6. Solo Fisher (FM + Wavelet)</td><td class="num"><strong>6</strong></td><td class="num">6.146</td><td class="num"><strong>7.538</strong></td><td class="num">78,8%</td><td class="num">40,5%</td><td class="num">31,4%</td></tr>
+    <tr class="row-bad"><td>7. RGB16 + Fisher <em>(Concat Grezza ✗)</em></td><td class="num">774</td><td class="num">343.298</td><td class="num">346.226</td><td class="num">69,6%</td><td class="num"><strong>11,5%</strong></td><td class="num"><strong>10,6%</strong></td></tr>
+    <tr class="row-bad"><td>8. RGB16 + FM + WS <em>(Concat Grezza ✗)</em></td><td class="num">942</td><td class="num">417.050</td><td class="num">418.934</td><td class="num">83,9%</td><td class="num"><strong>14,6%</strong></td><td class="num"><strong>15,3%</strong></td></tr>
+    <tr><td>9. RGB16 + Fisher <em>(Doppia Sfera 1:1)</em></td><td class="num">774</td><td class="num">343.298</td><td class="num">346.226</td><td class="num">83,8%</td><td class="num">43,4%</td><td class="num">33,4%</td></tr>
+    <tr class="row-good"><td><strong>10. RGB16 + FM + WS + Fisher <em>(Quad-Sfera)</em></strong></td><td class="num"><strong>948</strong></td><td class="num">419.684</td><td class="num">422.612</td><td class="num"><strong>85,5%</strong></td><td class="num"><strong>45,9%</strong></td><td class="num"><strong>35,7%</strong></td></tr>
+    <tr class="row-good"><td><strong>11. RGB8 + FM + WS + Fisher <em>(Compatta)</em></strong></td><td class="num"><strong>372</strong></td><td class="num">166.820</td><td class="num"><strong>168.596</strong></td><td class="num"><strong>85,7%</strong></td><td class="num"><strong>45,5%</strong></td><td class="num"><strong>35,5%</strong></td></tr>
+    <tr class="row-gold"><td><strong>12. Penta (+ Zernike)</strong></td><td class="num"><strong>1.023</strong></td><td class="num">452.609</td><td class="num">455.687</td><td class="num"><strong>86,4%</strong></td><td class="num"><strong>46,1%</strong></td><td class="num"><strong>36,5%</strong></td></tr>
+  </tbody>
+</table>
+
+<h3>6.3 L'esempio decisivo: perché "incollare e basta" distrugge tutto!</h3>
+<div class="box box-example">
+  <span class="box-title">Analogia del coro e dei solisti — La Trappola della Dominanza Energetica</span>
+  Immagina un concerto in cui vogliamo ascoltare sia un <strong>coro di 768 persone che urlano</strong> (i pixel RGB) sia <strong>6 solisti raffinati che cantano piano</strong> (i 6 assi di Fisher). Se metti tutti davanti allo stesso microfono senza regolare i volumi (<em>Concatenazione Grezza</em>), sentirai solo le urla del coro: <strong>il 98,56% della voce totale arriva dall'RGB</strong> (energia <code>163,48</code>) e appena l'<strong>1,44%</strong> da Fisher (energia <code>1,25</code>)! Risultato: le 6 classi crollano all'<strong>11,5%</strong> sui ritagli e al <strong>5,6%</strong> sui video reali!<br>
+  <strong>La soluzione (Sfere Unitarie L2):</strong> diamo a ciascun gruppo il <em>proprio</em> microfono regolato allo stesso volume massimo (lunghezza vettore = 1). Improvvisamente RGB e filtri spettrali collaborano e l'accuratezza balza a <strong>45,9%</strong> — e fino al <strong>48,2%</strong> dando il volume migliore (<strong>35% RGB + 65% Spettrali</strong>)!
+</div>
+
+<figure style="margin:5pt 0 6pt 0; padding:4pt 6pt;">
+  <svg viewBox="0 0 880 184" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+    <text x="440" y="16" text-anchor="middle" font-size="10.1" font-weight="800" fill="#0F2544">Quota di Energia dentro la Distanza di Syn²Pre (Rosso = RGB, Blu/Verde = Filtri Spettrali) → Esito 6 Classi</text>
+
+    <!-- Row 1: Raw 774 -->
+    <text x="205" y="45" text-anchor="end" font-size="8.2" font-weight="700" fill="#7F1D1D">RGB16 + Fisher (Concat Grezza)</text>
+    <rect x="215" y="31" width="513" height="20" rx="3" fill="#DC2626"/>
+    <text x="470" y="45" text-anchor="middle" font-size="8" font-weight="800" fill="#FFF">98,56% Energia RGB (163,48)</text>
+    <rect x="728" y="31" width="8" height="20" rx="2" fill="#0284C7"/>
+    <text x="746" y="45" font-size="8.3" font-weight="800" fill="#B91C1C">→ 11,5% ✗</text>
+
+    <!-- Row 2: Raw 942 -->
+    <text x="205" y="75" text-anchor="end" font-size="8.2" font-weight="700" fill="#7F1D1D">RGB16 + FM + WS (Concat Grezza)</text>
+    <rect x="215" y="61" width="367" height="20" rx="3" fill="#EF4444"/>
+    <text x="398" y="75" text-anchor="middle" font-size="8" font-weight="800" fill="#FFF">70,56% RGB (190,72)</text>
+    <rect x="582" y="61" width="154" height="20" rx="3" fill="#3B82F6"/>
+    <text x="659" y="75" text-anchor="middle" font-size="7.6" font-weight="700" fill="#FFF">29,4% FM+WS</text>
+    <text x="746" y="75" font-size="8.3" font-weight="800" fill="#B91C1C">→ 14,6% ✗</text>
+
+    <!-- Row 3: Dual Sphere -->
+    <text x="205" y="105" text-anchor="end" font-size="8.2" font-weight="700" fill="#0F2544">RGB16 + Fisher (Doppia Sfera)</text>
+    <rect x="215" y="91" width="335" height="20" rx="3" fill="#F97316"/>
+    <text x="382" y="105" text-anchor="middle" font-size="7.8" font-weight="700" fill="#FFF">64,4% RGB (0,27)</text>
+    <rect x="550" y="91" width="186" height="20" rx="3" fill="#0F766E"/>
+    <text x="643" y="105" text-anchor="middle" font-size="7.8" font-weight="700" fill="#FFF">35,6% Fisher (0,12)</text>
+    <text x="746" y="105" font-size="8.3" font-weight="800" fill="#0F766E">→ 43,4% ✓</text>
+
+    <!-- Row 4: Quad Sphere -->
+    <text x="205" y="135" text-anchor="end" font-size="8.2" font-weight="700" fill="#0F2544">RGB16 + FM + WS + Fis (Quad-Sfera)</text>
+    <rect x="215" y="121" width="201" height="20" rx="3" fill="#F59E0B"/>
+    <text x="315" y="135" text-anchor="middle" font-size="7.8" font-weight="700" fill="#FFF">38,7% RGB</text>
+    <rect x="416" y="121" width="320" height="20" rx="3" fill="#0D9488"/>
+    <text x="576" y="135" text-anchor="middle" font-size="7.8" font-weight="700" fill="#FFF">61,3% Spettrale (FM 29% + WS 12% + Fis 20%)</text>
+    <text x="746" y="135" font-size="8.3" font-weight="800" fill="#0F766E">→ 45,9% ✓</text>
+
+    <!-- Row 5: Optimal 35/65 -->
+    <text x="205" y="165" text-anchor="end" font-size="8.2" font-weight="800" fill="#064E3B">Ottimo Sweep (35% RGB / 65% Spec.)</text>
+    <rect x="215" y="151" width="182" height="20" rx="3" fill="#D97706"/>
+    <text x="306" y="165" text-anchor="middle" font-size="7.8" font-weight="800" fill="#FFF">35% RGB</text>
+    <rect x="397" y="151" width="339" height="20" rx="3" fill="#047857"/>
+    <text x="566" y="165" text-anchor="middle" font-size="7.8" font-weight="800" fill="#FFF">65% Spettrale (FM 16,25% + WS 16,25% + Fisher 32,5%)</text>
+    <text x="746" y="165" font-size="8.6" font-weight="800" fill="#047857">→ 48,2% ★</text>
+  </svg>
+  <figcaption><strong>Figura 17 — La prova visiva della dominanza energetica.</strong> Bastano due righe di matematica (normalizzazione <code>L2</code> di ogni blocco) per passare dal collasso totale (<code>11,5%</code>) al miglior risultato su ritagli reali (<code>48,2%</code>, <strong>+10,6 punti</strong> su solo RGB e <strong>+7,5 punti</strong> su solo spettrale!).</figcaption>
+</figure>
+
+<!-- ==================== SEZIONE 6.4 ==================== -->
+<h3 style="margin:8pt 0 2pt 0;">6.4 Risultati sui ritagli reali SDD: sweep dei pesi e robustezza al colore</h3>
+<p>Le due figure originali dell'esperimento mostrano in modo cristallino sia l'effetto del numero di parametri sia la curva del bilanciamento energetico tra RGB e filtri spettrali:</p>
+
+<figure>
+  <img src="../07_rgb_plus_spectral_video_annotation/figures/fig01_params_and_crop_accuracy.png" alt="Parametri e accuratezza su ritagli reali SDD">
+  <figcaption><strong>Figura 18 — Benchmark controllato su 863 ritagli SDD mai visti (zero taglia del box).</strong> A sinistra: le barre verdi (<em>Multi-Sfera</em>) battono sia ogni singolo blocco da solo sia la concatenazione grezza (barre rosse crollate a 11–15%). Al centro: la variante compatta <strong>#11 (372 coord.)</strong> ottiene quasi la stessa accuratezza di <strong>#10 (948)</strong> e <strong>#12 (1.023)</strong> con meno della metà dei parametri!</figcaption>
+</figure>
+
+<figure>
+  <img src="../07_rgb_plus_spectral_video_annotation/figures/fig02_rgb_weight_sweep_and_color_robustness.png" alt="Sweep peso RGB e robustezza cromatica">
+  <figcaption><strong>Figura 19 — Quanto peso dare all'RGB? E cosa succede cambiando luce e colori?</strong> A sinistra: la curva sale chiaramente dando al blocco RGB il <strong>25–35%</strong> dell'energia e il restante <strong>65–75%</strong> ai filtri spettrali (picco <strong>48,2%</strong>). A destra: sotto <code>hue_shift_120</code> la <em>Quad-Sfera</em> tocca il <strong>49,7%</strong> (contro 12,3% della concat grezza), mentre sotto <code>cool_tint</code> emerge un limite reale: l'accuratezza della <em>Quad-Sfera</em> cala a <strong>33,6%</strong>.</figcaption>
+</figure>
+
+<div class="box box-info" style="padding:5.5pt 8.5pt; margin:5pt 0; font-size:8.1pt; line-height:1.35;">
+  <span class="box-title">Dettaglio sottile da non perdere sul test <code>cool_tint</code> (tinta bluastra)</span>
+  A prima vista nel grafico a destra sembra che <em>Solo RGB16</em> batta la <em>Quad-Sfera</em> su <code>cool_tint</code> (43,6% vs 33,6%). Ma guardando il dato completo in <code>experiment_results.json</code> si scopre l'inganno: sotto tinta bluastra, l'<strong>AUROC oggetto/sfondo di Solo RGB16 crolla dal 71,4% al 43,3%</strong> (peggio di lanciare una moneta!) e il suo Macro-F1 scende al 23,1% perché si appiattisce sulla classe più frequente. La <strong>Quad-Sfera</strong> mantiene invece un'<strong>AUROC del 79,9%</strong> e un Macro-F1 superiore (<strong>27,5%</strong>)!
+</div>
+
+<h3>6.5 Risultati nella Video Annotation reale (<code>annotations.txt</code> 10 colonne)</h3>
+<p>Abbiamo poi portato questa stessa sfida nei <strong>3 video SDD mai visti</strong> (<code>little/video0</code>, <code>nexus/video5</code>, <code>quad/video2</code>, ciascuno per 35 frame a <code>stride=5</code>), facendo valutare a tutti e 7 i modelli <strong>le stesse identiche proposte</strong> di movimento (<code>SharpChangeProposalEngine</code>) e lo stesso identico tracker (addestramento su 4 scene, <code>904</code> campioni, <code>309</code> testimoni stratificati):</p>
+
+<table>
+  <thead>
+    <tr><th>Modello (media macro sui 3 video SDD)</th><th class="num"><code>d_minus</code></th><th class="num">F1</th><th class="num">Precision</th><th class="num">Recall</th><th class="num">Class Acc</th><th class="num">IoU</th><th class="num">ms/frame</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Solo RGB 16×16×3 (Sfera)</td><td class="num">768</td><td class="num">4,1%</td><td class="num">30,8%</td><td class="num">2,2%</td><td class="num">16,9%</td><td class="num"><strong>0,444</strong></td><td class="num">68,7</td></tr>
+    <tr><td>Solo FM + Wavelet (Doppia Sfera)</td><td class="num">174</td><td class="num">5,1%</td><td class="num">43,7%</td><td class="num">2,8%</td><td class="num">32,6%</td><td class="num">0,430</td><td class="num">11,8</td></tr>
+    <tr class="row-good"><td>Solo Fisher (FM+WS) (Sfera)</td><td class="num"><strong>6</strong></td><td class="num">4,4%</td><td class="num">38,3%</td><td class="num">2,4%</td><td class="num"><strong>47,5%</strong></td><td class="num">0,431</td><td class="num"><strong>8,2</strong></td></tr>
+    <tr class="row-bad"><td>RGB16+FM+WS+Fis <em>(Concat Grezza ✗)</em></td><td class="num">948</td><td class="num">5,7%</td><td class="num">30,7%</td><td class="num">3,3%</td><td class="num"><strong>5,6%</strong></td><td class="num">0,432</td><td class="num">77,3</td></tr>
+    <tr class="row-good"><td><strong>RGB16+FM+WS+Fis <em>(Quad-Sfera)</em></strong></td><td class="num">948</td><td class="num">4,2%</td><td class="num">45,3%</td><td class="num">2,3%</td><td class="num"><strong>38,4%</strong></td><td class="num">0,418</td><td class="num">77,2</td></tr>
+    <tr class="row-gold"><td><strong>RGB8+FM+WS+Fis <em>(Compatta)</em></strong></td><td class="num"><strong>372</strong></td><td class="num">4,3%</td><td class="num"><strong>46,4%</strong></td><td class="num">2,4%</td><td class="num">32,9%</td><td class="num">0,421</td><td class="num"><strong>30,2</strong></td></tr>
+    <tr class="row-bad"><td>RGB16+FM+WS+Fis+Aux <em>(Penta-Sfera)</em></td><td class="num">956</td><td class="num">2,2%</td><td class="num">25,2%</td><td class="num">1,3%</td><td class="num">32,8%</td><td class="num"><strong>0,268</strong></td><td class="num">80,0</td></tr>
+  </tbody>
+</table>
+
+<figure style="margin:4pt 0 5pt 0; padding:4pt 5pt;">
+  <img src="../07_rgb_plus_spectral_video_annotation/figures/fig03_video_annotation_benchmark.png" alt="Benchmark video annotation RGB più spettrali" style="max-height:145pt;">
+  <figcaption><strong>Figura 20 — Benchmark end-to-end sui 3 video mai visti.</strong> Il contrasto è nettissimo al centro: la concatenazione grezza (barra rossa) sbaglia quasi sempre la classe (<strong>5,6%</strong> media, <strong>0,0%</strong> su <code>quad/video2</code>!), mentre <em>Solo Fisher</em> (47,5%) e la <em>Quad-Sfera</em> (38,4%) la moltiplicano di 7–8×. L'F1 resta basso (4–6%) non per colpa dello spazio spettrale, ma per il Recall bassissimo del generatore di proposte.</figcaption>
+</figure>
+
+<div class="cols-3" style="margin:3pt 0;">
+  <div class="mini-card" style="padding:5pt 6.5pt; font-size:7.6pt; line-height:1.28;">
+    <h4>Esempio: <code>little/video0</code> (544 prop.)</h4>
+    <em>Solo Fisher</em> (<code>d=6</code>) guida la Class Accuracy (<strong>48,4%</strong>) in appena <code>11,5 ms/fr</code>. <em>Quad-Sfera</em> fa 26,5% (Prec. 17,3%), mentre la <em>Concat Grezza</em> si ferma all'<strong>11,4%</strong>.
+  </div>
+  <div class="mini-card" style="padding:5pt 6.5pt; font-size:7.6pt; line-height:1.28;">
+    <h4>Esempio: <code>nexus/video5</code> (699 prop.)</h4>
+    <em>RGB8 Compatta</em> (<code>d=372</code>) raggiunge il <strong>68,1% di Precision</strong> (<strong>MOTA +1,0%</strong>, 36,4 ms/fr), seguita da <em>Quad-Sfera</em> (67,8%). <em>Concat Grezza</em>: appena <strong>5,4%</strong> di classe!
+  </div>
+  <div class="mini-card" style="padding:5pt 6.5pt; font-size:7.6pt; line-height:1.28;">
+    <h4>Esempio: <code>quad/video2</code> (224 prop.)</h4>
+    Pedoni minuscoli (~30×27 px): <em>Quad-Sfera RGB16</em> tocca il <strong>71,4% di Class Accuracy</strong>! <em>RGB8 Compatta</em> fa <strong>54,0% Precision</strong>, 57,5% classe e <strong>13,2 ms/fr</strong>. <em>Concat Grezza</em>: <strong>0,0%</strong>!
+  </div>
+</div>
+
+<h3 style="margin:7pt 0 2pt 0;">6.6 Tutte le limitazioni riscontrate affiancando RGB e filtri spettrali</h3>
+<p style="margin-bottom:4pt; font-size:8.4pt;">Per trarre conclusioni davvero utili e oneste, elenchiamo tutti i <strong>7 limiti reali</strong> emersi dall'esperimento 07:</p>
+
+<div class="cols-2" style="gap:5pt 8pt; margin:3pt 0;">
+  <div class="limit-card" style="padding:4.5pt 6.5pt; font-size:7.6pt; line-height:1.28;"><strong>1. Trappola della dominanza energetica:</strong> senza normalizzazione <code>L2</code> separata per blocco, i 768 pixel RGB soffocano completamente i filtri spettrali (70,6%–98,6% dell'energia) facendo crollare la classificazione a <strong>5,6%</strong> sui video e <strong>11,5–14,6%</strong> sui ritagli.</div>
+  <div class="limit-card" style="padding:4.5pt 6.5pt; font-size:7.6pt; line-height:1.28;"><strong>2. F1 video ancora molto basso (4,2–5,7%):</strong> anche con Precision eccellente (46–68%), il Recall resta al <strong>2,3–2,8%</strong>. Il collo di bottiglia si è spostato fuori dallo spazio spettrale: generatore <code>SharpChange</code> senza chunk, soglia <code>0,50</code> troppo severa e train piccolo.</div>
+  <div class="limit-card" style="padding:4.5pt 6.5pt; font-size:7.6pt; line-height:1.28;"><strong>3. Sensibilità residua alle luci (<code>cool_tint</code>):</strong> i filtri spettrali riducono molto il danno rispetto a solo RGB (AUROC 79,9% vs 43,3%), ma la class accuracy della <em>Quad-Sfera</em> cala comunque da <strong>45,9% a 33,6%</strong> perché la componente RGB resta sensibile alla dominante cromatica.</div>
+  <div class="limit-card" style="padding:4.5pt 6.5pt; font-size:7.6pt; line-height:1.28;"><strong>4. Sfondo e ombre mescolati nello spettro:</strong> dentro un riquadro con ombra, rami o strisce pedonali, la trasformata matematica fissa <em>mescola</em> le frequenze dell'oggetto con quelle dello sfondo: non sa fare segmentazione figura/sfondo.</div>
+  <div class="limit-card" style="padding:4.5pt 6.5pt; font-size:7.6pt; line-height:1.28;"><strong>5. Compromesso velocità vs risoluzione:</strong> <em>RGB16</em> (948 coord.) costa <strong>77,2 ms/frame</strong>, <em>RGB8</em> (372 coord.) scende a <strong>30,2 ms/frame</strong> (2,6× più veloce) e <em>Fisher</em> (6 coord.) a <strong>8,2 ms/frame</strong>. Su video interi a chunk il tempo si moltiplica rapidamente.</div>
+  <div class="limit-card" style="padding:4.5pt 6.5pt; font-size:7.6pt; line-height:1.28;"><strong>6. Cues ausiliari controproducenti (<code>Penta + Aux</code>):</strong> aggiungere 8 feature di scala/moto ha <em>peggiorato</em> il modello sulle scene mai viste (<strong>IoU 0,418 → 0,268</strong>, <strong>F1 4,2% → 2,2%</strong>, e <strong>0,0%</strong> su <code>quad/video2</code>!) per shift di distribuzione tra telecamere.</div>
+</div>
+<div class="limit-card" style="margin-top:4pt; padding:4.5pt 6.5pt; font-size:7.6pt; line-height:1.28;"><strong>7. Forte sbilanciamento dei testimoni nel training video:</strong> con sole 4 scene di train (<code>309</code> testimoni), le classi rare avevano pochissimi esempi: <code>80</code> Pedoni, <code>80</code> Biker e <code>80</code> Sfondo, ma solo <strong>4 Skater, 4 Cart e 11 Bus</strong>! Un modello basato su esempi non può riconoscere bene ciò di cui ha visto solo 4 fotografie.</div>
+
+<h3 style="margin:6pt 0 2pt 0;">6.7 Regola pratica: quale combinazione scegliere?</h3>
+<table style="margin:3pt 0; font-size:7.5pt;">
+  <thead>
+    <tr><th>Scenario d'uso</th><th>Configurazione consigliata</th><th class="num"><code>d_minus</code></th><th class="num">Param. Totali</th><th>Perché sceglierla</th></tr>
+  </thead>
+  <tbody>
+    <tr class="row-gold"><td><strong>Massima qualità sui ritagli</strong></td><td>RGB16 + FM + WS + Zernike + Fisher (35/65)</td><td class="num">1.023</td><td class="num">455.687</td><td>AUROC 86,4%, 6 classi 46,1% (picco sweep 48,2%)</td></tr>
+    <tr class="row-good"><td><strong>Miglior equilibrio globale</strong></td><td><strong>RGB8 + FM + WS + Fisher (Compatta)</strong></td><td class="num"><strong>372</strong></td><td class="num"><strong>168.596</strong></td><td><strong>−61% param.</strong>, 2,6× più veloce, miglior Prec. video (46,4%)</td></tr>
+    <tr><td><strong>Tempo reale / Risorse minime</strong></td><td>Solo Fisher (FM + WS)</td><td class="num"><strong>6</strong></td><td class="num"><strong>7.538</strong></td><td><strong>8,2 ms/frame</strong>, miglior Class Acc match video (47,5%)</td></tr>
+  </tbody>
+</table>
+
+<!-- ==================== SEZIONE 7: MODULO 08 ==================== -->
+<div class="page-break"></div>
+<h2><span class="sec-num">7</span>Passo 08 — Trovare Oggetti dal Frame Intero (Zero Box Iniziali)</h2>
+<p class="small">Cartella: <code>08_full_frame_object_discovery/</code> • Vincoli estremi: <strong>zero bounding box</strong>, <strong>zero rilevatore di movimento</strong> (singolo frame statico), zero reti neurali.</p>
+
+<p>Restava un'ultima grande domanda: <em>e se togliessimo completamente anche il rilevatore di movimento e chiedessimo a Syn²Pre di guardare un fotogramma statico e scoprire da solo dove si trovano gli oggetti?</em> Un frame nativo SDD (<code>1400×1900×3</code>) contiene quasi <strong>8 milioni di numeri RGB</strong>: già solo 100 testimoni richiederebbero <strong>~6,4 GB di RAM</strong> (~800 milioni di parametri)! Abbiamo quindi confrontato due strategie realistiche:</p>
+
+<figure>
+  <svg viewBox="0 0 880 128" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+    <!-- Approach A -->
+    <rect x="14" y="12" width="406" height="104" rx="7" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.6"/>
+    <text x="217" y="30" text-anchor="middle" font-size="9.2" font-weight="800" fill="#7F1D1D">Approccio A — Frame Intero → Griglia 16×16 (1 chiamata)</text>
+    <rect x="34" y="42" width="76" height="58" rx="3" fill="#CBD5E1" stroke="#475569"/>
+    <circle cx="52" cy="56" r="2.2" fill="#DC2626"/>
+    <text x="72" y="110" text-anchor="middle" font-size="6.8" fill="#475569">64×64×3 = 12.288</text>
+    <text x="128" y="75" text-anchor="middle" font-size="14" font-weight="800" fill="#DC2626">→</text>
+    <rect x="144" y="42" width="60" height="58" rx="3" fill="#FFFFFF" stroke="#475569"/>
+    <rect x="159" y="57" width="15" height="14" fill="#FCA5A5"/>
+    <rect x="174" y="71" width="15" height="14" fill="#FCA5A5"/>
+    <text x="174" y="110" text-anchor="middle" font-size="6.8" fill="#475569">Griglia 16×16</text>
+    <text x="220" y="56" font-size="7.9" fill="#1E293B">• Stessa camera: <tspan font-weight="800" fill="#0F766E">82–84%</tspan></text>
+    <text x="220" y="72" font-size="7.9" fill="#1E293B">• Scena nuova: <tspan font-weight="800" fill="#B91C1C">48–58%</tspan> ✗</text>
+    <text x="220" y="88" font-size="7.5" fill="#7F1D1D">Un pedone pesa &lt; 0,03% dell'energia!</text>
+    <text x="220" y="102" font-size="7.3" fill="#475569">Memorizza la camera, non gli oggetti.</text>
+
+    <!-- Approach B -->
+    <rect x="444" y="12" width="422" height="104" rx="7" fill="#ECFDF5" stroke="#0F766E" stroke-width="1.8"/>
+    <text x="655" y="30" text-anchor="middle" font-size="9.2" font-weight="800" fill="#064E3B">Approccio B — Finestra Scorrevole Densa (32×32, passo 24 px)</text>
+    <rect x="462" y="42" width="84" height="58" rx="3" fill="#CBD5E1" stroke="#475569"/>
+    <rect x="470" y="48" width="22" height="20" fill="rgba(15,118,110,0.28)" stroke="#0F766E" stroke-width="1.4"/>
+    <rect x="486" y="48" width="22" height="20" fill="rgba(15,118,110,0.18)" stroke="#0F766E" stroke-width="1" stroke-dasharray="2 1"/>
+    <rect x="502" y="48" width="22" height="20" fill="rgba(15,118,110,0.18)" stroke="#0F766E" stroke-width="1" stroke-dasharray="2 1"/>
+    <text x="504" y="110" text-anchor="middle" font-size="6.8" fill="#475569">12.555 finestre su 15 frame</text>
+    <text x="562" y="75" text-anchor="middle" font-size="14" font-weight="800" fill="#0F766E">→</text>
+    <rect x="578" y="42" width="272" height="62" rx="4" fill="#FFFFFF" stroke="#0F766E"/>
+    <text x="588" y="57" font-size="7.9" fill="#1E293B"><tspan font-weight="700">B6: RGB8+FM+WS+Fisher (35/65, d=372):</tspan></text>
+    <text x="588" y="72" font-size="7.9" fill="#0F766E">• AUROC: <tspan font-weight="700">79,2%</tspan> • Class Acc: <tspan font-weight="700">64,5%</tspan> (vs 22,7% raw!)</text>
+    <text x="588" y="86" font-size="7.7" fill="#334155">• 435 ms/frame • Solo <tspan font-weight="700">85.500</tspan> parametri (0,3 MB!)</text>
+    <text x="588" y="99" font-size="7.3" fill="#475569">B7 (RGB16, d=948): 67,7% classe, ma 8,2× più lento (3,6 s).</text>
+  </svg>
+  <figcaption><strong>Figura 21 — Approccio A vs Approccio B (Passo 08).</strong> Schiacciare l'intero frame in un solo vettore fa memorizzare lo sfondo della telecamera (48–58% fuori scena). Far scorrere il miglior modello RGB+spettrale del Passo 07 su piccole finestre (<code>32×32 px</code>) trova gli oggetti davvero anche su telecamere nuove!</figcaption>
+</figure>
+
+<figure>
+  <img src="../08_full_frame_object_discovery/figures/fig02_visual_discovery_maps.png" alt="Mappe visive di scoperta oggetti dal frame intero">
+  <figcaption><strong>Figura 22 — Vedere per credere: mappe di scoperta su 3 scene mai viste (zero movimento!).</strong> In <code>nexus/video5</code> (riga centrale), l'Approccio B (destra) illumina nitidamente le <strong>auto parcheggiate</strong> e diversi pedoni! In <code>quad/video2</code> trova gruppi sul piazzale con asfalto pulito. In <code>little/video0</code> (riga alta) trova i pedoni ma segnala anche <strong>falsi positivi su palme, strisce pedonali e la scritta <code>SLOW</code></strong>: esattamente il rumore statico che un leggero filtro temporale può ripulire.</figcaption>
+</figure>
+
+<!-- ==================== SEZIONE 8: CONCLUSIONI ==================== -->
+<div class="page-break"></div>
+<h2><span class="sec-num">8</span>Conclusioni Finali e Architettura Consigliata</h2>
+
+<p>Guardando insieme tutti gli 8 moduli di <code>syn2pre_sdd_project</code>, il quadro è finalmente completo, coerente e dimostrato con dati reali. Il progetto non conclude "Syn²Pre non funziona sui video", ma traccia con precisione millimetrica <strong>il confine tra ciò in cui eccelle e ciò che non è il suo mestiere</strong>:</p>
+
+<table>
+  <thead>
+    <tr><th>Ambito</th><th>Dove Syn²Pre <strong>ECCELLE</strong> ★</th><th>Dove Syn²Pre <strong>FATICA</strong> ✗</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Tipo di dati</strong></td><td>Grandezze compatte e allineate: posizioni ruotate, velocità, dimensioni, spettri normalizzati <code>L2</code> (<code>d ≈ 6–372</code>).</td><td>Pixel RGB grezzi ad alta dimensione (<code>768–12.288</code> fino a <code>8M</code>) dominati da sfondo, luci e ombre.</td></tr>
+    <tr><td><strong>Invarianza</strong></td><td>Nativa sui dati mancanti (<code>None</code> zero-shot) e sulle manovre ruotate; buona su shift/rotazione con <em>Fourier–Mellin</em> e <em>Wavelet</em>.</td><td>Assente sui pixel: +6 px fa crollare la classe da 98% a 22%; erba e ombre moltiplicano l'energia di 2.000–3.000×.</td></tr>
+    <tr><td><strong>Risultati SDD</strong></td><td>Occlusioni OOD (+8,2 pp), forecast multimodale Pedoni (<strong>9,50 px</strong>), correzione cinematica (<strong>44,6% → 83,7%</strong>), contraddizioni esatte, box ombre (<strong>0,574 → 0,647 IoU</strong>).</td><td>Annotazione video grezza da zero (F1 15–39%, 0% oggetti fermi); scaling a 45 video che satura e peggiora (26% → 12%).</td></tr>
+    <tr><td><strong>Velocità</strong></td><td><strong>4,8 ms/query</strong> sulle traiettorie (16k testimoni); <strong>8,2 ms/frame</strong> con Fisher 6D.</td><td><strong>0,4–12 s/frame</strong> su scansioni dense/chunk; &gt;10.000× più lento di un modello lineare sui filtri.</td></tr>
+  </tbody>
+</table>
+
+<h3>La proposta di arrivo: un'architettura ibrida a 2 stadi</h3>
+<figure>
+  <svg viewBox="0 0 880 122" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+    <defs>
+      <marker id="a6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F2544"/>
+      </marker>
+    </defs>
+    <!-- Input -->
+    <rect x="12" y="28" width="122" height="66" rx="6" fill="#F1F5F9" stroke="#475569" stroke-width="1.4"/>
+    <text x="73" y="54" text-anchor="middle" font-size="8.6" font-weight="800" fill="#0F2544">Video Grezzo</text>
+    <text x="73" y="69" text-anchor="middle" font-size="7.5" fill="#475569">1400×1900 px</text>
+    <text x="73" y="81" text-anchor="middle" font-size="7.2" fill="#64748B">luci, ombre, palme</text>
+
+    <line x1="134" y1="61" x2="162" y2="61" stroke="#0F2544" stroke-width="2" marker-end="url(#a6)"/>
+
+    <!-- Stage 1 -->
+    <rect x="166" y="14" width="286" height="94" rx="7" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.8"/>
+    <text x="309" y="33" text-anchor="middle" font-size="9" font-weight="800" fill="#1E3A8A">STADIO 1 — Front-end Percettivo</text>
+    <text x="182" y="51" font-size="7.7" fill="#1E293B"><tspan font-weight="700">Opzione A (Ibrida moderna):</tspan> detector visivo leggero /</text>
+    <text x="182" y="62" font-size="7.5" fill="#334155">embedding pre-addestrati → separa figura, sfondo e ombre.</text>
+    <text x="182" y="79" font-size="7.7" fill="#1E293B"><tspan font-weight="700">Opzione B (Pura Syn²Pre):</tspan> sliding-window <tspan font-family="Consolas, monospace" font-size="7.2">B6 (d=372)</tspan></text>
+    <text x="182" y="90" font-size="7.5" fill="#334155">+ coerenza temporale + <tspan font-family="Consolas, monospace" font-size="7.2">Shadow-Gate</tspan> (Passo 06).</text>
+    <text x="309" y="102" text-anchor="middle" font-size="7.1" font-weight="700" fill="#1E40AF">Output: riquadri puliti &amp; tracce stabili</text>
+
+    <line x1="452" y1="61" x2="480" y2="61" stroke="#0F2544" stroke-width="2" marker-end="url(#a6)"/>
+
+    <!-- Stage 2 -->
+    <rect x="484" y="14" width="268" height="94" rx="7" fill="#ECFDF5" stroke="#0F766E" stroke-width="2"/>
+    <text x="618" y="33" text-anchor="middle" font-size="9" font-weight="800" fill="#064E3B">STADIO 2 — Motore Relazionale Syn²Pre</text>
+    <text x="500" y="52" font-size="7.8" fill="#1E293B">✓ <tspan font-weight="700">Occlusioni zero-shot</tspan> con <tspan font-family="Consolas, monospace" font-size="7.2">None</tspan></text>
+    <text x="500" y="66" font-size="7.8" fill="#1E293B">✓ <tspan font-weight="700">Correzione cinematica</tspan> (44,6% → 83,7%!)</text>
+    <text x="500" y="80" font-size="7.8" fill="#1E293B">✓ <tspan font-weight="700">Forecast multimodale</tspan> (Top-20 interpretabile)</text>
+    <text x="500" y="94" font-size="7.8" fill="#1E293B">✓ <tspan font-weight="700">Contraddizioni formali</tspan> (<tspan font-family="Consolas, monospace" font-size="7.2">hard=True</tspan>)</text>
+
+    <line x1="752" y1="61" x2="774" y2="61" stroke="#0F2544" stroke-width="2" marker-end="url(#a6)"/>
+
+    <!-- Result -->
+    <rect x="778" y="28" width="90" height="66" rx="6" fill="#0F2544"/>
+    <text x="823" y="51" text-anchor="middle" font-size="8.2" font-weight="800" fill="#FCD34D">Video</text>
+    <text x="823" y="63" text-anchor="middle" font-size="8.2" font-weight="800" fill="#FCD34D">Affidabile</text>
+    <text x="823" y="79" text-anchor="middle" font-size="7" fill="#CBD5E1">oggetti fermi</text>
+    <text x="823" y="89" text-anchor="middle" font-size="7" fill="#CBD5E1">+ mobili</text>
+  </svg>
+  <figcaption><strong>Figura 23 — Architettura ibrida consigliata.</strong> Ogni tecnologia fa esattamente ciò per cui è nata: lo Stadio 1 vede e separa oggetti/sfondo; lo Stadio 2 (Syn²Pre) ragiona in modo trasparente, robusto alle occlusioni e verificabile.</figcaption>
+</figure>
+
+<div class="box box-teal">
+  <span class="box-title">I 4 prossimi passi consigliati (in ordine di priorità)</span>
+  <ol>
+    <li><strong>Aggiungere un filtro temporale leggero allo Sliding-Window <code>B6</code> (Passo 08):</strong> elimina falsi positivi statici come le palme, le strisce pedonali e la scritta <code>SLOW</code> mantenendo la capacità di vedere auto parcheggiate e pedoni fermi.</li>
+    <li><strong>Estendere il training e riequilibrare le classi rare:</strong> passare da 4 a 12+ video anche nel ramo <code>RGB8+FM+WS+Fisher</code>, colmando i soli 4 <em>Skater</em> e 4 <em>Cart</em> visti nel Passo 07, e calibrare le soglie <code>obj_thresh</code>/<code>t_eff</code> su validazione.</li>
+    <li><strong>Testare un front-end percettivo leggero (opzione ibrida):</strong> collegare embedding visivi compatti (al posto dei pixel) o un detector veloce direttamente a <code>01_trajectory_reasoning</code> per unire alta detection e ragionamento <em>zero-shot</em>.</li>
+    <li><strong>Potenziare il lato cinematico:</strong> aggiungere <em>boundary-anchored infilling</em> (per raggiungere le spline sui buchi interni) e informazioni di contesto/mappa o interazioni tra più agenti vicini.</li>
+  </ol>
+</div>
+
+<!-- ==================== APPENDICE A: GLOSSARIO ==================== -->
+<div class="page-break"></div>
+<h2 style="margin-top:0;"><span class="sec-num">A</span>Appendice — Glossario di Tecniche e Termini Non Comuni</h2>
+<p class="small" style="margin-bottom:3pt;">Piccola guida alfabetica rapida ai concetti tecnici incontrati nell'articolo, spiegati senza formule complicate e con un esempio concreto del progetto.</p>
+
+<div class="glossary-grid">
+  <div class="gloss-item"><div class="gloss-term">Ablation Study (Studio di ablazione)</div>Togliere o cambiare <em>un solo pezzo alla volta</em> di un sistema per misurare quanto contribuisce davvero. <span class="gloss-ex">Es.: togliere i pixel e lasciare solo la taglia del box nell'Exp 3.</span></div>
+  <div class="gloss-item"><div class="gloss-term">ADE / FDE e minADE₂₀</div>Errore medio in pixel lungo tutta la traiettoria prevista (<strong>ADE</strong>) o solo all'ultimo punto (<strong>FDE</strong>). <strong>minADE₂₀</strong> prende la migliore tra 20 ipotesi generate. <span class="gloss-ex">Es.: pedoni Syn²Pre Top-20 = 9,50 px.</span></div>
+  <div class="gloss-item"><div class="gloss-term">AUROC</div>Punteggio da 50% (lancio di moneta) a 100% (perfetto) che misura quanto bene un modello separa due gruppi (es. Oggetto vs Sfondo) indipendentemente dalla soglia scelta.</div>
+  <div class="gloss-item"><div class="gloss-term">BipolarOS</div>Il motore nativo di Syn²Pre basato su tabelle di esempi (<code>Instruction</code>) con lato osservativo (<code>minus</code>) e semantico (<code>plus</code>). Non usa reti neurali né retropropagazione.</div>
+  <div class="gloss-item"><div class="gloss-term">Bounding Box (BBox)</div>Il rettangolo disegnato attorno a un oggetto in un fotogramma video, definito da posizione e dimensione <code>(x1, y1, x2, y2)</code>.</div>
+  <div class="gloss-item"><div class="gloss-term">Canonical Struct</div>Pre-elaborazione dell'immagine che mantiene i contorni e il contrasto locale scartando la tinta e la luminosità assoluta. <span class="gloss-ex">Es.: salva il crop sotto luce bluastra (26% → 76% F1).</span></div>
+  <div class="gloss-item"><div class="gloss-term">Chunking (Scansione a tasselli)</div>Tagliare un fotogramma grande (es. 1983×1088) in rettangoli più piccoli (<code>128×128</code> o <code>256×256</code>) per non perdere oggetti minuscoli come i pedoni in <code>quad/video2</code>.</div>
+  <div class="gloss-item"><div class="gloss-term">Convoluzione Nativa</div>Invece di memorizzare un'intera immagine gigante, far scorrere un <em>piccolo filtro condiviso</em> <code>BipolarOS</code> su tante finestrelle locali o sui 4 lati del rettangolo (Passo 06).</div>
+  <div class="gloss-item"><div class="gloss-term">Data Leakage (Fuga di dati)</div>Errore metodologico in cui informazioni del test finiscono per sbaglio nel training, falsando i risultati. Evitato qui usando video e campus <em>disgiunti</em>.</div>
+  <div class="gloss-item"><div class="gloss-term">Dominanza Energetica</div>Difetto che nasce quando si affiancano blocchi con scale diverse: un blocco grande (768 pixel RGB) copre quasi tutta la distanza (98,6%) annullando uno piccolo (6 assi di Fisher).</div>
+  <div class="gloss-item"><div class="gloss-term">ECE (Expected Calibration Error)</div>Misura quanto è "onesta" la sicurezza dichiarata da un modello. <span class="gloss-ex">Es.: ECE = 23% vuol dire che quando dice "75% sicuro", in realtà azzecca il 38%.</span></div>
+  <div class="gloss-item"><div class="gloss-term">Energia (E) / Sorpresa OOD</div>Somma degli scarti quadratici tra la query e un testimone. Bassa = caso familiare; altissima = caso anomalo o mai visto (<em>Out-of-Distribution</em>).</div>
+  <div class="gloss-item"><div class="gloss-term">F1-Score e Macro-F1</div>Media armonica tra Precision e Recall (alta solo se entrambe sono buone). <strong>Macro-F1</strong> pesa tutte le classi allo stesso modo, anche quelle rare come <em>Bus</em> o <em>Cart</em>.</div>
+  <div class="gloss-item"><div class="gloss-term">Fourier–Mellin 2D</div>Trasformata matematica che converte un'immagine in anelli e armoniche circolari: il risultato non cambia se l'oggetto si sposta o ruota (92,8% di tenuta nell'Exp 7!).</div>
+  <div class="gloss-item"><div class="gloss-term">Ground Truth (GT) / Oracolo</div>Le annotazioni vere di riferimento, fatte o verificate da esseri umani nei file <code>annotations.txt</code> dello Stanford Drone Dataset.</div>
+  <div class="gloss-item"><div class="gloss-term">hard=True e Contraddizione</div>Modalità rigida di Syn²Pre che scarta tutti i testimoni incompatibili con un vincolo. Se non ne resta nessuno, restituisce <code>status = 'contradiction'</code>.</div>
+  <div class="gloss-item"><div class="gloss-term">Infilling</div>Riempire automaticamente un "buco" temporale in mezzo a una traiettoria (es. una persona che scompare dietro un albero e riappare più avanti).</div>
+  <div class="gloss-item"><div class="gloss-term">IoU (Intersection over Union)</div>Misura da 0 a 1 di quanto due rettangoli si sovrappongono (area in comune divisa per area totale). Di solito <code>IoU ≥ 0,50</code> si considera un buon aggancio.</div>
+  <div class="gloss-item"><div class="gloss-term">LF3 (Plasticità residua)</div>Meccanismo di Syn²Pre che aggiorna/raffina gradualmente la memoria dei testimoni. Testato nel Passo 02: non risolve da solo i limiti sui pixel naturali.</div>
+  <div class="gloss-item"><div class="gloss-term">Mascheramento None / Zero-Shot</div>Indicare un dato mancante con <code>None</code> così Syn²Pre lo salta durante il calcolo della distanza. <em>Zero-shot</em> significa che funziona anche senza aver mai visto quel tipo di buco in training.</div>
+  <div class="gloss-item"><div class="gloss-term">Momenti di Zernike</div>Numeri estratti proiettando l'immagine su speciali "cerchi matematici" ortogonali, utili per descrivere la simmetria e la forma tonda/allungata di un oggetto.</div>
+  <div class="gloss-item"><div class="gloss-term">MOTA (Multi-Object Tracking Acc.)</div>Punteggio globale di tracking che somma falsi positivi, oggetti persi e scambi di identità. Può diventare <em>negativo</em> se ci sono più falsi allarmi che oggetti veri!</div>
+  <div class="gloss-item"><div class="gloss-term">NMS (Non-Maximum Suppression)</div>Pulizia finale che, quando il detector disegna 3 rettangoli sovrapposti sulla stessa persona, tiene solo quello più convincente (qui scelto da <code>Core.choose</code>).</div>
+  <div class="gloss-item"><div class="gloss-term">Normalizzazione L2 (Sfera Unitaria)</div>Scalare un vettore di numeri in modo che la sua lunghezza totale sia esattamente <strong>1</strong>. È il segreto che impedisce ai pixel RGB di schiacciare i filtri spettrali.</div>
+  <div class="gloss-item"><div class="gloss-term">Precision e Recall</div><strong>Precision:</strong> tra i riquadri che il sistema ha disegnato, quanti erano davvero oggetti? <strong>Recall:</strong> tra tutti gli oggetti veri nel video, quanti ne ha trovati?</div>
+  <div class="gloss-item"><div class="gloss-term">Proiezione di Fisher (LDA)</div>Formula classica di algebra lineare (1936) che comprime tanti numeri (qui 174 descrittori spettrali) in pochissimi assi (<code>6</code>) scelti per separare al meglio le 7 classi.</div>
+  <div class="gloss-item"><div class="gloss-term">Shadow-Gate / Coda d'ombra</div>L'ombra scura sul terreno si muove con il pedone e allunga il rettangolo. Lo <em>Shadow-Gate</em> è l'arbitro <code>BipolarOS</code> che decide se c'è un'ombra da tagliare o un box pulito da lasciare stare.</div>
+  <div class="gloss-item"><div class="gloss-term">SharpChange (3 frame)</div>Segnale che confronta un fotogramma con quello subito prima e subito dopo per isolare movimenti nitidi, riducendo tremolii della telecamera e scie lunghe.</div>
+  <div class="gloss-item"><div class="gloss-term">Shortcut Learning (Scorciatoia)</div>Quando un modello indovina usando un indizio facile invece di capire il problema. <span class="gloss-ex">Es.: distinguere auto da pedoni guardando solo la grandezza del box (Exp 3).</span></div>
+  <div class="gloss-item"><div class="gloss-term">Sliding-Window (Finestra scorrevole)</div>Far passare una piccola cornice (es. <code>32×32 px</code>) a passi regolari sopra tutto il fotogramma, valutando ogni zona senza alcun rilevatore esterno (Passo 08).</div>
+  <div class="gloss-item"><div class="gloss-term">Temperatura (T e T_eff)</div>Parametro che controlla quanto i pesi di somiglianza si concentrano sul testimone più vicino (<code>T</code> bassa) o su molti esempi (<code>T</code> alta). <code>T_eff</code> la scala se ci sono dati <code>None</code>.</div>
+  <div class="gloss-item"><div class="gloss-term">Wavelet Scattering 2D (Morlet)</div>Tecnica di Mallat (2012) basata su "ondine" orientate a più scale, simile a uno spettrogramma 2D: distingue spigoli e curve senza subire piccoli spostamenti.</div>
+  <div class="gloss-item"><div class="gloss-term">Witness (Testimone)</div>Un singolo esempio reale completo memorizzato dentro Syn²Pre, con parte osservativa (<code>minus</code>) ed etichetta/significato (<code>plus</code>).</div>
+  <div class="gloss-item"><div class="gloss-term">Z-score</div>Standardizzazione statistica: si sottrae la media e si divide per la deviazione standard (calcolate <em>solo sul training</em>) per centrare ogni variabile attorno a zero.</div>
+</div>
+
+</body>
+</html>

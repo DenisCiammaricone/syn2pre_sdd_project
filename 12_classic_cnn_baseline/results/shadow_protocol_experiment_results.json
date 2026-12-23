@@ -1,0 +1,91 @@
+{
+  "device": "cuda",
+  "dt_frames": 6,
+  "shadow_protocol": "Retinex_sigma25_str0.75",
+  "results": [
+    {
+      "name": "Syn2Pre_4L_Sigmoid_TD_Shadow",
+      "shadow_removal": true,
+      "params": 66373,
+      "ms_gpu": 9.63,
+      "train_s": 110.2,
+      "n_hard_neg": 231,
+      "pre_ohem_best": {
+        "th": 0.68,
+        "global_auroc": 0.9486,
+        "tp": 45,
+        "fp": 42,
+        "fn": 58,
+        "precision": 0.5172,
+        "recall": 0.4369,
+        "f1": 0.4737,
+        "mean_iou": 0.4431
+      },
+      "ohem_th60": {
+        "th": 0.6,
+        "global_auroc": 0.9419,
+        "tp": 49,
+        "fp": 49,
+        "fn": 54,
+        "precision": 0.5,
+        "recall": 0.4757,
+        "f1": 0.4876,
+        "mean_iou": 0.4598
+      },
+      "ohem_best": {
+        "th": 0.68,
+        "global_auroc": 0.9419,
+        "tp": 45,
+        "fp": 35,
+        "fn": 58,
+        "precision": 0.5625,
+        "recall": 0.4369,
+        "f1": 0.4918,
+        "mean_iou": 0.468
+      },
+      "checkpoint": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\syn2pre_sdd_project\\12_classic_cnn_baseline\\results\\syn2pre_T1_shadow.pt"
+    },
+    {
+      "name": "ClassicCNN_4L_ReLU_TD_Shadow",
+      "shadow_removal": true,
+      "params": 66373,
+      "ms_gpu": 8.47,
+      "train_s": 105.7,
+      "n_hard_neg": 201,
+      "pre_ohem_best": {
+        "th": 0.5,
+        "global_auroc": 0.9293,
+        "tp": 58,
+        "fp": 93,
+        "fn": 45,
+        "precision": 0.3841,
+        "recall": 0.5631,
+        "f1": 0.4567,
+        "mean_iou": 0.4589
+      },
+      "ohem_th60": {
+        "th": 0.6,
+        "global_auroc": 0.937,
+        "tp": 53,
+        "fp": 45,
+        "fn": 50,
+        "precision": 0.5408,
+        "recall": 0.5146,
+        "f1": 0.5274,
+        "mean_iou": 0.4563
+      },
+      "ohem_best": {
+        "th": 0.6,
+        "global_auroc": 0.937,
+        "tp": 53,
+        "fp": 45,
+        "fn": 50,
+        "precision": 0.5408,
+        "recall": 0.5146,
+        "f1": 0.5274,
+        "mean_iou": 0.4563
+      },
+      "checkpoint": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\syn2pre_sdd_project\\12_classic_cnn_baseline\\results\\cnn_relu_T1_shadow.pt"
+    }
+  ]
+}

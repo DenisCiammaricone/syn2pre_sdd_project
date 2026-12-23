@@ -1,0 +1,2179 @@
+{
+  "experiment": "10_backprop_kernel_learning",
+  "train_videos": [
+    "bookstore/video0",
+    "bookstore/video4",
+    "coupa/video3",
+    "deathCircle/video0",
+    "deathCircle/video2",
+    "gates/video0",
+    "gates/video8",
+    "hyang/video2",
+    "hyang/video7",
+    "hyang/video11",
+    "nexus/video1",
+    "nexus/video8"
+  ],
+  "val_videos": [
+    "bookstore/video3",
+    "coupa/video2",
+    "deathCircle/video3",
+    "gates/video1",
+    "hyang/video5",
+    "nexus/video7"
+  ],
+  "n_train_cls": 2132,
+  "n_val_cls": 753,
+  "n_train_bbox": 703,
+  "n_val_bbox": 260,
+  "grad_check_rel_err": {
+    "classifier": 3.233583191370116e-06,
+    "bbox_regressor": 2.2316890332212865e-08
+  },
+  "bipolar_os_equiv_max_err": {
+    "bp_4ch": 6.522560269672795e-16,
+    "bp_luma": 5.689893001203927e-16,
+    "bp_bbox": 1.3877787807814457e-16
+  },
+  "exp_a_classification": {
+    "Fixed_Analytic_Luma": {
+      "n_total": 753,
+      "n_pos": 333,
+      "n_neg": 420,
+      "obj_auroc": 0.8603,
+      "obj_precision": 0.7485,
+      "obj_recall": 0.7598,
+      "obj_f1": 0.7541,
+      "tp": 253,
+      "fp": 85,
+      "fn": 80,
+      "cls_acc": 0.6426,
+      "cls_macro_f1": 0.1304,
+      "per_class": {
+        "Pedestrian": {
+          "n": 215,
+          "recall": 0.9953,
+          "precision": 0.6446,
+          "f1": 0.7824
+        },
+        "Biker": {
+          "n": 109,
+          "recall": 0.0,
+          "precision": 0.0,
+          "f1": 0.0
+        },
+        "Skater": {
+          "n": 4,
+          "recall": 0.0,
+          "precision": 0.0,
+          "f1": 0.0
+        },
+        "Cart": {
+          "n": 2,
+          "recall": 0.0,
+          "precision": 0.0,
+          "f1": 0.0
+        },
+        "Car": {
+          "n": 2,
+          "recall": 0.0,
+          "precision": 0.0,
+          "f1": 0.0
+        },
+        "Bus": {
+          "n": 1,
+          "recall": 0.0,
+          "precision": 0.0,
+          "f1": 0.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          214,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          109,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "Backprop_Luma": {
+      "n_total": 753,
+      "n_pos": 333,
+      "n_neg": 420,
+      "obj_auroc": 0.9105,
+      "obj_precision": 0.7723,
+      "obj_recall": 0.8859,
+      "obj_f1": 0.8252,
+      "tp": 295,
+      "fp": 87,
+      "fn": 38,
+      "cls_acc": 0.6336,
+      "cls_macro_f1": 0.1988,
+      "per_class": {
+        "Pedestrian": {
+          "n": 215,
+          "recall": 0.9721,
+          "precision": 0.6451,
+          "f1": 0.7755
+        },
+        "Biker": {
+          "n": 109,
+          "recall": 0.0092,
+          "precision": 0.1667,
+          "f1": 0.0174
+        },
+        "Skater": {
+          "n": 4,
+          "recall": 0.0,
+          "precision": 0.0,
+          "f1": 0.0
+        },
+        "Cart": {
+          "n": 2,
+          "recall": 0.0,
+          "precision": 0.0,
+          "f1": 0.0
+        },
+        "Car": {
+          "n": 2,
+          "recall": 0.5,
+          "precision": 0.3333,
+          "f1": 0.4
+        },
+        "Bus": {
+          "n": 1,
+          "recall": 0.0,
+          "precision": 0.0,
+          "f1": 0.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          209,
+          5,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          107,
+          1,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          4,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "Backprop_4Ch": {
+      "n_total": 753,
+      "n_pos": 333,
+      "n_neg": 420,
+      "obj_auroc": 0.9238,
+      "obj_precision": 0.7906,
+      "obj_recall": 0.8619,
+      "obj_f1": 0.8247,
+      "tp": 287,
+      "fp": 76,
+      "fn": 46,
+      "cls_acc": 0.6276,
+      "cls_macro_f1": 0.1661,
+      "per_class": {
+        "Pedestrian": {
+          "n": 215,
+          "recall": 0.9674,
+          "precision": 0.646,
+          "f1": 0.7747
+        },
+        "Biker": {
+          "n": 109,
+          "recall": 0.0,
+          "precision": 0.0,
+          "f1": 0.0
+        },
+        "Skater": {
+          "n": 4,
+          "recall": 0.0,
+          "precision": 0.0,
+          "f1": 0.0
+        },
+        "Cart": {
+          "n": 2,
+          "recall": 0.0,
+          "precision": 0.0,
+          "f1": 0.0
+        },
+        "Car": {
+          "n": 2,
+          "recall": 0.5,
+          "precision": 0.1429,
+          "f1": 0.2222
+        },
+        "Bus": {
+          "n": 1,
+          "recall": 0.0,
+          "precision": 0.0,
+          "f1": 0.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          208,
+          4,
+          0,
+          0,
+          3,
+          0
+        ],
+        [
+          106,
+          0,
+          0,
+          0,
+          3,
+          0
+        ],
+        [
+          4,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "BipolarOS_Backprop_4Ch": {
+      "n_total": 753,
+      "n_pos": 333,
+      "n_neg": 420,
+      "obj_auroc": 0.885,
+      "obj_precision": 0.6448,
+      "obj_recall": 0.9429,
+      "obj_f1": 0.7659,
+      "tp": 314,
+      "fp": 173,
+      "fn": 19,
+      "cls_acc": 0.3874,
+      "cls_macro_f1": 0.1798,
+      "per_class": {
+        "Pedestrian": {
+          "n": 215,
+          "recall": 0.414,
+          "precision": 0.7177,
+          "f1": 0.5251
+        },
+        "Biker": {
+          "n": 109,
+          "recall": 0.3486,
+          "precision": 0.3762,
+          "f1": 0.3619
+        },
+        "Skater": {
+          "n": 4,
+          "recall": 0.0,
+          "precision": 0.0,
+          "f1": 0.0
+        },
+        "Cart": {
+          "n": 2,
+          "recall": 0.0,
+          "precision": 0.0,
+          "f1": 0.0
+        },
+        "Car": {
+          "n": 2,
+          "recall": 0.5,
+          "precision": 0.0256,
+          "f1": 0.0488
+        },
+        "Bus": {
+          "n": 1,
+          "recall": 1.0,
+          "precision": 0.0769,
+          "f1": 0.1429
+        }
+      },
+      "confusion_matrix": [
+        [
+          89,
+          61,
+          21,
+          17,
+          21,
+          6
+        ],
+        [
+          31,
+          38,
+          12,
+          5,
+          17,
+          6
+        ],
+        [
+          2,
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      ]
+    }
+  },
+  "exp_a_per_scene_val": {
+    "bookstore": {
+      "Backprop_4Ch": {
+        "n_total": 126,
+        "n_pos": 54,
+        "n_neg": 72,
+        "obj_auroc": 0.9226,
+        "obj_precision": 0.9737,
+        "obj_recall": 0.6852,
+        "obj_f1": 0.8043,
+        "tp": 37,
+        "fp": 1,
+        "fn": 17,
+        "cls_acc": 0.7037,
+        "cls_macro_f1": 0.2754,
+        "per_class": {
+          "Pedestrian": {
+            "n": 40,
+            "recall": 0.95,
+            "precision": 0.7308,
+            "f1": 0.8261
+          },
+          "Biker": {
+            "n": 13,
+            "recall": 0.0,
+            "precision": 0.0,
+            "f1": 0.0
+          },
+          "Car": {
+            "n": 1,
+            "recall": 0.0,
+            "precision": 0.0,
+            "f1": 0.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            38,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            13,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "BipolarOS_BP4": {
+        "n_total": 126,
+        "n_pos": 54,
+        "n_neg": 72,
+        "obj_auroc": 0.8138,
+        "obj_precision": 0.6567,
+        "obj_recall": 0.8148,
+        "obj_f1": 0.7273,
+        "tp": 44,
+        "fp": 23,
+        "fn": 10,
+        "cls_acc": 0.3889,
+        "cls_macro_f1": 0.3017,
+        "per_class": {
+          "Pedestrian": {
+            "n": 40,
+            "recall": 0.325,
+            "precision": 0.8667,
+            "f1": 0.4727
+          },
+          "Biker": {
+            "n": 13,
+            "recall": 0.6154,
+            "precision": 0.3333,
+            "f1": 0.4324
+          },
+          "Car": {
+            "n": 1,
+            "recall": 0.0,
+            "precision": 0.0,
+            "f1": 0.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            13,
+            15,
+            2,
+            7,
+            2,
+            1
+          ],
+          [
+            2,
+            8,
+            1,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "coupa": {
+      "Backprop_4Ch": {
+        "n_total": 92,
+        "n_pos": 32,
+        "n_neg": 60,
+        "obj_auroc": 0.9552,
+        "obj_precision": 0.75,
+        "obj_recall": 0.9375,
+        "obj_f1": 0.8333,
+        "tp": 30,
+        "fp": 10,
+        "fn": 2,
+        "cls_acc": 0.875,
+        "cls_macro_f1": 0.4667,
+        "per_class": {
+          "Pedestrian": {
+            "n": 28,
+            "recall": 1.0,
+            "precision": 0.875,
+            "f1": 0.9333
+          },
+          "Biker": {
+            "n": 4,
+            "recall": 0.0,
+            "precision": 0.0,
+            "f1": 0.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            28,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "BipolarOS_BP4": {
+        "n_total": 92,
+        "n_pos": 32,
+        "n_neg": 60,
+        "obj_auroc": 0.9526,
+        "obj_precision": 0.5849,
+        "obj_recall": 0.9688,
+        "obj_f1": 0.7294,
+        "tp": 31,
+        "fp": 22,
+        "fn": 1,
+        "cls_acc": 0.5312,
+        "cls_macro_f1": 0.5131,
+        "per_class": {
+          "Pedestrian": {
+            "n": 28,
+            "recall": 0.5,
+            "precision": 0.9333,
+            "f1": 0.6512
+          },
+          "Biker": {
+            "n": 4,
+            "recall": 0.75,
+            "precision": 0.25,
+            "f1": 0.375
+          }
+        },
+        "confusion_matrix": [
+          [
+            14,
+            9,
+            2,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "deathCircle": {
+      "Backprop_4Ch": {
+        "n_total": 144,
+        "n_pos": 72,
+        "n_neg": 72,
+        "obj_auroc": 0.9134,
+        "obj_precision": 0.7174,
+        "obj_recall": 0.9167,
+        "obj_f1": 0.8049,
+        "tp": 66,
+        "fp": 26,
+        "fn": 6,
+        "cls_acc": 0.2778,
+        "cls_macro_f1": 0.087,
+        "per_class": {
+          "Pedestrian": {
+            "n": 21,
+            "recall": 0.9524,
+            "precision": 0.2817,
+            "f1": 0.4348
+          },
+          "Biker": {
+            "n": 46,
+            "recall": 0.0,
+            "precision": 0.0,
+            "f1": 0.0
+          },
+          "Skater": {
+            "n": 2,
+            "recall": 0.0,
+            "precision": 0.0,
+            "f1": 0.0
+          },
+          "Cart": {
+            "n": 2,
+            "recall": 0.0,
+            "precision": 0.0,
+            "f1": 0.0
+          },
+          "Bus": {
+            "n": 1,
+            "recall": 0.0,
+            "precision": 0.0,
+            "f1": 0.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            20,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            46,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "BipolarOS_BP4": {
+        "n_total": 144,
+        "n_pos": 72,
+        "n_neg": 72,
+        "obj_auroc": 0.8449,
+        "obj_precision": 0.6396,
+        "obj_recall": 0.9861,
+        "obj_f1": 0.776,
+        "tp": 71,
+        "fp": 40,
+        "fn": 1,
+        "cls_acc": 0.2917,
+        "cls_macro_f1": 0.1899,
+        "per_class": {
+          "Pedestrian": {
+            "n": 21,
+            "recall": 0.1905,
+            "precision": 0.2105,
+            "f1": 0.2
+          },
+          "Biker": {
+            "n": 46,
+            "recall": 0.3478,
+            "precision": 0.6957,
+            "f1": 0.4638
+          },
+          "Skater": {
+            "n": 2,
+            "recall": 0.0,
+            "precision": 0.0,
+            "f1": 0.0
+          },
+          "Cart": {
+            "n": 2,
+            "recall": 0.0,
+            "precision": 0.0,
+            "f1": 0.0
+          },
+          "Bus": {
+            "n": 1,
+            "recall": 1.0,
+            "precision": 0.1667,
+            "f1": 0.2857
+          }
+        },
+        "confusion_matrix": [
+          [
+            4,
+            6,
+            3,
+            0,
+            5,
+            3
+          ],
+          [
+            12,
+            16,
+            6,
+            3,
+            7,
+            2
+          ],
+          [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    "gates": {
+      "Backprop_4Ch": {
+        "n_total": 140,
+        "n_pos": 68,
+        "n_neg": 72,
+        "obj_auroc": 0.9089,
+        "obj_precision": 0.8088,
+        "obj_recall": 0.8088,
+        "obj_f1": 0.8088,
+        "tp": 55,
+        "fp": 13,
+        "fn": 13,
+        "cls_acc": 0.4559,
+        "cls_macro_f1": 0.2153,
+        "per_class": {
+          "Pedestrian": {
+            "n": 33,
+            "recall": 0.9394,
+            "precision": 0.4921,
+            "f1": 0.6458
+          },
+          "Biker": {
+            "n": 34,
+            "recall": 0.0,
+            "precision": 0.0,
+            "f1": 0.0
+          },
+          "Skater": {
+            "n": 1,
+            "recall": 0.0,
+            "precision": 0.0,
+            "f1": 0.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            31,
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          [
+            31,
+            0,
+            0,
+            0,
+            3,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "BipolarOS_BP4": {
+        "n_total": 140,
+        "n_pos": 68,
+        "n_neg": 72,
+        "obj_auroc": 0.8525,
+        "obj_precision": 0.64,
+        "obj_recall": 0.9412,
+        "obj_f1": 0.7619,
+        "tp": 64,
+        "fp": 36,
+        "fn": 4,
+        "cls_acc": 0.2353,
+        "cls_macro_f1": 0.2042,
+        "per_class": {
+          "Pedestrian": {
+            "n": 33,
+            "recall": 0.303,
+            "precision": 0.5,
+            "f1": 0.3774
+          },
+          "Biker": {
+            "n": 34,
+            "recall": 0.1765,
+            "precision": 0.3529,
+            "f1": 0.2353
+          },
+          "Skater": {
+            "n": 1,
+            "recall": 0.0,
+            "precision": 0.0,
+            "f1": 0.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            10,
+            11,
+            6,
+            1,
+            5,
+            0
+          ],
+          [
+            10,
+            6,
+            4,
+            0,
+            10,
+            4
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "hyang": {
+      "Backprop_4Ch": {
+        "n_total": 129,
+        "n_pos": 57,
+        "n_neg": 72,
+        "obj_auroc": 0.9215,
+        "obj_precision": 0.7846,
+        "obj_recall": 0.8947,
+        "obj_f1": 0.8361,
+        "tp": 51,
+        "fp": 14,
+        "fn": 6,
+        "cls_acc": 0.807,
+        "cls_macro_f1": 0.2977,
+        "per_class": {
+          "Pedestrian": {
+            "n": 48,
+            "recall": 0.9583,
+            "precision": 0.8364,
+            "f1": 0.8932
+          },
+          "Biker": {
+            "n": 8,
+            "recall": 0.0,
+            "precision": 0.0,
+            "f1": 0.0
+          },
+          "Skater": {
+            "n": 1,
+            "recall": 0.0,
+            "precision": 0.0,
+            "f1": 0.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            46,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            8,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "BipolarOS_BP4": {
+        "n_total": 129,
+        "n_pos": 57,
+        "n_neg": 72,
+        "obj_auroc": 0.913,
+        "obj_precision": 0.7051,
+        "obj_recall": 0.9649,
+        "obj_f1": 0.8148,
+        "tp": 55,
+        "fp": 23,
+        "fn": 2,
+        "cls_acc": 0.4386,
+        "cls_macro_f1": 0.2763,
+        "per_class": {
+          "Pedestrian": {
+            "n": 48,
+            "recall": 0.4583,
+            "precision": 0.7857,
+            "f1": 0.5789
+          },
+          "Biker": {
+            "n": 8,
+            "recall": 0.375,
+            "precision": 0.1875,
+            "f1": 0.25
+          },
+          "Skater": {
+            "n": 1,
+            "recall": 0.0,
+            "precision": 0.0,
+            "f1": 0.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            22,
+            13,
+            7,
+            2,
+            3,
+            1
+          ],
+          [
+            5,
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "nexus": {
+      "Backprop_4Ch": {
+        "n_total": 122,
+        "n_pos": 50,
+        "n_neg": 72,
+        "obj_auroc": 0.9694,
+        "obj_precision": 0.8,
+        "obj_recall": 0.96,
+        "obj_f1": 0.8727,
+        "tp": 48,
+        "fp": 12,
+        "fn": 2,
+        "cls_acc": 0.92,
+        "cls_macro_f1": 0.6525,
+        "per_class": {
+          "Pedestrian": {
+            "n": 45,
+            "recall": 1.0,
+            "precision": 0.9184,
+            "f1": 0.9574
+          },
+          "Biker": {
+            "n": 4,
+            "recall": 0.0,
+            "precision": 0.0,
+            "f1": 0.0
+          },
+          "Car": {
+            "n": 1,
+            "recall": 1.0,
+            "precision": 1.0,
+            "f1": 1.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            45,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "BipolarOS_BP4": {
+        "n_total": 122,
+        "n_pos": 50,
+        "n_neg": 72,
+        "obj_auroc": 0.9419,
+        "obj_precision": 0.6282,
+        "obj_recall": 0.98,
+        "obj_f1": 0.7656,
+        "tp": 49,
+        "fp": 29,
+        "fn": 1,
+        "cls_acc": 0.58,
+        "cls_macro_f1": 0.4385,
+        "per_class": {
+          "Pedestrian": {
+            "n": 45,
+            "recall": 0.5778,
+            "precision": 0.963,
+            "f1": 0.7222
+          },
+          "Biker": {
+            "n": 4,
+            "recall": 0.5,
+            "precision": 0.2222,
+            "f1": 0.3077
+          },
+          "Car": {
+            "n": 1,
+            "recall": 1.0,
+            "precision": 0.1667,
+            "f1": 0.2857
+          }
+        },
+        "confusion_matrix": [
+          [
+            26,
+            7,
+            1,
+            6,
+            5,
+            0
+          ],
+          [
+            1,
+            2,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    }
+  },
+  "exp_a_history": {
+    "Fixed_Analytic_Luma": [
+      {
+        "epoch": 1,
+        "train_loss": 1.4129,
+        "val_loss": 1.2903,
+        "val_auroc": 0.8603,
+        "val_obj_f1": 0.7541,
+        "val_cls_acc": 0.6426,
+        "val_macro_f1": 0.1304
+      },
+      {
+        "epoch": 5,
+        "train_loss": 1.3556,
+        "val_loss": 1.3178,
+        "val_auroc": 0.8492,
+        "val_obj_f1": 0.0,
+        "val_cls_acc": 0.6456,
+        "val_macro_f1": 0.1308
+      },
+      {
+        "epoch": 10,
+        "train_loss": 1.3361,
+        "val_loss": 1.308,
+        "val_auroc": 0.85,
+        "val_obj_f1": 0.0,
+        "val_cls_acc": 0.6456,
+        "val_macro_f1": 0.1308
+      },
+      {
+        "epoch": 15,
+        "train_loss": 1.3403,
+        "val_loss": 1.3089,
+        "val_auroc": 0.8515,
+        "val_obj_f1": 0.6133,
+        "val_cls_acc": 0.6456,
+        "val_macro_f1": 0.1308
+      },
+      {
+        "epoch": 20,
+        "train_loss": 1.338,
+        "val_loss": 1.3078,
+        "val_auroc": 0.838,
+        "val_obj_f1": 0.6133,
+        "val_cls_acc": 0.6456,
+        "val_macro_f1": 0.1308
+      },
+      {
+        "epoch": 25,
+        "train_loss": 1.3292,
+        "val_loss": 1.3084,
+        "val_auroc": 0.4909,
+        "val_obj_f1": 0.0,
+        "val_cls_acc": 0.6456,
+        "val_macro_f1": 0.1308
+      },
+      {
+        "epoch": 30,
+        "train_loss": 1.3355,
+        "val_loss": 1.3084,
+        "val_auroc": 0.4909,
+        "val_obj_f1": 0.6133,
+        "val_cls_acc": 0.6456,
+        "val_macro_f1": 0.1308
+      },
+      {
+        "epoch": 35,
+        "train_loss": 1.3372,
+        "val_loss": 1.3081,
+        "val_auroc": 0.4909,
+        "val_obj_f1": 0.0,
+        "val_cls_acc": 0.6456,
+        "val_macro_f1": 0.1308
+      }
+    ],
+    "Backprop_Luma": [
+      {
+        "epoch": 1,
+        "train_loss": 1.327,
+        "val_loss": 1.1782,
+        "val_auroc": 0.8737,
+        "val_obj_f1": 0.7686,
+        "val_cls_acc": 0.6396,
+        "val_macro_f1": 0.13
+      },
+      {
+        "epoch": 5,
+        "train_loss": 1.0612,
+        "val_loss": 1.091,
+        "val_auroc": 0.8882,
+        "val_obj_f1": 0.7934,
+        "val_cls_acc": 0.6216,
+        "val_macro_f1": 0.1307
+      },
+      {
+        "epoch": 10,
+        "train_loss": 0.9804,
+        "val_loss": 1.0635,
+        "val_auroc": 0.9041,
+        "val_obj_f1": 0.8005,
+        "val_cls_acc": 0.6186,
+        "val_macro_f1": 0.1909
+      },
+      {
+        "epoch": 15,
+        "train_loss": 0.95,
+        "val_loss": 1.0974,
+        "val_auroc": 0.9105,
+        "val_obj_f1": 0.8252,
+        "val_cls_acc": 0.6336,
+        "val_macro_f1": 0.1988
+      },
+      {
+        "epoch": 20,
+        "train_loss": 0.9133,
+        "val_loss": 1.08,
+        "val_auroc": 0.9121,
+        "val_obj_f1": 0.8305,
+        "val_cls_acc": 0.6216,
+        "val_macro_f1": 0.1644
+      },
+      {
+        "epoch": 25,
+        "train_loss": 0.8913,
+        "val_loss": 1.064,
+        "val_auroc": 0.9136,
+        "val_obj_f1": 0.82,
+        "val_cls_acc": 0.5946,
+        "val_macro_f1": 0.1534
+      },
+      {
+        "epoch": 30,
+        "train_loss": 0.8884,
+        "val_loss": 1.0566,
+        "val_auroc": 0.9124,
+        "val_obj_f1": 0.8278,
+        "val_cls_acc": 0.6156,
+        "val_macro_f1": 0.1636
+      },
+      {
+        "epoch": 35,
+        "train_loss": 0.8711,
+        "val_loss": 1.0439,
+        "val_auroc": 0.9148,
+        "val_obj_f1": 0.8219,
+        "val_cls_acc": 0.6066,
+        "val_macro_f1": 0.1643
+      }
+    ],
+    "Backprop_4Ch": [
+      {
+        "epoch": 1,
+        "train_loss": 1.2929,
+        "val_loss": 1.0884,
+        "val_auroc": 0.8897,
+        "val_obj_f1": 0.7816,
+        "val_cls_acc": 0.6396,
+        "val_macro_f1": 0.13
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.9201,
+        "val_loss": 1.0511,
+        "val_auroc": 0.9211,
+        "val_obj_f1": 0.8122,
+        "val_cls_acc": 0.6216,
+        "val_macro_f1": 0.128
+      },
+      {
+        "epoch": 10,
+        "train_loss": 0.8391,
+        "val_loss": 1.0542,
+        "val_auroc": 0.9268,
+        "val_obj_f1": 0.8136,
+        "val_cls_acc": 0.5916,
+        "val_macro_f1": 0.1582
+      },
+      {
+        "epoch": 15,
+        "train_loss": 0.8146,
+        "val_loss": 1.0761,
+        "val_auroc": 0.9238,
+        "val_obj_f1": 0.8247,
+        "val_cls_acc": 0.6276,
+        "val_macro_f1": 0.1661
+      },
+      {
+        "epoch": 20,
+        "train_loss": 0.7761,
+        "val_loss": 1.0327,
+        "val_auroc": 0.9286,
+        "val_obj_f1": 0.8315,
+        "val_cls_acc": 0.6036,
+        "val_macro_f1": 0.1564
+      },
+      {
+        "epoch": 25,
+        "train_loss": 0.7526,
+        "val_loss": 1.0234,
+        "val_auroc": 0.9262,
+        "val_obj_f1": 0.8324,
+        "val_cls_acc": 0.6006,
+        "val_macro_f1": 0.1658
+      },
+      {
+        "epoch": 30,
+        "train_loss": 0.7337,
+        "val_loss": 1.0423,
+        "val_auroc": 0.9284,
+        "val_obj_f1": 0.8424,
+        "val_cls_acc": 0.6006,
+        "val_macro_f1": 0.1616
+      },
+      {
+        "epoch": 35,
+        "train_loss": 0.7079,
+        "val_loss": 1.0287,
+        "val_auroc": 0.9283,
+        "val_obj_f1": 0.8322,
+        "val_cls_acc": 0.5916,
+        "val_macro_f1": 0.1706
+      },
+      {
+        "epoch": 40,
+        "train_loss": 0.7129,
+        "val_loss": 1.0355,
+        "val_auroc": 0.9288,
+        "val_obj_f1": 0.8406,
+        "val_cls_acc": 0.6066,
+        "val_macro_f1": 0.1646
+      }
+    ]
+  },
+  "exp_b_bbox": {
+    "Raw_Proposal": {
+      "all": {
+        "n": 260,
+        "mean_iou": 0.562,
+        "median_iou": 0.5523,
+        "iou_ge_50": 0.7231,
+        "iou_ge_70": 0.0769,
+        "mean_center_err_px": 13.35
+      },
+      "shadow": {
+        "n": 123,
+        "mean_iou": 0.5358,
+        "median_iou": 0.5288,
+        "iou_ge_50": 0.626,
+        "iou_ge_70": 0.0325,
+        "mean_center_err_px": 14.76
+      },
+      "shift_scale": {
+        "n": 137,
+        "mean_iou": 0.5855,
+        "median_iou": 0.5733,
+        "iou_ge_50": 0.8102,
+        "iou_ge_70": 0.1168,
+        "mean_center_err_px": 12.08
+      }
+    },
+    "Fixed_Sobel_DoG_Sep": {
+      "all": {
+        "n": 260,
+        "mean_iou": 0.6082,
+        "median_iou": 0.6141,
+        "iou_ge_50": 0.8,
+        "iou_ge_70": 0.2423,
+        "mean_center_err_px": 11.2
+      },
+      "shadow": {
+        "n": 123,
+        "mean_iou": 0.6797,
+        "median_iou": 0.6735,
+        "iou_ge_50": 0.9919,
+        "iou_ge_70": 0.4065,
+        "mean_center_err_px": 9.05
+      },
+      "shift_scale": {
+        "n": 137,
+        "mean_iou": 0.5441,
+        "median_iou": 0.5351,
+        "iou_ge_50": 0.6277,
+        "iou_ge_70": 0.0949,
+        "mean_center_err_px": 13.12
+      }
+    },
+    "Backprop_BBox_Kernels": {
+      "all": {
+        "n": 260,
+        "mean_iou": 0.6266,
+        "median_iou": 0.623,
+        "iou_ge_50": 0.8577,
+        "iou_ge_70": 0.3038,
+        "mean_center_err_px": 10.13
+      },
+      "shadow": {
+        "n": 123,
+        "mean_iou": 0.6674,
+        "median_iou": 0.6643,
+        "iou_ge_50": 0.9675,
+        "iou_ge_70": 0.4309,
+        "mean_center_err_px": 9.39
+      },
+      "shift_scale": {
+        "n": 137,
+        "mean_iou": 0.5899,
+        "median_iou": 0.5837,
+        "iou_ge_50": 0.7591,
+        "iou_ge_70": 0.1898,
+        "mean_center_err_px": 10.8
+      }
+    },
+    "Backprop_BBox_Plus_Cue24": {
+      "all": {
+        "n": 260,
+        "mean_iou": 0.6417,
+        "median_iou": 0.6324,
+        "iou_ge_50": 0.8769,
+        "iou_ge_70": 0.3192,
+        "mean_center_err_px": 9.82
+      },
+      "shadow": {
+        "n": 123,
+        "mean_iou": 0.6737,
+        "median_iou": 0.6658,
+        "iou_ge_50": 0.9268,
+        "iou_ge_70": 0.4065,
+        "mean_center_err_px": 9.33
+      },
+      "shift_scale": {
+        "n": 137,
+        "mean_iou": 0.6129,
+        "median_iou": 0.6076,
+        "iou_ge_50": 0.8321,
+        "iou_ge_70": 0.2409,
+        "mean_center_err_px": 10.25
+      }
+    },
+    "BipolarOS_Backprop_BBox": {
+      "all": {
+        "n": 260,
+        "mean_iou": 0.624,
+        "median_iou": 0.6288,
+        "iou_ge_50": 0.8308,
+        "iou_ge_70": 0.2769,
+        "mean_center_err_px": 10.16
+      },
+      "shadow": {
+        "n": 123,
+        "mean_iou": 0.67,
+        "median_iou": 0.6831,
+        "iou_ge_50": 0.9024,
+        "iou_ge_70": 0.439,
+        "mean_center_err_px": 8.58
+      },
+      "shift_scale": {
+        "n": 137,
+        "mean_iou": 0.5827,
+        "median_iou": 0.579,
+        "iou_ge_50": 0.7664,
+        "iou_ge_70": 0.1314,
+        "mean_center_err_px": 11.58
+      }
+    }
+  },
+  "exp_b_history": {
+    "Backprop_BBox_Kernels": [
+      {
+        "epoch": 1,
+        "train_loss": 0.01647,
+        "val_loss": 0.01332,
+        "val_iou": 0.6062
+      },
+      {
+        "epoch": 9,
+        "train_loss": 0.01049,
+        "val_loss": 0.01216,
+        "val_iou": 0.6246
+      },
+      {
+        "epoch": 18,
+        "train_loss": 0.01016,
+        "val_loss": 0.01206,
+        "val_iou": 0.6266
+      },
+      {
+        "epoch": 27,
+        "train_loss": 0.0097,
+        "val_loss": 0.01205,
+        "val_iou": 0.6261
+      },
+      {
+        "epoch": 36,
+        "train_loss": 0.00941,
+        "val_loss": 0.01232,
+        "val_iou": 0.62
+      },
+      {
+        "epoch": 45,
+        "train_loss": 0.0092,
+        "val_loss": 0.01213,
+        "val_iou": 0.6216
+      }
+    ]
+  },
+  "exp_c_video_annotation_val": {
+    "n_proposals_val": 395,
+    "Baseline_24VID_SG": {
+      "tp": 178,
+      "fp": 121,
+      "fn": 234,
+      "precision": 0.5953,
+      "recall": 0.432,
+      "f1": 0.5007,
+      "mean_iou": 0.4909,
+      "cls_acc": 0.3764,
+      "prop_auroc": 0.6044
+    },
+    "Baseline_24VID_BP_BBox": {
+      "tp": 173,
+      "fp": 126,
+      "fn": 239,
+      "precision": 0.5786,
+      "recall": 0.4199,
+      "f1": 0.4866,
+      "mean_iou": 0.5033,
+      "cls_acc": 0.3757,
+      "prop_auroc": 0.6044
+    },
+    "Backprop_4Ch_Only": {
+      "tp": 197,
+      "fp": 133,
+      "fn": 215,
+      "precision": 0.597,
+      "recall": 0.4782,
+      "f1": 0.531,
+      "mean_iou": 0.4983,
+      "cls_acc": 0.4619,
+      "prop_auroc": 0.7053
+    },
+    "Fusion_24VID_Plus_BP4Ch": {
+      "tp": 198,
+      "fp": 138,
+      "fn": 214,
+      "precision": 0.5893,
+      "recall": 0.4806,
+      "f1": 0.5294,
+      "mean_iou": 0.4988,
+      "cls_acc": 0.3586,
+      "prop_auroc": 0.6633
+    }
+  },
+  "learned_kernels_luma": [
+    [
+      [
+        -1.1043,
+        0.179,
+        1.1893
+      ],
+      [
+        -1.4966,
+        0.0802,
+        1.2661
+      ],
+      [
+        -1.1966,
+        -0.2821,
+        0.3341
+      ]
+    ],
+    [
+      [
+        -0.7354,
+        -0.9745,
+        -0.4232
+      ],
+      [
+        -0.2491,
+        -0.2542,
+        -0.263
+      ],
+      [
+        0.8369,
+        1.2931,
+        0.6695
+      ]
+    ],
+    [
+      [
+        -0.5871,
+        -1.0817,
+        -0.2764
+      ],
+      [
+        0.4378,
+        1.2647,
+        0.31
+      ],
+      [
+        0.0587,
+        -0.1096,
+        -0.001
+      ]
+    ],
+    [
+      [
+        -0.2594,
+        0.2096,
+        0.7994
+      ],
+      [
+        -0.0176,
+        -1.3463,
+        0.2383
+      ],
+      [
+        0.5731,
+        0.2664,
+        -0.238
+      ]
+    ],
+    [
+      [
+        1.3048,
+        0.9302,
+        -0.232
+      ],
+      [
+        0.7419,
+        0.7175,
+        0.0263
+      ],
+      [
+        0.5115,
+        0.7071,
+        0.8242
+      ]
+    ],
+    [
+      [
+        -0.1066,
+        -0.7979,
+        -0.9163
+      ],
+      [
+        -0.1573,
+        0.5286,
+        -0.4213
+      ],
+      [
+        0.171,
+        -0.0606,
+        0.2926
+      ]
+    ]
+  ],
+  "learned_kernels_4ch_luma_ch": [
+    [
+      [
+        -0.3691,
+        -0.3575,
+        -0.1961
+      ],
+      [
+        0.3877,
+        -0.1169,
+        -0.3892
+      ],
+      [
+        0.6546,
+        0.1977,
+        -0.5265
+      ]
+    ],
+    [
+      [
+        0.0723,
+        0.2225,
+        -0.0083
+      ],
+      [
+        0.1981,
+        -0.093,
+        0.0842
+      ],
+      [
+        -0.1381,
+        0.1052,
+        0.0607
+      ]
+    ],
+    [
+      [
+        -0.3219,
+        -0.7998,
+        -0.8526
+      ],
+      [
+        -0.7979,
+        -0.7885,
+        -0.4782
+      ],
+      [
+        -0.6714,
+        0.2574,
+        0.7686
+      ]
+    ],
+    [
+      [
+        0.8104,
+        0.7036,
+        0.8499
+      ],
+      [
+        -0.373,
+        -0.0825,
+        -0.0556
+      ],
+      [
+        -0.6609,
+        -0.7481,
+        -0.6594
+      ]
+    ],
+    [
+      [
+        0.2615,
+        0.7642,
+        -0.2081
+      ],
+      [
+        0.3549,
+        0.0625,
+        -0.4069
+      ],
+      [
+        0.4813,
+        -0.0684,
+        -0.5816
+      ]
+    ],
+    [
+      [
+        -0.0149,
+        0.0731,
+        -0.2776
+      ],
+      [
+        -0.7115,
+        -0.0376,
+        0.158
+      ],
+      [
+        -0.641,
+        0.2288,
+        0.3903
+      ]
+    ],
+    [
+      [
+        -0.0304,
+        0.4536,
+        0.8751
+      ],
+      [
+        -0.534,
+        -0.126,
+        -0.0084
+      ],
+      [
+        -0.7734,
+        -0.0663,
+        0.4884
+      ]
+    ],
+    [
+      [
+        0.737,
+        -0.2011,
+        -0.3972
+      ],
+      [
+        0.7194,
+        0.2621,
+        0.2684
+      ],
+      [
+        -0.0781,
+        -0.1699,
+        0.0273
+      ]
+    ]
+  ],
+  "bipolar_os_ticks": 1333,
+  "elapsed_sec": 63.13,
+  "forbidden_neural_modules": []
+}

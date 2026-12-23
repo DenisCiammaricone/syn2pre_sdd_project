@@ -1,0 +1,1103 @@
+{
+  "experiment": "07_rgb_plus_spectral_video_annotation",
+  "title": "Video Annotation in Syn²Pre puro: Immagine RGB + Filtri Spettrali (Fourier-Mellin, Wavelet Scattering, Zernike, Fisher)",
+  "crop_benchmark": {
+    "train_scenes": [
+      "bookstore/video0",
+      "coupa/video2",
+      "deathCircle/video0",
+      "gates/video8"
+    ],
+    "test_scenes": [
+      "little/video0",
+      "nexus/video5",
+      "quad/video2"
+    ],
+    "n_train_total": 1315,
+    "n_witnesses": 439,
+    "n_test_total": 863,
+    "n_test_objects": 479,
+    "n_test_background": 384,
+    "configs": [
+      {
+        "d_minus": 768,
+        "d_plus": 7,
+        "n_witnesses": 439,
+        "bipolar_table_params": 340664,
+        "zscore_params": 1536,
+        "fisher_proj_params": 0,
+        "total_stored_params": 342200,
+        "t_eff": 0.009544,
+        "mean_energy": 0.3908,
+        "syn2pre_ticks": 863,
+        "obj_auroc": 0.7138,
+        "obj_f1": 0.6806,
+        "obj_prec": 0.6828,
+        "obj_rec": 0.6785,
+        "cls_acc": 0.3758,
+        "cls_macro_f1": 0.268,
+        "all7_acc": 0.4183,
+        "energy_shares": {
+          "RGB16": {
+            "mean_energy": 0.3908,
+            "share_pct": 100.0
+          }
+        },
+        "id": "only_rgb_16",
+        "label": "1. Solo RGB 16x16x3",
+        "family": "singola",
+        "normalization": "multi_sphere_L2"
+      },
+      {
+        "d_minus": 192,
+        "d_plus": 7,
+        "n_witnesses": 439,
+        "bipolar_table_params": 87800,
+        "zscore_params": 384,
+        "fisher_proj_params": 0,
+        "total_stored_params": 88184,
+        "t_eff": 0.008861,
+        "mean_energy": 0.3221,
+        "syn2pre_ticks": 863,
+        "obj_auroc": 0.7167,
+        "obj_f1": 0.6878,
+        "obj_prec": 0.6727,
+        "obj_rec": 0.7035,
+        "cls_acc": 0.3591,
+        "cls_macro_f1": 0.2621,
+        "all7_acc": 0.4102,
+        "energy_shares": {
+          "RGB8": {
+            "mean_energy": 0.3221,
+            "share_pct": 100.0
+          }
+        },
+        "id": "only_rgb_8",
+        "label": "2. Solo RGB 8x8x3",
+        "family": "singola",
+        "normalization": "multi_sphere_L2"
+      },
+      {
+        "d_minus": 93,
+        "d_plus": 7,
+        "n_witnesses": 439,
+        "bipolar_table_params": 44339,
+        "zscore_params": 186,
+        "fisher_proj_params": 0,
+        "total_stored_params": 44525,
+        "t_eff": 0.01565,
+        "mean_energy": 0.2807,
+        "syn2pre_ticks": 863,
+        "obj_auroc": 0.8023,
+        "obj_f1": 0.7809,
+        "obj_prec": 0.7961,
+        "obj_rec": 0.7662,
+        "cls_acc": 0.3674,
+        "cls_macro_f1": 0.2671,
+        "all7_acc": 0.5075,
+        "energy_shares": {
+          "FM": {
+            "mean_energy": 0.2807,
+            "share_pct": 100.0
+          }
+        },
+        "id": "only_fm",
+        "label": "3. Solo Fourier-Mellin 2D",
+        "family": "singola",
+        "normalization": "multi_sphere_L2"
+      },
+      {
+        "d_minus": 81,
+        "d_plus": 7,
+        "n_witnesses": 439,
+        "bipolar_table_params": 39071,
+        "zscore_params": 162,
+        "fisher_proj_params": 0,
+        "total_stored_params": 39233,
+        "t_eff": 0.0073,
+        "mean_energy": 0.141,
+        "syn2pre_ticks": 863,
+        "obj_auroc": 0.7914,
+        "obj_f1": 0.7598,
+        "obj_prec": 0.8173,
+        "obj_rec": 0.7098,
+        "cls_acc": 0.3716,
+        "cls_macro_f1": 0.2968,
+        "all7_acc": 0.518,
+        "energy_shares": {
+          "WS": {
+            "mean_energy": 0.141,
+            "share_pct": 100.0
+          }
+        },
+        "id": "only_wavelet",
+        "label": "4. Solo Wavelet Scattering 2D",
+        "family": "singola",
+        "normalization": "multi_sphere_L2"
+      },
+      {
+        "d_minus": 75,
+        "d_plus": 7,
+        "n_witnesses": 439,
+        "bipolar_table_params": 36437,
+        "zscore_params": 150,
+        "fisher_proj_params": 0,
+        "total_stored_params": 36587,
+        "t_eff": 0.01977,
+        "mean_energy": 1.0102,
+        "syn2pre_ticks": 863,
+        "obj_auroc": 0.7868,
+        "obj_f1": 0.7595,
+        "obj_prec": 0.7303,
+        "obj_rec": 0.7912,
+        "cls_acc": 0.3549,
+        "cls_macro_f1": 0.2801,
+        "all7_acc": 0.4392,
+        "energy_shares": {
+          "Zernike": {
+            "mean_energy": 1.0102,
+            "share_pct": 100.0
+          }
+        },
+        "id": "only_zernike",
+        "label": "5. Solo Momenti Zernike 2D",
+        "family": "singola",
+        "normalization": "multi_sphere_L2"
+      },
+      {
+        "d_minus": 6,
+        "d_plus": 7,
+        "n_witnesses": 439,
+        "bipolar_table_params": 6146,
+        "zscore_params": 348,
+        "fisher_proj_params": 1044,
+        "total_stored_params": 7538,
+        "t_eff": 0.012,
+        "mean_energy": 0.1157,
+        "syn2pre_ticks": 863,
+        "obj_auroc": 0.7878,
+        "obj_f1": 0.7679,
+        "obj_prec": 0.7873,
+        "obj_rec": 0.7495,
+        "cls_acc": 0.405,
+        "cls_macro_f1": 0.3142,
+        "all7_acc": 0.5168,
+        "energy_shares": {
+          "Fisher": {
+            "mean_energy": 0.1157,
+            "share_pct": 100.0
+          }
+        },
+        "id": "only_fisher",
+        "label": "6. Solo Fisher(FM+Wavelet)",
+        "family": "singola",
+        "normalization": "multi_sphere_L2"
+      },
+      {
+        "d_minus": 774,
+        "d_plus": 7,
+        "n_witnesses": 439,
+        "bipolar_table_params": 343298,
+        "zscore_params": 1884,
+        "fisher_proj_params": 1044,
+        "total_stored_params": 346226,
+        "t_eff": 19.35,
+        "mean_energy": 164.724,
+        "syn2pre_ticks": 863,
+        "obj_auroc": 0.696,
+        "obj_f1": 0.7585,
+        "obj_prec": 0.6512,
+        "obj_rec": 0.9081,
+        "cls_acc": 0.1148,
+        "cls_macro_f1": 0.1056,
+        "all7_acc": 0.3013,
+        "energy_shares": {
+          "RGB16": {
+            "mean_energy": 163.4764,
+            "share_pct": 98.56
+          },
+          "Fisher": {
+            "mean_energy": 1.2476,
+            "share_pct": 1.44
+          }
+        },
+        "id": "rgb16_fisher_raw",
+        "label": "7. RGB16 + Fisher (Concat Grezza)",
+        "family": "raw_concat",
+        "normalization": "zscore_raw"
+      },
+      {
+        "d_minus": 942,
+        "d_plus": 7,
+        "n_witnesses": 439,
+        "bipolar_table_params": 417050,
+        "zscore_params": 1884,
+        "fisher_proj_params": 0,
+        "total_stored_params": 418934,
+        "t_eff": 23.55,
+        "mean_energy": 273.4305,
+        "syn2pre_ticks": 863,
+        "obj_auroc": 0.8389,
+        "obj_f1": 0.7834,
+        "obj_prec": 0.7013,
+        "obj_rec": 0.8873,
+        "cls_acc": 0.1461,
+        "cls_macro_f1": 0.1532,
+        "all7_acc": 0.3708,
+        "energy_shares": {
+          "RGB16": {
+            "mean_energy": 190.7235,
+            "share_pct": 70.56
+          },
+          "FM": {
+            "mean_energy": 48.364,
+            "share_pct": 20.74
+          },
+          "WS": {
+            "mean_energy": 34.3431,
+            "share_pct": 8.7
+          }
+        },
+        "id": "rgb16_fm_ws_raw",
+        "label": "8. RGB16 + FM + Wavelet (Concat Grezza)",
+        "family": "raw_concat",
+        "normalization": "zscore_raw"
+      },
+      {
+        "d_minus": 774,
+        "d_plus": 7,
+        "n_witnesses": 439,
+        "bipolar_table_params": 343298,
+        "zscore_params": 1884,
+        "fisher_proj_params": 1044,
+        "total_stored_params": 346226,
+        "t_eff": 0.014862,
+        "mean_energy": 0.393,
+        "syn2pre_ticks": 863,
+        "obj_auroc": 0.8381,
+        "obj_f1": 0.7846,
+        "obj_prec": 0.8062,
+        "obj_rec": 0.7641,
+        "cls_acc": 0.4342,
+        "cls_macro_f1": 0.334,
+        "all7_acc": 0.5284,
+        "energy_shares": {
+          "RGB16": {
+            "mean_energy": 0.2727,
+            "share_pct": 64.42
+          },
+          "Fisher": {
+            "mean_energy": 0.1203,
+            "share_pct": 35.58
+          }
+        },
+        "id": "rgb16_fisher_sphere",
+        "label": "9. RGB16 + Fisher (Doppia Sfera 1:1)",
+        "family": "multi_sphere",
+        "normalization": "multi_sphere_L2"
+      },
+      {
+        "d_minus": 948,
+        "d_plus": 7,
+        "n_witnesses": 439,
+        "bipolar_table_params": 419684,
+        "zscore_params": 1884,
+        "fisher_proj_params": 1044,
+        "total_stored_params": 422612,
+        "t_eff": 0.016536,
+        "mean_energy": 0.4086,
+        "syn2pre_ticks": 863,
+        "obj_auroc": 0.8555,
+        "obj_f1": 0.8106,
+        "obj_prec": 0.8265,
+        "obj_rec": 0.7954,
+        "cls_acc": 0.4593,
+        "cls_macro_f1": 0.3568,
+        "all7_acc": 0.5713,
+        "energy_shares": {
+          "RGB16": {
+            "mean_energy": 0.1614,
+            "share_pct": 38.74
+          },
+          "FM": {
+            "mean_energy": 0.11,
+            "share_pct": 28.95
+          },
+          "WS": {
+            "mean_energy": 0.0579,
+            "share_pct": 12.01
+          },
+          "Fisher": {
+            "mean_energy": 0.0792,
+            "share_pct": 20.3
+          }
+        },
+        "id": "rgb16_fm_ws_fisher_sphere",
+        "label": "10. RGB16 + FM + WS + Fisher (Quad-Sfera)",
+        "family": "multi_sphere",
+        "normalization": "multi_sphere_L2"
+      },
+      {
+        "d_minus": 372,
+        "d_plus": 7,
+        "n_witnesses": 439,
+        "bipolar_table_params": 166820,
+        "zscore_params": 732,
+        "fisher_proj_params": 1044,
+        "total_stored_params": 168596,
+        "t_eff": 0.016439,
+        "mean_energy": 0.3931,
+        "syn2pre_ticks": 863,
+        "obj_auroc": 0.8574,
+        "obj_f1": 0.8102,
+        "obj_prec": 0.8233,
+        "obj_rec": 0.7975,
+        "cls_acc": 0.4551,
+        "cls_macro_f1": 0.3546,
+        "all7_acc": 0.5689,
+        "energy_shares": {
+          "RGB8": {
+            "mean_energy": 0.1443,
+            "share_pct": 36.27
+          },
+          "FM": {
+            "mean_energy": 0.1108,
+            "share_pct": 30.15
+          },
+          "WS": {
+            "mean_energy": 0.0583,
+            "share_pct": 12.51
+          },
+          "Fisher": {
+            "mean_energy": 0.0798,
+            "share_pct": 21.08
+          }
+        },
+        "id": "rgb8_fm_ws_fisher_sphere",
+        "label": "11. RGB8 + FM + WS + Fisher (Compatta)",
+        "family": "multi_sphere",
+        "normalization": "multi_sphere_L2"
+      },
+      {
+        "d_minus": 1023,
+        "d_plus": 7,
+        "n_witnesses": 439,
+        "bipolar_table_params": 452609,
+        "zscore_params": 2034,
+        "fisher_proj_params": 1044,
+        "total_stored_params": 455687,
+        "t_eff": 0.017759,
+        "mean_energy": 0.6307,
+        "syn2pre_ticks": 863,
+        "obj_auroc": 0.864,
+        "obj_f1": 0.8203,
+        "obj_prec": 0.8308,
+        "obj_rec": 0.81,
+        "cls_acc": 0.4614,
+        "cls_macro_f1": 0.3653,
+        "all7_acc": 0.5678,
+        "energy_shares": {
+          "RGB16": {
+            "mean_energy": 0.1334,
+            "share_pct": 18.94
+          },
+          "FM": {
+            "mean_energy": 0.0944,
+            "share_pct": 13.43
+          },
+          "WS": {
+            "mean_energy": 0.0494,
+            "share_pct": 6.52
+          },
+          "Zernike": {
+            "mean_energy": 0.2797,
+            "share_pct": 50.56
+          },
+          "Fisher": {
+            "mean_energy": 0.0738,
+            "share_pct": 10.56
+          }
+        },
+        "id": "rgb16_fm_ws_zern_fisher_sphere",
+        "label": "12. RGB16+FM+WS+Zernike+Fisher (Penta)",
+        "family": "multi_sphere",
+        "normalization": "multi_sphere_L2"
+      }
+    ],
+    "rgb_weight_sweep": [
+      {
+        "w_rgb": 0.0,
+        "w_fm": 0.25,
+        "w_ws": 0.25,
+        "w_fisher": 0.5,
+        "obj_auroc": 0.8296,
+        "obj_f1": 0.8025,
+        "cls_acc": 0.4071,
+        "cls_macro_f1": 0.3151,
+        "all7_acc": 0.54
+      },
+      {
+        "w_rgb": 0.15,
+        "w_fm": 0.2125,
+        "w_ws": 0.2125,
+        "w_fisher": 0.425,
+        "obj_auroc": 0.8486,
+        "obj_f1": 0.8157,
+        "cls_acc": 0.4656,
+        "cls_macro_f1": 0.3537,
+        "all7_acc": 0.5736
+      },
+      {
+        "w_rgb": 0.25,
+        "w_fm": 0.1875,
+        "w_ws": 0.1875,
+        "w_fisher": 0.375,
+        "obj_auroc": 0.8547,
+        "obj_f1": 0.8119,
+        "cls_acc": 0.4718,
+        "cls_macro_f1": 0.3604,
+        "all7_acc": 0.5782
+      },
+      {
+        "w_rgb": 0.35,
+        "w_fm": 0.1625,
+        "w_ws": 0.1625,
+        "w_fisher": 0.325,
+        "obj_auroc": 0.8542,
+        "obj_f1": 0.811,
+        "cls_acc": 0.4823,
+        "cls_macro_f1": 0.3663,
+        "all7_acc": 0.5747
+      },
+      {
+        "w_rgb": 0.5,
+        "w_fm": 0.125,
+        "w_ws": 0.125,
+        "w_fisher": 0.25,
+        "obj_auroc": 0.8461,
+        "obj_f1": 0.797,
+        "cls_acc": 0.4551,
+        "cls_macro_f1": 0.3505,
+        "all7_acc": 0.5446
+      },
+      {
+        "w_rgb": 0.65,
+        "w_fm": 0.0875,
+        "w_ws": 0.0875,
+        "w_fisher": 0.175,
+        "obj_auroc": 0.836,
+        "obj_f1": 0.7866,
+        "cls_acc": 0.4468,
+        "cls_macro_f1": 0.3374,
+        "all7_acc": 0.5238
+      },
+      {
+        "w_rgb": 0.8,
+        "w_fm": 0.05,
+        "w_ws": 0.05,
+        "w_fisher": 0.1,
+        "obj_auroc": 0.826,
+        "obj_f1": 0.7849,
+        "cls_acc": 0.4342,
+        "cls_macro_f1": 0.327,
+        "all7_acc": 0.5098
+      },
+      {
+        "w_rgb": 1.0,
+        "w_fm": 0.0,
+        "w_ws": 0.0,
+        "w_fisher": 0.0,
+        "obj_auroc": 0.7138,
+        "obj_f1": 0.6806,
+        "cls_acc": 0.3758,
+        "cls_macro_f1": 0.268,
+        "all7_acc": 0.4183
+      }
+    ],
+    "color_robustness": {
+      "none": {
+        "only_rgb_16": {
+          "obj_auroc": 0.7138,
+          "cls_acc": 0.3758,
+          "cls_macro_f1": 0.268
+        },
+        "only_fisher": {
+          "obj_auroc": 0.7878,
+          "cls_acc": 0.405,
+          "cls_macro_f1": 0.3142
+        },
+        "rgb16_fm_ws_fisher_raw": {
+          "obj_auroc": 0.8396,
+          "cls_acc": 0.1461,
+          "cls_macro_f1": 0.1525
+        },
+        "rgb16_fm_ws_fisher_sphere": {
+          "obj_auroc": 0.8555,
+          "cls_acc": 0.4593,
+          "cls_macro_f1": 0.3568
+        }
+      },
+      "cool_tint": {
+        "only_rgb_16": {
+          "obj_auroc": 0.4333,
+          "cls_acc": 0.4363,
+          "cls_macro_f1": 0.2307
+        },
+        "only_fisher": {
+          "obj_auroc": 0.6864,
+          "cls_acc": 0.3173,
+          "cls_macro_f1": 0.2368
+        },
+        "rgb16_fm_ws_fisher_raw": {
+          "obj_auroc": 0.7403,
+          "cls_acc": 0.1587,
+          "cls_macro_f1": 0.1501
+        },
+        "rgb16_fm_ws_fisher_sphere": {
+          "obj_auroc": 0.799,
+          "cls_acc": 0.3361,
+          "cls_macro_f1": 0.2753
+        }
+      },
+      "hue_shift_120": {
+        "only_rgb_16": {
+          "obj_auroc": 0.6358,
+          "cls_acc": 0.4196,
+          "cls_macro_f1": 0.2812
+        },
+        "only_fisher": {
+          "obj_auroc": 0.7547,
+          "cls_acc": 0.3779,
+          "cls_macro_f1": 0.3042
+        },
+        "rgb16_fm_ws_fisher_raw": {
+          "obj_auroc": 0.7844,
+          "cls_acc": 0.1232,
+          "cls_macro_f1": 0.1345
+        },
+        "rgb16_fm_ws_fisher_sphere": {
+          "obj_auroc": 0.814,
+          "cls_acc": 0.4969,
+          "cls_macro_f1": 0.383
+        }
+      }
+    }
+  },
+  "video_annotation_benchmark": {
+    "train_videos": [
+      "bookstore/video0",
+      "coupa/video2",
+      "deathCircle/video0",
+      "gates/video8"
+    ],
+    "test_videos": [
+      "little/video0",
+      "nexus/video5",
+      "quad/video2"
+    ],
+    "n_train_samples": 904,
+    "n_witnesses": 309,
+    "class_counts_witnesses": {
+      "Background": 80,
+      "Pedestrian": 80,
+      "Biker": 80,
+      "Skater": 4,
+      "Cart": 4,
+      "Car": 50,
+      "Bus": 11
+    },
+    "by_video": {
+      "little/video0": {
+        "va_only_rgb16": {
+          "precision": 0.1596,
+          "recall": 0.0269,
+          "f1": 0.046,
+          "class_acc": 0.3208,
+          "mean_iou": 0.3727,
+          "mota": -0.1161,
+          "center_hit_recall": 0.0639,
+          "gt_boxes": 1972,
+          "pred_boxes": 332,
+          "tracks": 31,
+          "detections_raw": 373,
+          "ms_per_frame": 77.35,
+          "syn2pre_ticks": 544,
+          "annotations_path": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\syn2pre_sdd_project\\07_rgb_plus_spectral_video_annotation\\annotations\\little_video0\\va_only_rgb16\\annotations.txt",
+          "label": "Solo RGB 16x16x3 (Sfera)",
+          "d_minus": 768,
+          "t_eff": 0.009682
+        },
+        "va_only_fm_ws": {
+          "precision": 0.2011,
+          "recall": 0.0355,
+          "f1": 0.0603,
+          "class_acc": 0.2857,
+          "mean_iou": 0.3725,
+          "mota": -0.11,
+          "center_hit_recall": 0.0877,
+          "gt_boxes": 1972,
+          "pred_boxes": 348,
+          "tracks": 29,
+          "detections_raw": 391,
+          "ms_per_frame": 16.75,
+          "syn2pre_ticks": 544,
+          "annotations_path": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\syn2pre_sdd_project\\07_rgb_plus_spectral_video_annotation\\annotations\\little_video0\\va_only_fm_ws\\annotations.txt",
+          "label": "Solo FM + Wavelet (Doppia Sfera)",
+          "d_minus": 174,
+          "t_eff": 0.01218
+        },
+        "va_only_fisher": {
+          "precision": 0.1632,
+          "recall": 0.0314,
+          "f1": 0.0527,
+          "class_acc": 0.4839,
+          "mean_iou": 0.3779,
+          "mota": -0.1324,
+          "center_hit_recall": 0.0811,
+          "gt_boxes": 1972,
+          "pred_boxes": 380,
+          "tracks": 30,
+          "detections_raw": 417,
+          "ms_per_frame": 11.54,
+          "syn2pre_ticks": 544,
+          "annotations_path": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\syn2pre_sdd_project\\07_rgb_plus_spectral_video_annotation\\annotations\\little_video0\\va_only_fisher\\annotations.txt",
+          "label": "Solo Fisher(FM+WS) (Sfera)",
+          "d_minus": 6,
+          "t_eff": 0.012
+        },
+        "va_rgb16_fm_ws_fisher_raw": {
+          "precision": 0.1653,
+          "recall": 0.0401,
+          "f1": 0.0645,
+          "class_acc": 0.1139,
+          "mean_iou": 0.3748,
+          "mota": -0.1673,
+          "center_hit_recall": 0.1004,
+          "gt_boxes": 1972,
+          "pred_boxes": 478,
+          "tracks": 43,
+          "detections_raw": 514,
+          "ms_per_frame": 90.58,
+          "syn2pre_ticks": 544,
+          "annotations_path": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\syn2pre_sdd_project\\07_rgb_plus_spectral_video_annotation\\annotations\\little_video0\\va_rgb16_fm_ws_fisher_raw\\annotations.txt",
+          "label": "RGB16 + FM + WS + Fisher (Concat Grezza)",
+          "d_minus": 948,
+          "t_eff": 23.7
+        },
+        "va_rgb16_fm_ws_fisher_balanced": {
+          "precision": 0.1726,
+          "recall": 0.0345,
+          "f1": 0.0575,
+          "class_acc": 0.2647,
+          "mean_iou": 0.3732,
+          "mota": -0.1329,
+          "center_hit_recall": 0.0837,
+          "gt_boxes": 1972,
+          "pred_boxes": 394,
+          "tracks": 31,
+          "detections_raw": 426,
+          "ms_per_frame": 89.42,
+          "syn2pre_ticks": 544,
+          "annotations_path": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\syn2pre_sdd_project\\07_rgb_plus_spectral_video_annotation\\annotations\\little_video0\\va_rgb16_fm_ws_fisher_balanced\\annotations.txt",
+          "label": "RGB16 + FM + WS + Fisher (Quad-Sfera)",
+          "d_minus": 948,
+          "t_eff": 0.014873
+        },
+        "va_rgb8_fm_ws_fisher_balanced": {
+          "precision": 0.1713,
+          "recall": 0.0345,
+          "f1": 0.0574,
+          "class_acc": 0.25,
+          "mean_iou": 0.3732,
+          "mota": -0.1339,
+          "center_hit_recall": 0.0837,
+          "gt_boxes": 1972,
+          "pred_boxes": 397,
+          "tracks": 30,
+          "detections_raw": 431,
+          "ms_per_frame": 40.91,
+          "syn2pre_ticks": 544,
+          "annotations_path": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\syn2pre_sdd_project\\07_rgb_plus_spectral_video_annotation\\annotations\\little_video0\\va_rgb8_fm_ws_fisher_balanced\\annotations.txt",
+          "label": "RGB8 + FM + WS + Fisher (Compatta)",
+          "d_minus": 372,
+          "t_eff": 0.014788
+        },
+        "va_rgb16_fm_ws_fisher_aux_balanced": {
+          "precision": 0.1855,
+          "recall": 0.035,
+          "f1": 0.0589,
+          "class_acc": 0.4348,
+          "mean_iou": 0.3764,
+          "mota": -0.1207,
+          "center_hit_recall": 0.0852,
+          "gt_boxes": 1972,
+          "pred_boxes": 372,
+          "tracks": 26,
+          "detections_raw": 390,
+          "ms_per_frame": 93.57,
+          "syn2pre_ticks": 544,
+          "annotations_path": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\syn2pre_sdd_project\\07_rgb_plus_spectral_video_annotation\\annotations\\little_video0\\va_rgb16_fm_ws_fisher_aux_balanced\\annotations.txt",
+          "label": "RGB16 + FM + WS + Fisher + Aux (Penta-Sfera)",
+          "d_minus": 956,
+          "t_eff": 0.016802
+        }
+      },
+      "nexus/video5": {
+        "va_only_rgb16": {
+          "precision": 0.4061,
+          "recall": 0.0247,
+          "f1": 0.0466,
+          "class_acc": 0.1849,
+          "mean_iou": 0.4013,
+          "mota": -0.012,
+          "center_hit_recall": 0.0318,
+          "gt_boxes": 4818,
+          "pred_boxes": 293,
+          "tracks": 33,
+          "detections_raw": 389,
+          "ms_per_frame": 97.89,
+          "syn2pre_ticks": 699,
+          "annotations_path": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\syn2pre_sdd_project\\07_rgb_plus_spectral_video_annotation\\annotations\\nexus_video5\\va_only_rgb16\\annotations.txt",
+          "label": "Solo RGB 16x16x3 (Sfera)",
+          "d_minus": 768,
+          "t_eff": 0.009682
+        },
+        "va_only_fm_ws": {
+          "precision": 0.6686,
+          "recall": 0.0239,
+          "f1": 0.0461,
+          "class_acc": 0.2435,
+          "mean_iou": 0.3967,
+          "mota": 0.011,
+          "center_hit_recall": 0.0295,
+          "gt_boxes": 4818,
+          "pred_boxes": 172,
+          "tracks": 23,
+          "detections_raw": 238,
+          "ms_per_frame": 13.23,
+          "syn2pre_ticks": 699,
+          "annotations_path": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\syn2pre_sdd_project\\07_rgb_plus_spectral_video_annotation\\annotations\\nexus_video5\\va_only_fm_ws\\annotations.txt",
+          "label": "Solo FM + Wavelet (Doppia Sfera)",
+          "d_minus": 174,
+          "t_eff": 0.01218
+        },
+        "va_only_fisher": {
+          "precision": 0.555,
+          "recall": 0.022,
+          "f1": 0.0423,
+          "class_acc": 0.4528,
+          "mean_iou": 0.4027,
+          "mota": 0.0033,
+          "center_hit_recall": 0.028,
+          "gt_boxes": 4818,
+          "pred_boxes": 191,
+          "tracks": 25,
+          "detections_raw": 239,
+          "ms_per_frame": 9.3,
+          "syn2pre_ticks": 699,
+          "annotations_path": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\syn2pre_sdd_project\\07_rgb_plus_spectral_video_annotation\\annotations\\nexus_video5\\va_only_fisher\\annotations.txt",
+          "label": "Solo Fisher(FM+WS) (Sfera)",
+          "d_minus": 6,
+          "t_eff": 0.012
+        },
+        "va_rgb16_fm_ws_fisher_raw": {
+          "precision": 0.4082,
+          "recall": 0.0309,
+          "f1": 0.0575,
+          "class_acc": 0.0537,
+          "mean_iou": 0.4042,
+          "mota": -0.0147,
+          "center_hit_recall": 0.0425,
+          "gt_boxes": 4818,
+          "pred_boxes": 365,
+          "tracks": 37,
+          "detections_raw": 451,
+          "ms_per_frame": 104.12,
+          "syn2pre_ticks": 699,
+          "annotations_path": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\syn2pre_sdd_project\\07_rgb_plus_spectral_video_annotation\\annotations\\nexus_video5\\va_rgb16_fm_ws_fisher_raw\\annotations.txt",
+          "label": "RGB16 + FM + WS + Fisher (Concat Grezza)",
+          "d_minus": 948,
+          "t_eff": 23.7
+        },
+        "va_rgb16_fm_ws_fisher_balanced": {
+          "precision": 0.6781,
+          "recall": 0.0205,
+          "f1": 0.0399,
+          "class_acc": 0.1717,
+          "mean_iou": 0.4027,
+          "mota": 0.0102,
+          "center_hit_recall": 0.0243,
+          "gt_boxes": 4818,
+          "pred_boxes": 146,
+          "tracks": 21,
+          "detections_raw": 205,
+          "ms_per_frame": 104.85,
+          "syn2pre_ticks": 699,
+          "annotations_path": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\syn2pre_sdd_project\\07_rgb_plus_spectral_video_annotation\\annotations\\nexus_video5\\va_rgb16_fm_ws_fisher_balanced\\annotations.txt",
+          "label": "RGB16 + FM + WS + Fisher (Quad-Sfera)",
+          "d_minus": 948,
+          "t_eff": 0.014873
+        },
+        "va_rgb8_fm_ws_fisher_balanced": {
+          "precision": 0.6806,
+          "recall": 0.0203,
+          "f1": 0.0395,
+          "class_acc": 0.1633,
+          "mean_iou": 0.4019,
+          "mota": 0.0102,
+          "center_hit_recall": 0.0239,
+          "gt_boxes": 4818,
+          "pred_boxes": 144,
+          "tracks": 21,
+          "detections_raw": 203,
+          "ms_per_frame": 36.4,
+          "syn2pre_ticks": 699,
+          "annotations_path": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\syn2pre_sdd_project\\07_rgb_plus_spectral_video_annotation\\annotations\\nexus_video5\\va_rgb8_fm_ws_fisher_balanced\\annotations.txt",
+          "label": "RGB8 + FM + WS + Fisher (Compatta)",
+          "d_minus": 372,
+          "t_eff": 0.014788
+        },
+        "va_rgb16_fm_ws_fisher_aux_balanced": {
+          "precision": 0.5714,
+          "recall": 0.0042,
+          "f1": 0.0082,
+          "class_acc": 0.55,
+          "mean_iou": 0.4262,
+          "mota": 0.001,
+          "center_hit_recall": 0.0052,
+          "gt_boxes": 4818,
+          "pred_boxes": 35,
+          "tracks": 9,
+          "detections_raw": 65,
+          "ms_per_frame": 109.37,
+          "syn2pre_ticks": 699,
+          "annotations_path": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\syn2pre_sdd_project\\07_rgb_plus_spectral_video_annotation\\annotations\\nexus_video5\\va_rgb16_fm_ws_fisher_aux_balanced\\annotations.txt",
+          "label": "RGB16 + FM + WS + Fisher + Aux (Penta-Sfera)",
+          "d_minus": 956,
+          "t_eff": 0.016802
+        }
+      },
+      "quad/video2": {
+        "va_only_rgb16": {
+          "precision": 0.3592,
+          "recall": 0.0156,
+          "f1": 0.0299,
+          "class_acc": 0.0,
+          "mean_iou": 0.5574,
+          "mota": -0.0122,
+          "center_hit_recall": 0.0169,
+          "gt_boxes": 2373,
+          "pred_boxes": 103,
+          "tracks": 9,
+          "detections_raw": 117,
+          "ms_per_frame": 30.8,
+          "syn2pre_ticks": 224,
+          "annotations_path": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\syn2pre_sdd_project\\07_rgb_plus_spectral_video_annotation\\annotations\\quad_video2\\va_only_rgb16\\annotations.txt",
+          "label": "Solo RGB 16x16x3 (Sfera)",
+          "d_minus": 768,
+          "t_eff": 0.009682
+        },
+        "va_only_fm_ws": {
+          "precision": 0.4412,
+          "recall": 0.0253,
+          "f1": 0.0478,
+          "class_acc": 0.45,
+          "mean_iou": 0.5194,
+          "mota": -0.0072,
+          "center_hit_recall": 0.027,
+          "gt_boxes": 2373,
+          "pred_boxes": 136,
+          "tracks": 16,
+          "detections_raw": 156,
+          "ms_per_frame": 5.44,
+          "syn2pre_ticks": 224,
+          "annotations_path": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\syn2pre_sdd_project\\07_rgb_plus_spectral_video_annotation\\annotations\\quad_video2\\va_only_fm_ws\\annotations.txt",
+          "label": "Solo FM + Wavelet (Doppia Sfera)",
+          "d_minus": 174,
+          "t_eff": 0.01218
+        },
+        "va_only_fisher": {
+          "precision": 0.4312,
+          "recall": 0.0198,
+          "f1": 0.0379,
+          "class_acc": 0.4894,
+          "mean_iou": 0.5122,
+          "mota": -0.0076,
+          "center_hit_recall": 0.0215,
+          "gt_boxes": 2373,
+          "pred_boxes": 109,
+          "tracks": 13,
+          "detections_raw": 136,
+          "ms_per_frame": 3.73,
+          "syn2pre_ticks": 224,
+          "annotations_path": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\syn2pre_sdd_project\\07_rgb_plus_spectral_video_annotation\\annotations\\quad_video2\\va_only_fisher\\annotations.txt",
+          "label": "Solo Fisher(FM+WS) (Sfera)",
+          "d_minus": 6,
+          "t_eff": 0.012
+        },
+        "va_rgb16_fm_ws_fisher_raw": {
+          "precision": 0.3481,
+          "recall": 0.0265,
+          "f1": 0.0493,
+          "class_acc": 0.0,
+          "mean_iou": 0.5167,
+          "mota": -0.0236,
+          "center_hit_recall": 0.0287,
+          "gt_boxes": 2373,
+          "pred_boxes": 181,
+          "tracks": 18,
+          "detections_raw": 207,
+          "ms_per_frame": 37.16,
+          "syn2pre_ticks": 224,
+          "annotations_path": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\syn2pre_sdd_project\\07_rgb_plus_spectral_video_annotation\\annotations\\quad_video2\\va_rgb16_fm_ws_fisher_raw\\annotations.txt",
+          "label": "RGB16 + FM + WS + Fisher (Concat Grezza)",
+          "d_minus": 948,
+          "t_eff": 23.7
+        },
+        "va_rgb16_fm_ws_fisher_balanced": {
+          "precision": 0.5072,
+          "recall": 0.0147,
+          "f1": 0.0287,
+          "class_acc": 0.7143,
+          "mean_iou": 0.4781,
+          "mota": -0.0013,
+          "center_hit_recall": 0.0169,
+          "gt_boxes": 2373,
+          "pred_boxes": 69,
+          "tracks": 12,
+          "detections_raw": 95,
+          "ms_per_frame": 37.25,
+          "syn2pre_ticks": 224,
+          "annotations_path": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\syn2pre_sdd_project\\07_rgb_plus_spectral_video_annotation\\annotations\\quad_video2\\va_rgb16_fm_ws_fisher_balanced\\annotations.txt",
+          "label": "RGB16 + FM + WS + Fisher (Quad-Sfera)",
+          "d_minus": 948,
+          "t_eff": 0.014873
+        },
+        "va_rgb8_fm_ws_fisher_balanced": {
+          "precision": 0.5405,
+          "recall": 0.0169,
+          "f1": 0.0327,
+          "class_acc": 0.575,
+          "mean_iou": 0.4879,
+          "mota": 0.0013,
+          "center_hit_recall": 0.019,
+          "gt_boxes": 2373,
+          "pred_boxes": 74,
+          "tracks": 11,
+          "detections_raw": 99,
+          "ms_per_frame": 13.2,
+          "syn2pre_ticks": 224,
+          "annotations_path": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\syn2pre_sdd_project\\07_rgb_plus_spectral_video_annotation\\annotations\\quad_video2\\va_rgb8_fm_ws_fisher_balanced\\annotations.txt",
+          "label": "RGB8 + FM + WS + Fisher (Compatta)",
+          "d_minus": 372,
+          "t_eff": 0.014788
+        },
+        "va_rgb16_fm_ws_fisher_aux_balanced": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "class_acc": 0.0,
+          "mean_iou": 0.0,
+          "mota": -0.0025,
+          "center_hit_recall": 0.0,
+          "gt_boxes": 2373,
+          "pred_boxes": 6,
+          "tracks": 2,
+          "detections_raw": 14,
+          "ms_per_frame": 37.13,
+          "syn2pre_ticks": 224,
+          "annotations_path": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\syn2pre_sdd_project\\07_rgb_plus_spectral_video_annotation\\annotations\\quad_video2\\va_rgb16_fm_ws_fisher_aux_balanced\\annotations.txt",
+          "label": "RGB16 + FM + WS + Fisher + Aux (Penta-Sfera)",
+          "d_minus": 956,
+          "t_eff": 0.016802
+        }
+      }
+    },
+    "macro_average_3_videos": {
+      "va_only_rgb16": {
+        "label": "Solo RGB 16x16x3 (Sfera)",
+        "d_minus": 768,
+        "mean_f1": 0.0408,
+        "mean_precision": 0.3083,
+        "mean_recall": 0.0224,
+        "mean_class_acc": 0.1686,
+        "mean_iou": 0.4438,
+        "mean_mota": -0.0468,
+        "mean_ms_per_frame": 68.68
+      },
+      "va_only_fm_ws": {
+        "label": "Solo FM + Wavelet (Doppia Sfera)",
+        "d_minus": 174,
+        "mean_f1": 0.0514,
+        "mean_precision": 0.437,
+        "mean_recall": 0.0282,
+        "mean_class_acc": 0.3264,
+        "mean_iou": 0.4295,
+        "mean_mota": -0.0354,
+        "mean_ms_per_frame": 11.81
+      },
+      "va_only_fisher": {
+        "label": "Solo Fisher(FM+WS) (Sfera)",
+        "d_minus": 6,
+        "mean_f1": 0.0443,
+        "mean_precision": 0.3831,
+        "mean_recall": 0.0244,
+        "mean_class_acc": 0.4754,
+        "mean_iou": 0.4309,
+        "mean_mota": -0.0456,
+        "mean_ms_per_frame": 8.19
+      },
+      "va_rgb16_fm_ws_fisher_raw": {
+        "label": "RGB16 + FM + WS + Fisher (Concat Grezza)",
+        "d_minus": 948,
+        "mean_f1": 0.0571,
+        "mean_precision": 0.3072,
+        "mean_recall": 0.0325,
+        "mean_class_acc": 0.0559,
+        "mean_iou": 0.4319,
+        "mean_mota": -0.0685,
+        "mean_ms_per_frame": 77.29
+      },
+      "va_rgb16_fm_ws_fisher_balanced": {
+        "label": "RGB16 + FM + WS + Fisher (Quad-Sfera)",
+        "d_minus": 948,
+        "mean_f1": 0.042,
+        "mean_precision": 0.4526,
+        "mean_recall": 0.0232,
+        "mean_class_acc": 0.3836,
+        "mean_iou": 0.418,
+        "mean_mota": -0.0413,
+        "mean_ms_per_frame": 77.17
+      },
+      "va_rgb8_fm_ws_fisher_balanced": {
+        "label": "RGB8 + FM + WS + Fisher (Compatta)",
+        "d_minus": 372,
+        "mean_f1": 0.0432,
+        "mean_precision": 0.4641,
+        "mean_recall": 0.0239,
+        "mean_class_acc": 0.3294,
+        "mean_iou": 0.421,
+        "mean_mota": -0.0408,
+        "mean_ms_per_frame": 30.17
+      },
+      "va_rgb16_fm_ws_fisher_aux_balanced": {
+        "label": "RGB16 + FM + WS + Fisher + Aux (Penta-Sfera)",
+        "d_minus": 956,
+        "mean_f1": 0.0224,
+        "mean_precision": 0.2523,
+        "mean_recall": 0.0131,
+        "mean_class_acc": 0.3283,
+        "mean_iou": 0.2675,
+        "mean_mota": -0.0407,
+        "mean_ms_per_frame": 80.02
+      }
+    }
+  },
+  "figures": [
+    "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\syn2pre_sdd_project\\07_rgb_plus_spectral_video_annotation\\figures\\fig01_params_and_crop_accuracy.png",
+    "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\syn2pre_sdd_project\\07_rgb_plus_spectral_video_annotation\\figures\\fig02_rgb_weight_sweep_and_color_robustness.png",
+    "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\syn2pre_sdd_project\\07_rgb_plus_spectral_video_annotation\\figures\\fig03_video_annotation_benchmark.png"
+  ],
+  "forbidden_neural_modules": [],
+  "elapsed_sec": 112.87
+}

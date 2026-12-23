@@ -1,0 +1,166 @@
+{
+  "experiment": "01_curse_of_dimensionality",
+  "train_crops": 1315,
+  "test_crops": 450,
+  "resolution_sweep": [
+    {
+      "res": 4,
+      "dim": 48,
+      "concentration": {
+        "rel_contrast_max_min": 15.4099,
+        "rel_spread_p90_p10": 1.127,
+        "cv_distance": 0.5301
+      },
+      "n_witnesses": 352,
+      "feature_dim": 48,
+      "obj_auroc": 0.7086,
+      "obj_f1": 0.7675,
+      "obj_prec": 0.6556,
+      "obj_rec": 0.9255,
+      "cls_acc": 0.0902,
+      "cls_macro_f1": 0.118,
+      "mean_energy": 5.628,
+      "syn2pre_ticks": 450
+    },
+    {
+      "res": 8,
+      "dim": 192,
+      "concentration": {
+        "rel_contrast_max_min": 12.2232,
+        "rel_spread_p90_p10": 1.0232,
+        "cv_distance": 0.4769
+      },
+      "n_witnesses": 352,
+      "feature_dim": 192,
+      "obj_auroc": 0.7189,
+      "obj_f1": 0.7815,
+      "obj_prec": 0.6762,
+      "obj_rec": 0.9255,
+      "cls_acc": 0.102,
+      "cls_macro_f1": 0.128,
+      "mean_energy": 33.655,
+      "syn2pre_ticks": 450
+    },
+    {
+      "res": 16,
+      "dim": 768,
+      "concentration": {
+        "rel_contrast_max_min": 10.8052,
+        "rel_spread_p90_p10": 0.9658,
+        "cv_distance": 0.4479
+      },
+      "n_witnesses": 352,
+      "feature_dim": 768,
+      "obj_auroc": 0.7203,
+      "obj_f1": 0.7746,
+      "obj_prec": 0.6744,
+      "obj_rec": 0.9098,
+      "cls_acc": 0.0941,
+      "cls_macro_f1": 0.1264,
+      "mean_energy": 167.735,
+      "syn2pre_ticks": 450
+    },
+    {
+      "res": 32,
+      "dim": 3072,
+      "concentration": {
+        "rel_contrast_max_min": 10.2737,
+        "rel_spread_p90_p10": 0.9373,
+        "cv_distance": 0.4335
+      },
+      "n_witnesses": 352,
+      "feature_dim": 3072,
+      "obj_auroc": 0.7191,
+      "obj_f1": 0.7744,
+      "obj_prec": 0.6785,
+      "obj_rec": 0.902,
+      "cls_acc": 0.102,
+      "cls_macro_f1": 0.1331,
+      "mean_energy": 746.628,
+      "syn2pre_ticks": 450
+    },
+    {
+      "res": 64,
+      "dim": 12288,
+      "concentration": {
+        "rel_contrast_max_min": 9.9178,
+        "rel_spread_p90_p10": 0.9199,
+        "cv_distance": 0.4247
+      },
+      "n_witnesses": 352,
+      "feature_dim": 12288,
+      "obj_auroc": 0.7184,
+      "obj_f1": 0.7708,
+      "obj_prec": 0.6796,
+      "obj_rec": 0.8902,
+      "cls_acc": 0.0941,
+      "cls_macro_f1": 0.1246,
+      "mean_energy": 3204.516,
+      "syn2pre_ticks": 450
+    }
+  ],
+  "witness_sweep_16x16": [
+    {
+      "n_witnesses": 55,
+      "feature_dim": 768,
+      "obj_auroc": 0.6866,
+      "obj_f1": 0.7669,
+      "obj_prec": 0.6629,
+      "obj_rec": 0.9098,
+      "cls_acc": 0.2431,
+      "cls_macro_f1": 0.2589,
+      "mean_energy": 225.589,
+      "syn2pre_ticks": 450
+    },
+    {
+      "n_witnesses": 116,
+      "feature_dim": 768,
+      "obj_auroc": 0.6641,
+      "obj_f1": 0.7525,
+      "obj_prec": 0.6496,
+      "obj_rec": 0.8941,
+      "cls_acc": 0.1961,
+      "cls_macro_f1": 0.2513,
+      "mean_energy": 199.985,
+      "syn2pre_ticks": 450
+    },
+    {
+      "n_witnesses": 260,
+      "feature_dim": 768,
+      "obj_auroc": 0.7066,
+      "obj_f1": 0.7746,
+      "obj_prec": 0.6744,
+      "obj_rec": 0.9098,
+      "cls_acc": 0.0745,
+      "cls_macro_f1": 0.1018,
+      "mean_energy": 169.151,
+      "syn2pre_ticks": 450
+    },
+    {
+      "n_witnesses": 439,
+      "feature_dim": 768,
+      "obj_auroc": 0.7106,
+      "obj_f1": 0.7861,
+      "obj_prec": 0.681,
+      "obj_rec": 0.9294,
+      "cls_acc": 0.102,
+      "cls_macro_f1": 0.1225,
+      "mean_energy": 160.718,
+      "syn2pre_ticks": 450
+    },
+    {
+      "n_witnesses": 687,
+      "feature_dim": 768,
+      "obj_auroc": 0.7105,
+      "obj_f1": 0.7743,
+      "obj_prec": 0.6676,
+      "obj_rec": 0.9216,
+      "cls_acc": 0.1333,
+      "cls_macro_f1": 0.1584,
+      "mean_energy": 154.009,
+      "syn2pre_ticks": 450
+    }
+  ],
+  "figure": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\syn2pre_vision_limits\\figures\\fig01_curse_of_dimensionality.png",
+  "elapsed_sec": 68.51
+}

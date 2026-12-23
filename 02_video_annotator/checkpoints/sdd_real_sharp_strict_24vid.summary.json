@@ -1,0 +1,127 @@
+{
+  "n_videos": 24,
+  "videos_used": [
+    "bookstore/video0",
+    "bookstore/video1",
+    "bookstore/video4",
+    "bookstore/video5",
+    "coupa/video3",
+    "deathCircle/video0",
+    "deathCircle/video1",
+    "deathCircle/video2",
+    "deathCircle/video4",
+    "gates/video0",
+    "gates/video3",
+    "gates/video5",
+    "gates/video6",
+    "gates/video8",
+    "hyang/video2",
+    "hyang/video4",
+    "hyang/video7",
+    "hyang/video10",
+    "hyang/video11",
+    "hyang/video14",
+    "nexus/video0",
+    "nexus/video1",
+    "nexus/video4",
+    "nexus/video8"
+  ],
+  "input_domain": "sharp_diff",
+  "preprocess_method": "raw_rgb",
+  "sample_fps": 1.0,
+  "raw_samples_pool": 11209,
+  "raw_class_distribution": {
+    "Background": 2826,
+    "Pedestrian": 4871,
+    "Biker": 2744,
+    "Skater": 94,
+    "Cart": 322,
+    "Car": 296,
+    "Bus": 56
+  },
+  "samples_consolidated": 11209,
+  "visual_instruction": {
+    "witnesses": 1118,
+    "feature_dim": 40,
+    "class_counts": {
+      "Background": 504,
+      "Pedestrian": 116,
+      "Biker": 116,
+      "Skater": 94,
+      "Cart": 116,
+      "Car": 116,
+      "Bus": 56
+    },
+    "kernel_mode": "compat"
+  },
+  "objectness_gate": {
+    "enabled": true,
+    "pos_witnesses": 378,
+    "neg_witnesses": 522,
+    "energy_p85": 21.638,
+    "energy_p90": 27.899,
+    "energy_p95": 32.913
+  },
+  "kinematic_instruction": {
+    "witnesses": 870,
+    "dt": 0.2
+  },
+  "consolidate_elapsed_sec": 2.75,
+  "syn2pre_audit": {
+    "ticks": 11059,
+    "audit": {
+      "execute": 11059
+    },
+    "instructions": {
+      "vb.sobel_x": {
+        "witnesses": 2,
+        "minus_dim": 9,
+        "plus_dim": 1,
+        "lf3_active": false
+      },
+      "vb.sobel_y": {
+        "witnesses": 2,
+        "minus_dim": 9,
+        "plus_dim": 1,
+        "lf3_active": false
+      },
+      "vb.laplacian": {
+        "witnesses": 2,
+        "minus_dim": 9,
+        "plus_dim": 1,
+        "lf3_active": false
+      },
+      "vb.patch_bank": {
+        "witnesses": 8,
+        "minus_dim": 48,
+        "plus_dim": 8,
+        "lf3_active": false
+      },
+      "visual_detector": {
+        "witnesses": 1118,
+        "minus_dim": 40,
+        "plus_dim": 11,
+        "lf3_active": false
+      },
+      "objectness_gate": {
+        "witnesses": 900,
+        "minus_dim": 44,
+        "plus_dim": 2,
+        "lf3_active": false
+      },
+      "objectness_pos_manifold": {
+        "witnesses": 378,
+        "minus_dim": 44,
+        "plus_dim": 1,
+        "lf3_active": false
+      },
+      "kinematic_tracker": {
+        "witnesses": 870,
+        "minus_dim": 38,
+        "plus_dim": 7,
+        "lf3_active": false
+      }
+    }
+  },
+  "forbidden_neural_modules": []
+}

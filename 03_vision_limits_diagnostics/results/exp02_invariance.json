@@ -1,0 +1,153 @@
+{
+  "experiment": "02_invariance_stress_test",
+  "translation_sweep": [
+    {
+      "raw_acc": 0.9833,
+      "vb_acc": 1.0,
+      "raw_energy": 2297.865,
+      "vb_energy": 0.004,
+      "shift_px": 0,
+      "raw_energy_ratio": 1.0,
+      "vb_energy_ratio": 1.0
+    },
+    {
+      "raw_acc": 0.95,
+      "vb_acc": 1.0,
+      "raw_energy": 2406.98,
+      "vb_energy": 1.714,
+      "shift_px": 1,
+      "raw_energy_ratio": 1.05,
+      "vb_energy_ratio": 428.5
+    },
+    {
+      "raw_acc": 0.9167,
+      "vb_acc": 1.0,
+      "raw_energy": 3586.23,
+      "vb_energy": 6.554,
+      "shift_px": 2,
+      "raw_energy_ratio": 1.56,
+      "vb_energy_ratio": 1638.5
+    },
+    {
+      "raw_acc": 0.5333,
+      "vb_acc": 0.75,
+      "raw_energy": 28504.375,
+      "vb_energy": 13.828,
+      "shift_px": 4,
+      "raw_energy_ratio": 12.4,
+      "vb_energy_ratio": 3457.0
+    },
+    {
+      "raw_acc": 0.2167,
+      "vb_acc": 0.75,
+      "raw_energy": 80938.894,
+      "vb_energy": 17.934,
+      "shift_px": 6,
+      "raw_energy_ratio": 35.22,
+      "vb_energy_ratio": 4483.5
+    },
+    {
+      "raw_acc": 0.35,
+      "vb_acc": 0.4167,
+      "raw_energy": 143863.578,
+      "vb_energy": 17.959,
+      "shift_px": 8,
+      "raw_energy_ratio": 62.61,
+      "vb_energy_ratio": 4489.75
+    }
+  ],
+  "perturbation_stress": [
+    {
+      "raw_acc": 0.9833,
+      "vb_acc": 1.0,
+      "raw_energy": 2297.865,
+      "vb_energy": 0.004,
+      "label": "Originale\n(0 shift)",
+      "name": "Originale (0 shift)",
+      "raw_energy_ratio": 1.0,
+      "vb_energy_ratio": 1.0
+    },
+    {
+      "raw_acc": 0.2167,
+      "vb_acc": 0.5833,
+      "raw_energy": 117035.104,
+      "vb_energy": 16.168,
+      "label": "Trasl.\n+6 px",
+      "name": "Trasl. +6 px",
+      "raw_energy_ratio": 50.93,
+      "vb_energy_ratio": 4042.0
+    },
+    {
+      "raw_acc": 0.6167,
+      "vb_acc": 1.0,
+      "raw_energy": 119281.91,
+      "vb_energy": 7.738,
+      "label": "Rotaz.\n45\u00b0",
+      "name": "Rotaz. 45\u00b0",
+      "raw_energy_ratio": 51.91,
+      "vb_energy_ratio": 1934.5
+    },
+    {
+      "raw_acc": 0.4833,
+      "vb_acc": 0.9167,
+      "raw_energy": 229780.127,
+      "vb_energy": 14.521,
+      "label": "Rotaz.\n90\u00b0",
+      "name": "Rotaz. 90\u00b0",
+      "raw_energy_ratio": 100.0,
+      "vb_energy_ratio": 3630.25
+    },
+    {
+      "raw_acc": 0.3333,
+      "vb_acc": 0.4833,
+      "raw_energy": 2398.357,
+      "vb_energy": 7.186,
+      "label": "Scala\n0.75\u00d7",
+      "name": "Scala 0.75\u00d7",
+      "raw_energy_ratio": 1.04,
+      "vb_energy_ratio": 1796.5
+    },
+    {
+      "raw_acc": 0.25,
+      "vb_acc": 0.3833,
+      "raw_energy": 5259353.956,
+      "vb_energy": 247.23,
+      "label": "Sfondo\nErba",
+      "name": "Sfondo Erba",
+      "raw_energy_ratio": 2288.8,
+      "vb_energy_ratio": 61807.5
+    },
+    {
+      "raw_acc": 0.1667,
+      "vb_acc": 0.25,
+      "raw_energy": 7558484.138,
+      "vb_energy": 304.752,
+      "label": "Sfondo\nOmbra",
+      "name": "Sfondo Ombra",
+      "raw_energy_ratio": 3289.35,
+      "vb_energy_ratio": 76188.0
+    },
+    {
+      "raw_acc": 0.7167,
+      "vb_acc": 1.0,
+      "raw_energy": 26555.391,
+      "vb_energy": 3.799,
+      "label": "Colore\nHue+120\u00b0",
+      "name": "Colore Hue+120\u00b0",
+      "raw_energy_ratio": 11.56,
+      "vb_energy_ratio": 949.75
+    },
+    {
+      "raw_acc": 0.2833,
+      "vb_acc": 0.8333,
+      "raw_energy": 2612496.295,
+      "vb_energy": 226.238,
+      "label": "Tinta\nFredda",
+      "name": "Tinta Fredda",
+      "raw_energy_ratio": 1136.92,
+      "vb_energy_ratio": 56559.5
+    }
+  ],
+  "figure": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\syn2pre_vision_limits\\figures\\fig02_invariance_stress_test.png",
+  "elapsed_sec": 9.83
+}

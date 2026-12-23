@@ -1,0 +1,51 @@
+{
+  "n_rows": 118,
+  "has_syn2pre": true,
+  "tracks": {
+    "0": {
+      "track_id": 0,
+      "p_object": 0.5525,
+      "class_entropy": 0.9569,
+      "ood_energy": 1.0787,
+      "u_epistemic": 0.581,
+      "u_aleatoric": 0.6513,
+      "u_syn2pre": 0.6162,
+      "u_temporal": 0.0761,
+      "u_combined": 0.4271,
+      "abruptness_b": 0.1054,
+      "occ_frac": 0.0,
+      "n_visible": 26,
+      "has_syn2pre": true
+    },
+    "1": {
+      "track_id": 1,
+      "p_object": 0.5699,
+      "class_entropy": 0.8505,
+      "ood_energy": 1.0582,
+      "u_epistemic": 0.574,
+      "u_aleatoric": 0.5983,
+      "u_syn2pre": 0.5862,
+      "u_temporal": 0.1286,
+      "u_combined": 0.426,
+      "abruptness_b": 0.2128,
+      "occ_frac": 0.1061,
+      "n_visible": 66,
+      "has_syn2pre": true
+    },
+    "2": {
+      "track_id": 2,
+      "p_object": 0.5539,
+      "class_entropy": 0.8993,
+      "ood_energy": 1.0667,
+      "u_epistemic": 0.5769,
+      "u_aleatoric": 0.6274,
+      "u_syn2pre": 0.6022,
+      "u_temporal": 0.2012,
+      "u_combined": 0.4618,
+      "abruptness_b": 0.3578,
+      "occ_frac": 0.0385,
+      "n_visible": 26,
+      "has_syn2pre": true
+    }
+  }
+}

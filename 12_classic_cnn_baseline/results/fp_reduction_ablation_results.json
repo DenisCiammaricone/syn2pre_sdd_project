@@ -1,0 +1,71 @@
+{
+  "elapsed_sec": 324.2,
+  "results": {
+    "A0_tanh_pw14_th60": {
+      "th": 0.6,
+      "global_auroc": 0.9244,
+      "tp": 48,
+      "fp": 354,
+      "fn": 55,
+      "precision": 0.1194,
+      "recall": 0.466,
+      "f1": 0.1901,
+      "mean_iou": 0.4672
+    },
+    "A1_tanh_pw14_bestTh": {
+      "th": 0.82,
+      "global_auroc": 0.9244,
+      "tp": 31,
+      "fp": 88,
+      "fn": 72,
+      "precision": 0.2605,
+      "recall": 0.301,
+      "f1": 0.2793,
+      "mean_iou": 0.4341
+    },
+    "A2_tanh_pw4_bestTh": {
+      "th": 0.68,
+      "global_auroc": 0.9098,
+      "tp": 27,
+      "fp": 66,
+      "fn": 76,
+      "precision": 0.2903,
+      "recall": 0.2621,
+      "f1": 0.2755,
+      "mean_iou": 0.4316
+    },
+    "A3_tanh_big_OHEM": {
+      "th": 0.75,
+      "global_auroc": 0.9122,
+      "tp": 47,
+      "fp": 116,
+      "fn": 56,
+      "precision": 0.2883,
+      "recall": 0.4563,
+      "f1": 0.3534,
+      "mean_iou": 0.4363
+    },
+    "A4_sigmoid_big_OHEM": {
+      "th": 0.3,
+      "global_auroc": 0.8985,
+      "tp": 49,
+      "fp": 110,
+      "fn": 54,
+      "precision": 0.3082,
+      "recall": 0.4757,
+      "f1": 0.374,
+      "mean_iou": 0.4848
+    },
+    "REF_ReLU_big_OHEM": {
+      "th": 0.5,
+      "global_auroc": 0.9103,
+      "tp": 29,
+      "fp": 75,
+      "fn": 74,
+      "precision": 0.2788,
+      "recall": 0.2816,
+      "f1": 0.2802,
+      "mean_iou": 0.4886
+    }
+  }
+}

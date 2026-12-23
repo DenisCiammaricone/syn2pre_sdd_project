@@ -1,0 +1,58 @@
+{
+  "tag": "opt1_yolo_zeroshot",
+  "weights": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\syn2pre_sdd_project\\09_option1_vs_option2_pipeline\\weights\\yolo11n.pt",
+  "is_coco_zeroshot": true,
+  "imgsz": 960,
+  "total_frames": 480,
+  "total_dets": 461,
+  "avg_det_ms_per_frame": 34.24,
+  "avg_trk_ms_per_frame": 0.13,
+  "avg_total_ms_per_frame": 34.37,
+  "avg_fps": 29.1,
+  "per_video": {
+    "little/video0": {
+      "frames": 160,
+      "total_dets": 0,
+      "emitted_rows": 0,
+      "det_ms_per_frame": 45.74,
+      "trk_ms_per_frame": 0.01,
+      "total_ms_per_frame": 45.75,
+      "fps": 21.86,
+      "ann_path": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\syn2pre_sdd_project\\09_option1_vs_option2_pipeline\\annotations\\opt1_yolo_zeroshot\\little\\video0\\annotations.txt",
+      "sample_dets_first_frame": []
+    },
+    "nexus/video5": {
+      "frames": 160,
+      "total_dets": 457,
+      "emitted_rows": 239,
+      "det_ms_per_frame": 31.22,
+      "trk_ms_per_frame": 0.37,
+      "total_ms_per_frame": 31.58,
+      "fps": 31.66,
+      "ann_path": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\syn2pre_sdd_project\\09_option1_vs_option2_pipeline\\annotations\\opt1_yolo_zeroshot\\nexus\\video5\\annotations.txt",
+      "sample_dets_first_frame": [
+        {
+          "box": [
+            53.130001068115234,
+            1127.9716796875,
+            1180.167236328125,
+            1757.7159423828125
+          ],
+          "score": 0.128,
+          "label": "Bus"
+        }
+      ]
+    },
+    "quad/video2": {
+      "frames": 160,
+      "total_dets": 4,
+      "emitted_rows": 0,
+      "det_ms_per_frame": 25.76,
+      "trk_ms_per_frame": 0.01,
+      "total_ms_per_frame": 25.77,
+      "fps": 38.81,
+      "ann_path": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\syn2pre_sdd_project\\09_option1_vs_option2_pipeline\\annotations\\opt1_yolo_zeroshot\\quad\\video2\\annotations.txt",
+      "sample_dets_first_frame": []
+    }
+  }
+}

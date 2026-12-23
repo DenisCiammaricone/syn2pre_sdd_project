@@ -1,0 +1,36 @@
+{
+  "n_rows": 77,
+  "has_syn2pre": true,
+  "tracks": {
+    "0": {
+      "track_id": 0,
+      "p_object": 0.8127,
+      "class_entropy": 0.0298,
+      "ood_energy": 0.5856,
+      "u_epistemic": 0.4261,
+      "u_aleatoric": 0.1243,
+      "u_syn2pre": 0.2752,
+      "u_temporal": 0.2211,
+      "u_combined": 0.2563,
+      "abruptness_b": 0.4661,
+      "occ_frac": 0.0328,
+      "n_visible": 61,
+      "has_syn2pre": true
+    },
+    "1": {
+      "track_id": 1,
+      "p_object": 0.7804,
+      "class_entropy": 0.1587,
+      "ood_energy": 0.6355,
+      "u_epistemic": 0.4527,
+      "u_aleatoric": 0.1952,
+      "u_syn2pre": 0.3239,
+      "u_temporal": 0.3563,
+      "u_combined": 0.3353,
+      "abruptness_b": 0.6454,
+      "occ_frac": 0.0,
+      "n_visible": 16,
+      "has_syn2pre": true
+    }
+  }
+}

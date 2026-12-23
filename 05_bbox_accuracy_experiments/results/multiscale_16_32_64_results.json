@@ -1,0 +1,73 @@
+{
+  "experiment": "multiscale_16_32_64_no_8x8",
+  "n_train": 883,
+  "n_witnesses": 383,
+  "n_test": 611,
+  "models": [
+    {
+      "name": "1. Fisso 16×16 Quad-Sphere (Baseline)",
+      "feature_dim": 786,
+      "obj_auroc": 0.8826,
+      "obj_f1": 0.8407,
+      "cls_acc": 0.4457,
+      "cls_macro_f1": 0.307,
+      "ms_per_query": 5.037,
+      "short": "Fisso 16×16\n(Baseline)"
+    },
+    {
+      "name": "2. Solo Immagine 64×64 (Sfera Unitaria)",
+      "feature_dim": 12288,
+      "obj_auroc": 0.6908,
+      "obj_f1": 0.6375,
+      "cls_acc": 0.468,
+      "cls_macro_f1": 0.2841,
+      "ms_per_query": 87.823,
+      "short": "Solo Img\n64×64"
+    },
+    {
+      "name": "3. Piramide Pixel [16+32+64] su Sfera",
+      "feature_dim": 16128,
+      "obj_auroc": 0.6901,
+      "obj_f1": 0.6472,
+      "cls_acc": 0.4652,
+      "cls_macro_f1": 0.2647,
+      "ms_per_query": 138.296,
+      "short": "Piramide Pixel\n16+32+64"
+    },
+    {
+      "name": "4. Concentriche [1.05×@16, 1.45×@32, 2.0×@64]",
+      "feature_dim": 792,
+      "obj_auroc": 0.8772,
+      "obj_f1": 0.8487,
+      "cls_acc": 0.5543,
+      "cls_macro_f1": 0.397,
+      "ms_per_query": 4.814,
+      "short": "Concentriche\n1.05/1.45/2.0×"
+    },
+    {
+      "name": "5. Multi-Risoluzione Spettrale [16+32+64]",
+      "feature_dim": 804,
+      "obj_auroc": 0.885,
+      "obj_f1": 0.858,
+      "cls_acc": 0.5181,
+      "cls_macro_f1": 0.3686,
+      "ms_per_query": 5.105,
+      "short": "Multi-Ris. Spec\n16+32+64"
+    },
+    {
+      "name": "6. Cascata 16→32→64 (No 8×8)",
+      "feature_dim": 804,
+      "obj_auroc": 0.8053,
+      "obj_f1": 0.7409,
+      "cls_acc": 0.5153,
+      "cls_macro_f1": 0.3182,
+      "ms_per_query": 4.795,
+      "short": "Cascata\n16→32→64",
+      "pct_reached_32": 0.3715,
+      "pct_reached_64": 0.018
+    }
+  ],
+  "figure_path": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\syn2pre_sdd_project\\05_bbox_accuracy_experiments\\figures\\fig_multiscale_16_32_64.png",
+  "elapsed_sec": 372.54,
+  "forbidden_neural_modules": []
+}

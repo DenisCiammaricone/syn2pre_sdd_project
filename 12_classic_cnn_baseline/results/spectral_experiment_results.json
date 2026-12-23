@@ -1,0 +1,144 @@
+{
+  "device": "cuda",
+  "dt_frames": 6,
+  "spectral_bands": {
+    "f1": 0.015,
+    "f2": 0.08,
+    "channels": [
+      "S_low",
+      "S_mid",
+      "S_high"
+    ]
+  },
+  "results": [
+    {
+      "name": "S1_Syn2Pre_RGB_Spec",
+      "in_ch": 6,
+      "act": "sigmoid",
+      "params": 66949,
+      "ms_gpu": 10.34,
+      "train_s": 106.0,
+      "n_hard_neg": 296,
+      "pre_ohem_best": {
+        "th": 0.6,
+        "global_auroc": 0.9232,
+        "tp": 41,
+        "fp": 135,
+        "fn": 62,
+        "precision": 0.233,
+        "recall": 0.3981,
+        "f1": 0.2939,
+        "mean_iou": 0.4321
+      },
+      "ohem_th60": {
+        "th": 0.6,
+        "global_auroc": 0.917,
+        "tp": 23,
+        "fp": 53,
+        "fn": 80,
+        "precision": 0.3026,
+        "recall": 0.2233,
+        "f1": 0.257,
+        "mean_iou": 0.4641
+      },
+      "ohem_best": {
+        "th": 0.5,
+        "global_auroc": 0.917,
+        "tp": 32,
+        "fp": 89,
+        "fn": 71,
+        "precision": 0.2645,
+        "recall": 0.3107,
+        "f1": 0.2857,
+        "mean_iou": 0.4665
+      },
+      "checkpoint": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\syn2pre_sdd_project\\12_classic_cnn_baseline\\results\\spectral_S1_syn2pre_rgb.pt"
+    },
+    {
+      "name": "S2_Syn2Pre_RGB_TD_Spec",
+      "in_ch": 7,
+      "act": "sigmoid",
+      "params": 67237,
+      "ms_gpu": 8.37,
+      "train_s": 92.9,
+      "n_hard_neg": 113,
+      "pre_ohem_best": {
+        "th": 0.4,
+        "global_auroc": 0.9502,
+        "tp": 53,
+        "fp": 63,
+        "fn": 50,
+        "precision": 0.4569,
+        "recall": 0.5146,
+        "f1": 0.484,
+        "mean_iou": 0.4767
+      },
+      "ohem_th60": {
+        "th": 0.6,
+        "global_auroc": 0.9478,
+        "tp": 49,
+        "fp": 51,
+        "fn": 54,
+        "precision": 0.49,
+        "recall": 0.4757,
+        "f1": 0.4828,
+        "mean_iou": 0.4704
+      },
+      "ohem_best": {
+        "th": 0.6,
+        "global_auroc": 0.9478,
+        "tp": 49,
+        "fp": 51,
+        "fn": 54,
+        "precision": 0.49,
+        "recall": 0.4757,
+        "f1": 0.4828,
+        "mean_iou": 0.4704
+      },
+      "checkpoint": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\syn2pre_sdd_project\\12_classic_cnn_baseline\\results\\spectral_S2_syn2pre_td.pt"
+    },
+    {
+      "name": "S3_ReLU_RGB_TD_Spec",
+      "in_ch": 7,
+      "act": "relu",
+      "params": 67237,
+      "ms_gpu": 10.27,
+      "train_s": 93.8,
+      "n_hard_neg": 223,
+      "pre_ohem_best": {
+        "th": 0.6,
+        "global_auroc": 0.9324,
+        "tp": 38,
+        "fp": 63,
+        "fn": 65,
+        "precision": 0.3762,
+        "recall": 0.3689,
+        "f1": 0.3725,
+        "mean_iou": 0.471
+      },
+      "ohem_th60": {
+        "th": 0.6,
+        "global_auroc": 0.9239,
+        "tp": 44,
+        "fp": 63,
+        "fn": 59,
+        "precision": 0.4112,
+        "recall": 0.4272,
+        "f1": 0.419,
+        "mean_iou": 0.485
+      },
+      "ohem_best": {
+        "th": 0.5,
+        "global_auroc": 0.9239,
+        "tp": 51,
+        "fp": 84,
+        "fn": 52,
+        "precision": 0.3778,
+        "recall": 0.4951,
+        "f1": 0.4286,
+        "mean_iou": 0.4798
+      },
+      "checkpoint": "H:\\MachineLearning\\Syn2Pre_Core3_LF3\\progetti\\syn2pre_sdd_project\\12_classic_cnn_baseline\\results\\spectral_S3_relu_td.pt"
+    }
+  ]
+}
